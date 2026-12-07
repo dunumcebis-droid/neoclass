@@ -30,6 +30,89 @@
             line-height: 1.5;
         }
 
+        /* Auth Overlay (Entry Screen) */
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(18, 28, 23, 0.88), rgba(18, 28, 23, 0.94)),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 22px;
+            max-width: 420px;
+            width: 100%;
+            padding: 32px 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .auth-logo {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-dark);
+            color: var(--gold);
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid rgba(198, 156, 83, 0.4);
+        }
+
+        .auth-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .auth-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .auth-form label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: -6px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .auth-form input:focus {
+            border-color: var(--gold);
+        }
+
+        /* Header */
         header {
             background-color: #ffffff;
             padding: 14px 20px;
@@ -62,7 +145,19 @@
             letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase;
         }
 
-        .header-actions { display: flex; gap: 8px; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .user-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: var(--bg-main);
+            padding: 7px 12px;
+            border-radius: 999px;
+            max-width: 140px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         .btn-outline {
             background: transparent; border: 1px solid var(--border-light);
             color: var(--text-dark); padding: 8px 14px; border-radius: 999px;
@@ -91,15 +186,21 @@
         .btn-gold {
             background-color: var(--gold); color: var(--primary-dark); border: none;
             padding: 14px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+            width: 100%;
         }
         .btn-gold:hover { background-color: var(--gold-hover); }
+        .btn-gold-inline {
+            background-color: var(--gold); color: var(--primary-dark); border: none;
+            padding: 14px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        .btn-gold-inline:hover { background-color: var(--gold-hover); }
 
         .tabs-bar {
             max-width: 1100px; margin: 18px auto 0; padding: 0 20px;
             display: flex; gap: 8px; flex-wrap: wrap;
         }
         .tab-btn {
-            flex: 1; min-width: 100px; padding: 12px 14px; border-radius: 12px;
+            flex: 1; min-width: 110px; padding: 12px 14px; border-radius: 12px;
             border: 1px solid var(--border-light); background: #fff; color: var(--text-dark);
             font-size: 13px; font-weight: 600; cursor: pointer;
             display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -179,12 +280,12 @@
             display: flex; align-items: center; justify-content: space-between; margin: 18px 0;
         }
 
-        /* Admin Panel Styles */
+        /* Management Panel Styles */
         .panel-box {
             background: #fff; border: 1px solid var(--border-light); border-radius: 18px;
             padding: 24px; margin-bottom: 20px;
         }
-        .admin-form { display: grid; gap: 12px; max-width: 520px; margin: 0 auto; }
+        .admin-form { display: grid; gap: 12px; }
         .admin-form input, .admin-form select, .admin-form textarea {
             width: 100%; padding: 12px; border-radius: 10px;
             border: 1px solid var(--border-light); font-family: inherit; font-size: 14px;
@@ -199,7 +300,7 @@
 
         .status-pill {
             display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px;
-            background: #eef5f0; color: #1e6b3b; font-weight: 600; margin-bottom: 12px;
+            background: #eef5f0; color: #1e6b3b; font-weight: 600;
         }
 
         footer {
@@ -216,6 +317,34 @@
 </head>
 <body>
 
+<!-- BİRBAŞA AÇILAN QEYDİYYAT / GİRİŞ EKRANI -->
+<div class="auth-overlay" id="auth-overlay">
+    <div class="auth-card">
+        <div class="auth-logo">NC</div>
+        <h2>NEOCLASS</h2>
+        <p id="auth-subtitle">Kataloqa və qiymətlərə baxmaq üçün qeydiyyatdan keçin</p>
+
+        <form class="auth-form" onsubmit="handleAuthSubmit(event)">
+            <label for="auth-phone">Mobil nömrə</label>
+            <input type="tel" id="auth-phone" placeholder="050 000 00 00" oninput="checkPhoneRole()" required>
+
+            <!-- Normal istifadəçi sahələri -->
+            <div id="user-reg-fields" style="display:flex; flex-direction:column; gap:12px;">
+                <label for="auth-name">Ad və Soyad</label>
+                <input type="text" id="auth-name" placeholder="Adınız və Soyadınız">
+            </div>
+
+            <!-- Gizli idarəçi parol sahəsi (yalnız 0504468844 yazıldıqda açılır) -->
+            <div id="manager-pass-field" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+                <label for="auth-code">Giriş kodu</label>
+                <input type="password" id="auth-code" placeholder="Giriş kodunu daxil edin">
+            </div>
+
+            <button type="submit" class="btn-gold" style="margin-top:6px;">Daxil Ol</button>
+        </form>
+    </div>
+</div>
+
 <header>
     <a href="#" class="brand">
         <div class="logo-box">NC</div>
@@ -225,7 +354,8 @@
         </div>
     </a>
     <div class="header-actions">
-        <button class="btn-outline" onclick="switchTab('admin')">Admin</button>
+        <span class="user-pill" id="header-user-name">Qonaq</span>
+        <button class="btn-outline" onclick="logoutUser()">Çıxış</button>
     </div>
 </header>
 
@@ -234,14 +364,14 @@
         <div class="hero-badge">BİRBAŞA İSTEHSALATDAN SİFARİŞ</div>
         <h2>Evinizin Ruhuna Uyğun <span>Neoclass</span> Zəriflik</h2>
         <p>Vasitəçisiz, birbaşa öz istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl ev mebelləri hazırlayırıq.</p>
-        <button class="btn-gold" onclick="document.getElementById('kataloq-bolmesi').scrollIntoView({behavior:'smooth'})">Kataloqa Bax</button>
+        <button class="btn-gold-inline" onclick="document.getElementById('kataloq-bolmesi').scrollIntoView({behavior:'smooth'})">Kataloqa Bax</button>
     </div>
 </section>
 
 <nav class="tabs-bar">
     <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
     <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
-    <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">Admin Panel</button>
+    <button class="tab-btn hidden" id="tab-kabinet" onclick="switchTab('kabinet')">Kabinetim</button>
 </nav>
 
 <main class="main-section" id="kataloq-bolmesi">
@@ -321,84 +451,72 @@
         <p id="empty-fav-msg" class="hidden" style="color:var(--text-muted);">Hələ seçilmiş mebel yoxdur.</p>
     </div>
 
-    <!-- ADMIN PANEL -->
-    <div id="view-admin" class="hidden">
-        <div class="section-kicker">İDARƏETMƏ MƏRKƏZİ</div>
-        <h2 class="section-title">NEOCLASS Admin Panel</h2>
+    <!-- İDARƏETMƏ BÖLMƏSİ (YALNIZ İDARƏÇİ GİRİŞİ İLƏ AÇILIR) -->
+    <div id="view-kabinet" class="hidden">
+        <div class="section-kicker">KATALOQ İDARƏETMƏSİ</div>
+        <h2 class="section-title">Mebellərin İdarə Edilməsi</h2>
 
-        <!-- GİRİŞ EKRANI -->
-        <div class="panel-box" id="admin-login-box">
-            <h3 style="margin-bottom:10px;">Admin Girişi</h3>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">Mebelləri əlavə etmək və ya qiymətləri dəyişmək üçün şifrəni daxil edin.</p>
-            <div class="admin-form">
-                <input type="password" id="admin-pass-input" placeholder="Admin parolu (standart: neoclass2026)">
-                <button class="btn-gold" onclick="loginAdmin()">Daxil Ol</button>
+        <div class="panel-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <span class="status-pill" id="db-status">Rejim: Lokal Yaddaş</span>
+                <button class="btn-outline" onclick="toggleSupabaseConfig()">Supabase Ayarları</button>
             </div>
+
+            <!-- SUPABASE AYARLARI -->
+            <div id="supabase-config-box" class="hidden" style="background:var(--bg-main); padding:16px; border-radius:12px; margin-bottom:18px;">
+                <h4 style="margin-bottom:8px;">Supabase Bulud Baza Bağlantısı</h4>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Bütün istifadəçilərin dəyişiklikləri dərhal görməsi üçün Supabase Project URL və Anon Key daxil edin.</p>
+                <div class="admin-form">
+                    <input type="text" id="sb-url" placeholder="Supabase Project URL (https://xxxx.supabase.co)">
+                    <input type="text" id="sb-key" placeholder="Supabase Anon Public Key">
+                    <button class="btn-gold" onclick="saveSettings()">Ayarları Yadda Saxla</button>
+                </div>
+            </div>
+
+            <h3 id="form-heading" style="margin-bottom:12px;">Yeni Mebel Əlavə Et</h3>
+            <form class="admin-form" onsubmit="saveProduct(event)">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="prod-title" placeholder="Mebel adı (məs: Neoclass Qonaq Dəsti)" required>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <select id="prod-cat">
+                        <option value="Qonaq otağı">Qonaq otağı</option>
+                        <option value="Yataq otağı">Yataq otağı</option>
+                        <option value="Mətbəx">Mətbəx</option>
+                        <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
+                        <option value="Uşaq otağı">Uşaq otağı</option>
+                    </select>
+                    <select id="prod-style">
+                        <option value="Neoclass">Neoclass</option>
+                        <option value="Modern">Modern</option>
+                        <option value="Klassik">Klassik</option>
+                    </select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <select id="prod-mat">
+                        <option value="MDF Boya">MDF Boya</option>
+                        <option value="Akril">Akril</option>
+                        <option value="Membran">Membran</option>
+                        <option value="Laminat">Laminat</option>
+                    </select>
+                    <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
+                </div>
+                <input type="url" id="prod-img" placeholder="Şəkil linki (https://...)" required>
+                <textarea rows="2" id="prod-desc" placeholder="Qısa təsvir..."></textarea>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" class="btn-gold" id="save-prod-btn">Mebeli Əlavə Et</button>
+                    <button type="button" class="btn-outline hidden" id="cancel-edit-btn" onclick="resetAdminForm()">Ləğv Et</button>
+                </div>
+            </form>
         </div>
 
-        <!-- İDARƏETMƏ PANELİ -->
-        <div id="admin-dashboard" class="hidden">
-            <div class="panel-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                    <span class="status-pill" id="db-status">Rejim: Lokal Yaddaş (Supabase qoşulmayıb)</span>
-                    <div style="display:flex; gap:8px;">
-                        <button class="btn-outline" onclick="toggleSupabaseConfig()">Supabase Ayarları</button>
-                        <button class="btn-outline" onclick="logoutAdmin()">Çıxış</button>
-                    </div>
-                </div>
+        <div class="panel-box">
+            <h3 style="margin-bottom:12px;">Mövcud Mebellər</h3>
+            <div id="admin-products-list"></div>
+        </div>
 
-                <!-- SUPABASE AYARLARI -->
-                <div id="supabase-config-box" class="hidden" style="background:var(--bg-main); padding:16px; border-radius:12px; margin-bottom:18px;">
-                    <h4 style="margin-bottom:8px;">Supabase Bulud Baza Bağlantısı</h4>
-                    <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Bütün müştərilərin dəyişiklikləri görməsi üçün Supabase Project URL və Anon Key daxil edin.</p>
-                    <div class="admin-form" style="max-width:100%;">
-                        <input type="text" id="sb-url" placeholder="Supabase Project URL (https://xxxx.supabase.co)">
-                        <input type="text" id="sb-key" placeholder="Supabase Anon Public Key">
-                        <input type="text" id="new-admin-pass" placeholder="Yeni Admin Parolu (istəyə bağlı)">
-                        <button class="btn-gold" onclick="saveSettings()">Ayarları Yadda Saxla</button>
-                    </div>
-                </div>
-
-                <h3 id="form-heading" style="margin-bottom:12px;">Yeni Mebel Əlavə Et</h3>
-                <form class="admin-form" style="max-width:100%;" onsubmit="saveProduct(event)">
-                    <input type="hidden" id="edit-id">
-                    <input type="text" id="prod-title" placeholder="Mebel adı (məs: Neoclass Qonaq Dəsti)" required>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                        <select id="prod-cat">
-                            <option value="Qonaq otağı">Qonaq otağı</option>
-                            <option value="Yataq otağı">Yataq otağı</option>
-                            <option value="Mətbəx">Mətbəx</option>
-                            <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
-                            <option value="Uşaq otağı">Uşaq otağı</option>
-                        </select>
-                        <select id="prod-style">
-                            <option value="Neoclass">Neoclass</option>
-                            <option value="Modern">Modern</option>
-                            <option value="Klassik">Klassik</option>
-                        </select>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                        <select id="prod-mat">
-                            <option value="MDF Boya">MDF Boya</option>
-                            <option value="Akril">Akril</option>
-                            <option value="Membran">Membran</option>
-                            <option value="Laminat">Laminat</option>
-                        </select>
-                        <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
-                    </div>
-                    <input type="url" id="prod-img" placeholder="Şəkil linki (https://...)" required>
-                    <textarea rows="2" id="prod-desc" placeholder="Qısa təsvir..."></textarea>
-                    <div style="display:flex; gap:10px;">
-                        <button type="submit" class="btn-gold" id="save-prod-btn">Mebeli Əlavə Et</button>
-                        <button type="button" class="btn-outline hidden" id="cancel-edit-btn" onclick="resetAdminForm()">Ləğv Et</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="panel-box">
-                <h3 style="margin-bottom:12px;">Mövcud Mebellər Siyahısı</h3>
-                <div id="admin-products-list"></div>
-            </div>
+        <div class="panel-box">
+            <h3 style="margin-bottom:12px;">Qeydiyyatdan Keçən Müştərilər</h3>
+            <div id="registered-users-list"></div>
         </div>
     </div>
 </main>
@@ -407,7 +525,7 @@
     <strong style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:22px;">NEOCLASS EV MEBELLƏRİ</strong>
     <p style="margin-top:6px;">Bütün ev mebellərinin fərdi ölçü və dizaynla istehsalı.</p>
     <div class="social-links">
-        <a href="https://wa.me/994500000000" target="_blank">WhatsApp</a>
+        <a href="https://wa.me/994504468844" target="_blank">WhatsApp</a>
         <a href="https://instagram.com" target="_blank">Instagram</a>
         <a href="https://tiktok.com" target="_blank">TikTok</a>
         <a href="https://maps.google.com" target="_blank">Mağaza Konumu</a>
@@ -415,7 +533,9 @@
 </footer>
 
 <script>
-    const WHATSAPP_NUMBER = "994500000000";
+    const MANAGER_PHONE = "0504468844";
+    const MANAGER_PASS = "Tunar...2024";
+    const WHATSAPP_NUMBER = "994504468844";
 
     const defaultProducts = [
         {
@@ -483,11 +603,103 @@
     let products = [];
     let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
     let supabaseClient = null;
+    let currentUser = JSON.parse(localStorage.getItem('nc_current_user') || 'null');
 
     // Calculator state
     let selectedRoom = "Qonaq otağı";
     let selectedMat = "MDF Boya";
     let selectedMatPrice = 680;
+
+    function normalizePhone(raw) {
+        let digits = raw.replace(/\D/g, '');
+        if (digits.startsWith('994')) digits = '0' + digits.slice(3);
+        return digits;
+    }
+
+    function checkPhoneRole() {
+        const phone = normalizePhone(document.getElementById('auth-phone').value);
+        const isManager = (phone === MANAGER_PHONE);
+        document.getElementById('user-reg-fields').classList.toggle('hidden', isManager);
+        document.getElementById('manager-pass-field').classList.toggle('hidden', !isManager);
+        document.getElementById('auth-subtitle').textContent = isManager
+            ? "Giriş kodunu daxil edin"
+            : "Kataloqa və qiymətlərə baxmaq üçün qeydiyyatdan keçin";
+    }
+
+    async function handleAuthSubmit(e) {
+        e.preventDefault();
+        const phone = normalizePhone(document.getElementById('auth-phone').value);
+        if (phone.length < 9) {
+            alert("Zəhmət olmasa düzgün mobil nömrə daxil edin.");
+            return;
+        }
+
+        if (phone === MANAGER_PHONE) {
+            const code = document.getElementById('auth-code').value;
+            if (code !== MANAGER_PASS) {
+                alert("Giriş kodu yanlışdır!");
+                return;
+            }
+            currentUser = { name: "Tunar", phone: phone, role: "manager" };
+            localStorage.setItem('nc_current_user', JSON.stringify(currentUser));
+            applyAuthState();
+            switchTab('kabinet');
+        } else {
+            const name = document.getElementById('auth-name').value.trim();
+            if (!name) {
+                alert("Zəhmət olmasa Ad və Soyadınızı yazın.");
+                return;
+            }
+            currentUser = { name: name, phone: phone, role: "user", date: new Date().toLocaleString('az-AZ') };
+            localStorage.setItem('nc_current_user', JSON.stringify(currentUser));
+
+            // Save user record
+            let users = JSON.parse(localStorage.getItem('nc_users_list') || '[]');
+            if (!users.some(u => u.phone === phone)) {
+                users.unshift(currentUser);
+                localStorage.setItem('nc_users_list', JSON.stringify(users));
+            }
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from('users').insert([{ name: name, phone: phone }]);
+                } catch (err) {}
+            }
+            applyAuthState();
+        }
+    }
+
+    function applyAuthState() {
+        const overlay = document.getElementById('auth-overlay');
+        const kabinetTab = document.getElementById('tab-kabinet');
+        const headerName = document.getElementById('header-user-name');
+
+        if (!currentUser) {
+            overlay.classList.remove('hidden');
+            kabinetTab.classList.add('hidden');
+            return;
+        }
+
+        overlay.classList.add('hidden');
+        headerName.textContent = currentUser.name;
+
+        if (currentUser.role === 'manager') {
+            kabinetTab.classList.remove('hidden');
+            renderUsersList();
+        } else {
+            kabinetTab.classList.add('hidden');
+        }
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('nc_current_user');
+        currentUser = null;
+        document.getElementById('auth-phone').value = '';
+        document.getElementById('auth-name').value = '';
+        document.getElementById('auth-code').value = '';
+        checkPhoneRole();
+        switchTab('kataloq');
+        applyAuthState();
+    }
 
     function initSupabase() {
         const url = localStorage.getItem('nc_sb_url') || '';
@@ -531,7 +743,8 @@
 
     function createCardHTML(p) {
         const isFav = favorites.includes(p.id);
-        const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modeli haqqında məlumat almaq istəyirəm.`);
+        const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
+        const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modeli haqqında məlumat almaq istəyirəm.${userInfo}`);
         return `
             <div class="card">
                 <div class="card-img-wrap">
@@ -615,7 +828,9 @@
     function sendCalcWhatsApp() {
         const len = document.getElementById('length-range').value;
         const total = document.getElementById('calc-total').textContent;
-        const msg = encodeURIComponent(`Salam! NEOCLASS saytından hesablama:
+        const clientLine = currentUser ? `
+• Müştəri: ${currentUser.name} (${currentUser.phone})` : '';
+        const msg = encodeURIComponent(`Salam! NEOCLASS saytından hesablama:${clientLine}
 • Otaq: ${selectedRoom}
 • Uzunluq: ${len} paqon metr
 • Material: ${selectedMat}
@@ -625,38 +840,10 @@
 
     // Navigation
     function switchTab(tab) {
-        ['kataloq', 'secilmisler', 'admin'].forEach(t => {
+        ['kataloq', 'secilmisler', 'kabinet'].forEach(t => {
             document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
             document.getElementById('tab-' + t).classList.toggle('active', t === tab);
         });
-        if (tab === 'admin') checkAdminSession();
-    }
-
-    // Admin Auth
-    function getAdminPass() {
-        return localStorage.getItem('nc_admin_pass') || 'neoclass2026';
-    }
-
-    function checkAdminSession() {
-        const logged = sessionStorage.getItem('nc_admin_logged') === '1';
-        document.getElementById('admin-login-box').classList.toggle('hidden', logged);
-        document.getElementById('admin-dashboard').classList.toggle('hidden', !logged);
-    }
-
-    function loginAdmin() {
-        const val = document.getElementById('admin-pass-input').value;
-        if (val === getAdminPass()) {
-            sessionStorage.setItem('nc_admin_logged', '1');
-            document.getElementById('admin-pass-input').value = '';
-            checkAdminSession();
-        } else {
-            alert('Parol yanlışdır!');
-        }
-    }
-
-    function logoutAdmin() {
-        sessionStorage.removeItem('nc_admin_logged');
-        checkAdminSession();
     }
 
     function toggleSupabaseConfig() {
@@ -666,18 +853,14 @@
     function saveSettings() {
         const url = document.getElementById('sb-url').value.trim();
         const key = document.getElementById('sb-key').value.trim();
-        const newPass = document.getElementById('new-admin-pass').value.trim();
-
         localStorage.setItem('nc_sb_url', url);
         localStorage.setItem('nc_sb_key', key);
-        if (newPass) localStorage.setItem('nc_admin_pass', newPass);
-
         initSupabase();
         loadProducts();
         alert('Ayarlar yadda saxlanıldı!');
     }
 
-    // Admin CRUD
+    // CRUD
     async function saveProduct(e) {
         e.preventDefault();
         const editId = document.getElementById('edit-id').value;
@@ -729,7 +912,7 @@
 
     function resetAdminForm() {
         document.getElementById('edit-id').value = '';
-        document.querySelector('#admin-dashboard form').reset();
+        document.querySelector('#view-kabinet form').reset();
         document.getElementById('form-heading').textContent = "Yeni Mebel Əlavə Et";
         document.getElementById('save-prod-btn').textContent = "Mebeli Əlavə Et";
         document.getElementById('cancel-edit-btn').classList.add('hidden');
@@ -766,8 +949,27 @@
         `).join('');
     }
 
+    function renderUsersList() {
+        const users = JSON.parse(localStorage.getItem('nc_users_list') || '[]');
+        const box = document.getElementById('registered-users-list');
+        if (users.length === 0) {
+            box.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Hələ qeydiyyatdan keçən istifadəçi yoxdur.</p>';
+            return;
+        }
+        box.innerHTML = users.map(u => `
+            <div class="admin-row">
+                <div>
+                    <strong>${u.name}</strong>
+                    <div style="font-size:12px; color:var(--text-muted);">${u.phone} • ${u.date || ''}</div>
+                </div>
+                <a class="btn-wa" href="https://wa.me/994${u.phone.slice(1)}" target="_blank">WhatsApp</a>
+            </div>
+        `).join('');
+    }
+
     initSupabase();
     loadProducts();
+    applyAuthState();
 </script>
 </body>
 </html>
