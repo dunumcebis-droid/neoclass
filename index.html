@@ -1,1084 +1,773 @@
 <!DOCTYPE html>
-<html lang="az" class="scroll-smooth">
+<html lang="az">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEOCLASS — Ev Mebelləri</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        html, body {
-            overflow-x: hidden;
-            max-width: 100%;
-            width: 100%;
+        :root {
+            --bg-main: #f6f4ef;
+            --bg-card: #ffffff;
+            --primary-dark: #1d2b24;
+            --primary-green: #24362d;
+            --gold: #c69c53;
+            --gold-hover: #b48a42;
+            --text-dark: #18221d;
+            --text-muted: #656e69;
+            --border-light: #e4e0d8;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF8F5;
-            color: #1C2520;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.5;
         }
-        .font-serif-luxury {
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-box {
+            width: 44px;
+            height: 44px;
+            background-color: var(--primary-dark);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -1px;
+            border: 1px solid rgba(198, 156, 83, 0.35);
         }
-        .bg-emerald-dark {
-            background-color: #162B22;
+
+        .brand-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            line-height: 1.1;
         }
-        .text-gold {
-            color: #C5A059;
+
+        .brand-text span {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-top: 2px;
         }
-        .bg-gold {
-            background-color: #C5A059;
-        }
-        .border-gold {
-            border-color: #C5A059;
-        }
-        /* Custom Range Slider */
-        input[type=range] {
-            -webkit-appearance: none;
-            appearance: none;
+
+        .btn-outline {
             background: transparent;
-            width: 100%;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 26px;
-            width: 26px;
-            border-radius: 50%;
-            background: #C5A059;
-            border: 3px solid #162B22;
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: -10px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+            transition: all 0.2s;
         }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 6px;
+
+        .btn-outline:hover {
+            border-color: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(20, 30, 25, 0.72), rgba(20, 30, 25, 0.78)),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            padding: 56px 24px 64px;
+            color: #ffffff;
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(29, 43, 36, 0.9);
+            border: 1px solid rgba(198, 156, 83, 0.45);
+            color: #e6c687;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 600;
+            line-height: 1.12;
+            margin-bottom: 18px;
+            max-width: 680px;
+        }
+
+        .hero h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 560px;
+            margin-bottom: 30px;
+            line-height: 1.65;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 15px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            background: rgba(255,255,255,0.28);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Tabs Navigation */
+        .tabs-bar {
+            max-width: 1100px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background-color: #ffffff;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+
+        .badge-count {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-size: 12px;
+            padding: 2px 8px;
             border-radius: 999px;
         }
-        input[type=range]::-moz-range-thumb {
-            height: 26px;
-            width: 26px;
-            border-radius: 50%;
-            background: #C5A059;
-            border: 3px solid #162B22;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+
+        .tab-btn.active .badge-count {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
         }
-        input[type=range]::-moz-range-track {
+
+        /* Main Catalog Section */
+        .main-section {
+            max-width: 1100px;
+            margin: 32px auto 60px;
+            padding: 0 20px;
+        }
+
+        .section-kicker {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Filter Bar */
+        .filter-box {
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .filter-select {
             width: 100%;
-            height: 6px;
-            cursor: pointer;
-            background: rgba(255,255,255,0.28);
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-main);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(24, 34, 29, 0.08);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(29, 43, 36, 0.88);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
             border-radius: 999px;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--text-dark);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fav-btn.saved {
+            color: #c0392b;
+        }
+
+        .card-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .card-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .btn-order {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-green);
+        }
+
+        /* Panels for Favorites & Account */
+        .panel-box {
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .panel-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .panel-box p {
+            color: var(--text-muted);
+            max-width: 460px;
+            margin: 0 auto 20px;
+            font-size: 14px;
+        }
+
+        .order-form {
+            max-width: 440px;
+            margin: 0 auto;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .order-form input, .order-form select, .order-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 22, 18, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 18px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-muted);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-[#C5A059] selection:text-[#162B22]">
+<body>
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#162B22]/10 w-full">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <!-- Brand with High-Precision NC Monogram -->
-            <a href="#" onclick="switchMainTab('kataloq')" class="flex items-center gap-2.5 shrink-0">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#131F33] flex items-center justify-center shadow-sm p-1.5 border border-[#C5A059]/45">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="ncLogoGold1" x1="18" y1="12" x2="102" y2="108" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#F1D693"/>
-                                <stop offset="48%" stop-color="#C9A255"/>
-                                <stop offset="100%" stop-color="#8C6726"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Interlaced Architectural Arches (Exact Match to 120678.jpg) -->
-                        <path d="M36 14 C64 14, 83 34, 85 60" stroke="url(#ncLogoGold1)" stroke-width="4.2" stroke-linecap="butt"/>
-                        <path d="M36 22 C59 22, 75 39, 77 61" stroke="url(#ncLogoGold1)" stroke-width="3.6" stroke-linecap="butt"/>
-                        <path d="M84 14 C56 14, 37 34, 35 60 C33 88, 52 106, 82 104" stroke="url(#ncLogoGold1)" stroke-width="4.2" stroke-linecap="butt"/>
-                        <path d="M84 22 C61 22, 45 39, 43 61 C41 83, 56 97, 81 96" stroke="url(#ncLogoGold1)" stroke-width="3.6" stroke-linecap="butt"/>
-
-                        <!-- Classic Serif C on Right -->
-                        <path d="M97 38 C89 30, 77 28, 66 32 C53 37, 46 49, 46 62 C46 76, 55 88, 68 92 C79 95, 91 91, 98 82" stroke="url(#ncLogoGold1)" stroke-width="7" stroke-linecap="butt"/>
-                        <path d="M97 29 V43" stroke="url(#ncLogoGold1)" stroke-width="4.5" stroke-linecap="butt"/>
-
-                        <!-- Classic Serif N Overlapping on Left -->
-                        <path d="M22 31 H36 L70 81 V31 H80 V93 H68 L33 43 V93 H22 V31 Z" fill="url(#ncLogoGold1)" stroke="#131F33" stroke-width="2"/>
-                        <path d="M17 31 H40 M17 93 H38 M65 31 H85" stroke="url(#ncLogoGold1)" stroke-width="4" stroke-linecap="butt"/>
-                    </svg>
-                </div>
-                <div class="leading-tight">
-                    <div class="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wider text-[#162B22]">NEOCLASS</div>
-                    <div class="text-[9px] sm:text-[10px] tracking-[0.18em] text-[#C5A059] font-semibold uppercase">Ev Mebelləri</div>
-                </div>
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#162B22]/80">
-                <a href="#mainTabsBar" onclick="switchMainTab('kataloq')" class="hover:text-[#C5A059] transition">Kataloq</a>
-                <a href="#evvel-sonra" class="hover:text-[#C5A059] transition">Əvvəl / Sonra</a>
-                <a href="#kalkulyator" class="hover:text-[#C5A059] transition">Ölçü & Parametrlər</a>
-                <a href="#haqqimizda" class="hover:text-[#C5A059] transition">İstehsalat</a>
-            </nav>
-
-            <!-- Auth / Logout Button -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button id="authTriggerBtn" onclick="openAuthModal()" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition whitespace-nowrap">
-                    Daxil ol / Qeydiyyat
-                </button>
-                <div id="loggedUserBar" class="hidden items-center gap-1.5 sm:gap-2">
-                    <button id="adminOnlyBtn" onclick="toggleAdminPanel()" class="hidden bg-emerald-dark text-[#C5A059] font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl transition whitespace-nowrap">
-                        Admin Panel
-                    </button>
-                    <button onclick="logoutUser()" title="Çıxış" class="px-3.5 py-2 rounded-xl border border-[#162B22]/15 text-[#162B22]/85 hover:text-red-600 hover:border-red-200 transition text-xs sm:text-sm font-semibold">
-                        Çıxış
-                    </button>
-                </div>
+    <header>
+        <a href="#" class="brand">
+            <div class="logo-box">NC</div>
+            <div class="brand-text">
+                <h1>NEOCLASS</h1>
+                <span>EV MEBELLƏRİ</span>
             </div>
-        </div>
+        </a>
+        <button class="btn-outline" onclick="switchTab('kabinet')">Ölçü Sifarişi</button>
     </header>
 
-    <!-- ADMIN PANEL DRAWER -->
-    <section id="adminSection" class="hidden bg-[#F2EFE9] border-b border-[#162B22]/15 py-8 px-4 w-full">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex items-center justify-between mb-6">
-                <div>
-                    <span class="inline-block text-[11px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-emerald-dark text-[#C5A059] mb-1">Admin Səlahiyyəti</span>
-                    <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#162B22]">NEOCLASS İdarəetmə Paneli</h2>
-                </div>
-                <button onclick="toggleAdminPanel()" class="text-sm font-medium text-[#162B22]/70 hover:text-[#162B22] px-3 py-1.5 rounded-lg border border-[#162B22]/15">
-                    Bağla ✕
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-1 bg-white p-5 rounded-2xl border border-[#162B22]/10 shadow-sm">
-                    <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22] mb-4">Yeni Elan Yerləşdir</h3>
-                    <form onsubmit="addNewKitchen(event)" class="space-y-3.5 text-sm">
-                        <div>
-                            <label class="block font-medium mb-1">Modelin Adı</label>
-                            <input type="text" id="newTitle" required placeholder="Məs: Neoclass Gold Seriya" class="w-full px-3.5 py-2.5 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                        </div>
-                        <div>
-                            <label class="block font-medium mb-1">Otaq Kateqoriyası</label>
-                            <select id="newRoom" class="w-full px-3 py-2.5 rounded-xl border border-[#162B22]/20 bg-white">
-                                <option value="Qonaq otağı">Qonaq otağı</option>
-                                <option value="Yataq otağı">Yataq otağı</option>
-                                <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
-                                <option value="Uşaq otağı">Uşaq otağı</option>
-                            </select>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
-                                <label class="block font-medium mb-1">Üslub</label>
-                                <select id="newStyle" class="w-full px-3 py-2.5 rounded-xl border border-[#162B22]/20 bg-white">
-                                    <option value="Neoclass">Neoclass</option>
-                                    <option value="Modern">Modern</option>
-                                    <option value="Klassik">Klassik</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-medium mb-1">Material</label>
-                                <select id="newMaterial" class="w-full px-3 py-2.5 rounded-xl border border-[#162B22]/20 bg-white">
-                                    <option value="MDF Boya">MDF Boya</option>
-                                    <option value="Akril">Akril</option>
-                                    <option value="Membran">Membran</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block font-medium mb-1">1 Paqon Metr Qiyməti (₼)</label>
-                            <input type="number" id="newPrice" required placeholder="Məs: 650" class="w-full px-3.5 py-2.5 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                        </div>
-                        <div>
-                            <label class="block font-medium mb-1">Şəkil Linki (URL)</label>
-                            <input type="url" id="newImage" required value="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=900" class="w-full px-3.5 py-2.5 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                        </div>
-                        <button type="submit" class="w-full bg-emerald-dark hover:bg-[#1f3b2f] text-[#C5A059] font-semibold py-3 rounded-xl transition">
-                            Elanı Dərc Et
-                        </button>
-                    </form>
-                </div>
-
-                <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-[#162B22]/10 shadow-sm">
-                    <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22] mb-4">Qeydiyyatdan Keçmiş İstifadəçilər</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
-                            <thead>
-                                <tr class="border-b border-[#162B22]/10 text-[#162B22]/60">
-                                    <th class="py-2.5 pr-3">Ad Soyad</th>
-                                    <th class="py-2.5 pr-3">Mobil Nömrə</th>
-                                    <th class="py-2.5">Tarix</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminUsersTable" class="divide-y divide-[#162B22]/10"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-badge">BİRBAŞA İSTEHSALATDAN SİFARİŞ</div>
+            <h2>Evinizin Ruhuna Uyğun <span>Neoclass</span> Zəriflik</h2>
+            <p>Vasitəçisiz, birbaşa öz istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl bütün ev mebellərini hazırlayırıq.</p>
+            <button class="btn-gold" onclick="document.getElementById('kataloq-bolmesi').scrollIntoView({behavior: 'smooth'})">Kataloqa Bax</button>
         </div>
     </section>
 
-    <!-- Hero Section -->
-    <section class="relative bg-emerald-dark text-white overflow-hidden w-full">
-        <div class="absolute inset-0 opacity-30">
-            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Neoclass Ev Mebelləri" class="w-full h-full object-cover">
-        </div>
-        <div class="relative max-w-7xl mx-auto px-5 sm:px-6 py-14 sm:py-24">
-            <div class="max-w-2xl">
-                <div class="inline-block px-4 py-1.5 rounded-full border border-[#C5A059]/40 bg-[#162B22]/85 text-[#C5A059] text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-5">
-                    Birbaşa İstehsalat İstehsalatındən Sifariş
-                </div>
-                <h1 class="font-serif-luxury text-4xl sm:text-6xl font-bold leading-[1.12] mb-5">
-                    Evinizin Ruhuna Uyğun <span class="italic text-[#C5A059]">Neoclass</span> Zəriflik
-                </h1>
-                <p class="text-white/85 text-base sm:text-lg leading-relaxed mb-7 max-w-xl">
-                    Vasitəçisiz, birbaşa öz mebel istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl ev mebelləri hazırlayırıq.
-                </p>
-                <div>
-                    <button type="button" onclick="activateSection('kataloq')" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-bold px-8 py-3.5 rounded-xl text-sm sm:text-base transition shadow-lg">
-                        Kataloqa Bax
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
+    <nav class="tabs-bar">
+        <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
+        <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
+        <button class="tab-btn" id="tab-kabinet" onclick="switchTab('kabinet')">Kabinetim</button>
+    </nav>
 
-    <!-- NAVIGATION BAR (Kataloq | Seçilmişlər | Kabinetim) -->
-    <section id="mainTabsBar" class="bg-[#FAF8F5] border-b border-[#162B22]/10 sticky top-16 sm:top-20 z-30 w-full shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
-            <div class="grid grid-cols-3 gap-2 sm:max-w-lg">
-                <button type="button" id="tabBtnKataloq" onclick="switchMainTab('kataloq')" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-dark text-[#C5A059] shadow-sm transition text-center">
-                    Kataloq
-                </button>
-                <button type="button" id="tabBtnSecilmisler" onclick="switchMainTab('secilmisler')" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-white border border-[#162B22]/15 text-[#162B22] hover:border-[#C5A059] transition text-center flex items-center justify-center gap-1.5">
-                    <span>Seçilmişlər</span>
-                    <span id="wishlistCountBadge" class="text-[11px] bg-[#C5A059]/25 text-[#162B22] px-1.5 py-0.2 rounded-full">0</span>
-                </button>
-                <button type="button" id="tabBtnKabinetim" onclick="switchMainTab('kabinetim')" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-white border border-[#162B22]/15 text-[#162B22] hover:border-[#C5A059] transition text-center">
-                    Kabinetim
-                </button>
-            </div>
-        </div>
-    </section>
+    <main class="main-section" id="kataloq-bolmesi">
+        <!-- KATALOQ BÖLMƏSİ -->
+        <div id="view-kataloq">
+            <div class="section-kicker">İSTEHSALATIMIZIN İŞLƏRİ</div>
+            <h2 class="section-title">Ev Mebeli Modelləri</h2>
 
-    <!-- TAB 1: KATALOQ SECTION -->
-    <section id="kataloq" class="pt-6 pb-8 sm:pt-10 sm:pb-10 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-                <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">İstehsalatımızın İşləri</span>
-                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Mebel Modelləri</h2>
-            </div>
-            <!-- Filter Bar -->
-            <div class="bg-white p-3 rounded-2xl border border-[#162B22]/10 shadow-sm flex flex-wrap items-center gap-2">
-                <select id="roomFilter" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-[#162B22]/15 text-xs sm:text-sm bg-[#FAF8F5] font-medium focus:outline-none focus:border-[#C5A059]">
-                    <option value="Hamısı">Bütün otaqlar</option>
-                    <option value="Qonaq otağı">Qonaq otağı</option>
-                    <option value="Yataq otağı">Yataq otağı</option>
-                    <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
-                    <option value="Uşaq otağı">Uşaq otağı</option>
+            <div class="filter-box">
+                <select class="filter-select" id="filter-category" onchange="renderProducts()">
+                    <option value="all">Bütün otaqlar</option>
+                    <option value="Mətbəx">Mətbəx mebelləri</option>
+                    <option value="Qonaq otağı">Qonaq otağı mebelləri</option>
+                    <option value="Yataq otağı">Yataq otağı mebelləri</option>
+                    <option value="Dəhliz və Qarderob">Dəhliz və Qarderob</option>
                 </select>
-                <select id="styleFilter" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-[#162B22]/15 text-xs sm:text-sm bg-[#FAF8F5] font-medium focus:outline-none focus:border-[#C5A059]">
-                    <option value="Hamısı">Bütün üslublar</option>
-                    <option value="Neoclass">Neoclass</option>
+                <select class="filter-select" id="filter-style" onchange="renderProducts()">
+                    <option value="all">Bütün üslublar</option>
+                    <option value="Neoklassika">Neoklassika</option>
                     <option value="Modern">Modern</option>
                     <option value="Klassik">Klassik</option>
                 </select>
-                <select id="materialFilter" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-[#162B22]/15 text-xs sm:text-sm bg-[#FAF8F5] font-medium focus:outline-none focus:border-[#C5A059]">
-                    <option value="Hamısı">Bütün materiallar</option>
-                    <option value="MDF Boya">MDF Boya</option>
-                    <option value="Akril">Akril</option>
-                    <option value="Membran">Membran</option>
+                <select class="filter-select" id="filter-material" onchange="renderProducts()">
+                    <option value="all">Bütün materiallar</option>
+                    <option value="MDF Boya">MDF Boya (Türkiyə / Almaniya)</option>
+                    <option value="Akril">Akril Panel</option>
+                    <option value="Laminat">Egger Laminat (Almaniya)</option>
                 </select>
-                <button type="button" onclick="resetFilters()" class="px-3 py-2 rounded-xl bg-[#F2EFE9] hover:bg-[#e7e2d9] text-[#162B22] text-xs sm:text-sm font-semibold transition">
-                    Sıfırla
-                </button>
+            </div>
+
+            <div class="grid" id="products-grid"></div>
+        </div>
+
+        <!-- SEÇİLMİŞLƏR BÖLMƏSİ -->
+        <div id="view-secilmisler" class="hidden">
+            <div class="section-kicker">BƏYƏNDİKLƏRİNİZ</div>
+            <h2 class="section-title">Seçilmiş Mebellər</h2>
+            <div class="grid" id="favorites-grid"></div>
+            <div class="panel-box hidden" id="empty-fav-box">
+                <h3>Seçilmişlər siyahınız boşdur</h3>
+                <p>Kataloqdan bəyəndiyiniz ev mebeli modellərinin üzərindəki ürək işarəsinə klikləyərək onları burada saxlaya bilərsiniz.</p>
+                <button class="btn-gold" onclick="switchTab('kataloq')">Kataloqa Qayıt</button>
             </div>
         </div>
 
-        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- TAB 2: SEÇİLMİŞLƏR SECTION -->
-    <section id="secilmislerSection" class="hidden pt-6 pb-10 sm:pt-10 px-4 sm:px-6 max-w-7xl mx-auto w-full">
-        <div class="flex items-center justify-between mb-6">
-            <div>
-                <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Bəyəndikləriniz</span>
-                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Seçilmiş Mebel Modelləri</h2>
-            </div>
-            <button type="button" onclick="switchMainTab('kataloq')" class="text-xs sm:text-sm font-semibold text-[#162B22] bg-white border border-[#162B22]/15 px-4 py-2 rounded-xl hover:border-[#C5A059]">
-                ← Kataloqa qayıt
-            </button>
-        </div>
-        <div id="wishlistGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- TAB 3: KABİNETİM SECTION -->
-    <section id="kabinetimSection" class="hidden pt-6 pb-10 sm:pt-10 px-4 sm:px-6 max-w-4xl mx-auto w-full">
-        <div class="flex items-center justify-between mb-6">
-            <div>
-                <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Müştəri Profili</span>
-                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Şəxsi Kabinetim</h2>
-            </div>
-            <button type="button" onclick="switchMainTab('kataloq')" class="text-xs sm:text-sm font-semibold text-[#162B22] bg-white border border-[#162B22]/15 px-4 py-2 rounded-xl hover:border-[#C5A059]">
-                ← Kataloqa qayıt
-            </button>
-        </div>
-
-        <div id="kabinetContentBox"></div>
-    </section>
-
-    <!-- Before & After Comparison Section -->
-    <section id="evvel-sonra" class="py-8 sm:py-12 px-4 sm:px-6 max-w-4xl mx-auto w-full">
-        <div class="text-center mb-6">
-            <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Real Nəticə</span>
-            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Boş Divarlardan Xəyalınızdakı Ev Mebeliə</h2>
-            <p class="text-sm text-[#162B22]/70 max-w-xl mx-auto mt-2">
-                Mərkəzdəki xətti sağa və sola sürüşdürərək təmir sonrası boş otağın Neoclass toxunuşu ilə necə dəyişdiyini görün.
-            </p>
-        </div>
-
-        <div id="baContainer" class="relative w-full h-72 sm:h-[420px] rounded-3xl overflow-hidden shadow-xl border border-[#162B22]/15 select-none" style="touch-action: none;">
-            <!-- After Image (Installed Neoclass Kitchen) -->
-            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Sonra Neoclass Ev Mebeli" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
-            <span class="absolute top-4 right-4 z-10 bg-[#162B22]/90 text-[#C5A059] text-[11px] font-bold px-3 py-1.5 rounded-full tracking-wide pointer-events-none">
-                SONRA (NEOCLASS)
-            </span>
-
-            <!-- Before Image (Empty Room) -->
-            <div id="baBeforeWrap" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
-                <img src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Əvvəl Boş Otaq" class="w-full h-full object-cover grayscale contrast-75">
-                <span class="absolute top-4 left-4 z-10 bg-black/75 text-white text-[11px] font-bold px-3 py-1.5 rounded-full tracking-wide">
-                    ƏVVƏL (BOŞ OTAQ)
-                </span>
-            </div>
-
-            <!-- Divider Line & Handle -->
-            <div id="baHandle" class="absolute top-0 bottom-0 w-1 bg-[#C5A059] cursor-ew-resize z-20" style="left: 50%; transform: translateX(-50%);">
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#162B22] border-2 border-[#C5A059] text-[#C5A059] flex items-center justify-center shadow-lg font-bold text-sm">
-                    ⇄
-                </div>
+        <!-- KABİNETİM / SİFARİŞ BÖLMƏSİ -->
+        <div id="view-kabinet" class="hidden">
+            <div class="section-kicker">FƏRDİ LAYİHƏLƏNDİRMƏ</div>
+            <h2 class="section-title">Ölçü və Qiymət Hesablanması</h2>
+            <div class="panel-box">
+                <h3>Eviniz üçün pulsuz ölçü və konsultasiya</h3>
+                <p>Mətbəx, yataq, qonaq otağı və ya dəhliz mebeli sifarişi üçün məlumatlarınızı qeyd edin, ustamız sizinlə əlaqə saxlasın.</p>
+                <form class="order-form" onsubmit="submitOrder(event)">
+                    <input type="text" id="cust-name" placeholder="Adınız və Soyadınız" required>
+                    <input type="tel" id="cust-phone" placeholder="Əlaqə nömrəniz (məs: 050 000 00 00)" required>
+                    <select id="cust-room">
+                        <option value="Ümumi ev mebeli">Ümumi ev mebeli (komplekt)</option>
+                        <option value="Mətbəx mebeli">Mətbəx mebeli</option>
+                        <option value="Qonaq otağı mebeli">Qonaq otağı mebeli</option>
+                        <option value="Yataq otağı mebeli">Yataq otağı mebeli</option>
+                        <option value="Dəhliz / Qarderob">Dəhliz / Qarderob</option>
+                    </select>
+                    <textarea rows="3" id="cust-note" placeholder="İstədiyiniz üslub, ölçü və ya qeydləriniz..."></textarea>
+                    <button type="submit" class="btn-gold">Sifariş Sorğusu Göndər</button>
+                </form>
+                <p id="order-success" class="hidden" style="color: #1e6b3b; font-weight: 600; margin-top: 16px;">Müraciətiniz qəbul olundu! Tezliklə sizinlə əlaqə saxlanılacaq.</p>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Configurator / Length & Parameters Section -->
-    <section id="kalkulyator" class="py-8 sm:py-12 px-4 sm:px-6 max-w-4xl mx-auto w-full">
-        <div class="bg-emerald-dark text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-[#C5A059]/20">
-            <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Ölçü və Material Seçimi</span>
-            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-1 mb-3">Ev Mebeli Parametrləri</h2>
-            <p class="text-white/75 text-sm sm:text-base mb-8">
-                Mebelinizin təxmini ölçüsünü və üstünlük verdiyiniz materialları seçib birbaşa WhatsApp-da bizə göndərin.
-            </p>
-
-            <!-- Room Type Selection -->
-            <div class="mb-7">
-                <div class="text-sm font-medium text-white/90 mb-3">Otaq Növü</div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="roomTypeOptions">
-                    <button type="button" onclick="selectParam('room', 'Qonaq otağı', this)" class="param-room active text-left p-3 rounded-2xl border-2 border-[#C5A059] bg-[#C5A059]/15 transition">
-                        <div class="font-semibold text-xs sm:text-sm text-[#C5A059]">Qonaq otağı</div>
-                        <div class="text-[11px] text-white/70 mt-0.5">TV stend, vitrin</div>
-                    </button>
-                    <button type="button" onclick="selectParam('room', 'Yataq otağı', this)" class="param-room text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-xs sm:text-sm">Yataq otağı</div>
-                        <div class="text-[11px] text-white/60 mt-0.5">Karyola, dolab, komod</div>
-                    </button>
-                    <button type="button" onclick="selectParam('room', 'Dəhliz & Qarderob', this)" class="param-room text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-xs sm:text-sm">Dəhliz & Qarderob</div>
-                        <div class="text-[11px] text-white/60 mt-0.5">Giriş şkafı, askılıq</div>
-                    </button>
-                    <button type="button" onclick="selectParam('room', 'Uşaq otağı', this)" class="param-room text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-xs sm:text-sm">Uşaq otağı</div>
-                        <div class="text-[11px] text-white/60 mt-0.5">Çarpayı, yazı masası</div>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Length Slider with Live Synced Readout -->
-            <div class="mb-8">
-                <div class="flex items-center justify-between gap-4 mb-4">
-                    <label for="lengthRange" class="text-sm sm:text-base font-medium text-white/90">
-                        Mebelin ümumi uzunluğu (paqon metr)
-                    </label>
-                    <div class="bg-white/10 border border-[#C5A059]/40 px-4 py-2 rounded-xl text-center shrink-0 min-w-[82px]">
-                        <span id="lengthDisplayTop" class="text-xl font-bold text-[#C5A059]">4.5</span>
-                        <span class="text-xs text-white/80 block">metr</span>
-                    </div>
-                </div>
-
-                <div class="relative pt-8 pb-2">
-                    <div id="sliderBubble" class="absolute top-0 -translate-x-1/2 bg-[#C5A059] text-[#162B22] text-xs font-bold px-2.5 py-1 rounded-lg shadow-md pointer-events-none whitespace-nowrap" style="left: 25%;">
-                        4.5 metr
-                    </div>
-                    <input type="range" id="lengthRange" min="2" max="12" step="0.5" value="4.5" oninput="updateMeterUI(this.value)" onchange="updateMeterUI(this.value)" class="w-full">
-                </div>
-                <div class="flex justify-between text-xs text-white/50 mt-1">
-                    <span>2 m</span>
-                    <span>7 m</span>
-                    <span>12 m</span>
-                </div>
-            </div>
-
-            <!-- Facade Material -->
-            <div class="mb-7">
-                <div class="text-sm font-medium text-white/90 mb-3">Fasad Materialı</div>
-                <div class="grid grid-cols-2 gap-3" id="facadeOptions">
-                    <button type="button" onclick="selectParam('facade', 'Laminat (320 ₼/m)', this)" class="param-facade text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-sm">Laminat</div>
-                        <div class="text-xs text-white/60 mt-0.5">320 ₼/m</div>
-                    </button>
-                    <button type="button" onclick="selectParam('facade', 'Membran (450 ₼/m)', this)" class="param-facade text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-sm">Membran</div>
-                        <div class="text-xs text-white/60 mt-0.5">450 ₼/m</div>
-                    </button>
-                    <button type="button" onclick="selectParam('facade', 'Akril (550 ₼/m)', this)" class="param-facade text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-sm">Akril</div>
-                        <div class="text-xs text-white/60 mt-0.5">550 ₼/m</div>
-                    </button>
-                    <button type="button" onclick="selectParam('facade', 'MDF Boya (680 ₼/m)', this)" class="param-facade active text-left p-3.5 rounded-2xl border-2 border-[#C5A059] bg-[#C5A059]/15 transition">
-                        <div class="font-semibold text-sm text-[#C5A059]">MDF Boya</div>
-                        <div class="text-xs text-white/80 mt-0.5">680 ₼/m</div>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Countertop Type -->
-            <div class="mb-7">
-                <div class="text-sm font-medium text-white/90 mb-3">Dəzgah (Stolüstü) Növü</div>
-                <div class="grid grid-cols-3 gap-2.5" id="countertopOptions">
-                    <button type="button" onclick="selectParam('countertop', 'Standart Postforming', this)" class="param-countertop active text-left p-3 rounded-2xl border-2 border-[#C5A059] bg-[#C5A059]/15 transition">
-                        <div class="font-semibold text-xs sm:text-sm text-[#C5A059]">Standart Postforming</div>
-                        <div class="text-[11px] text-white/75 mt-1">Qiymətə daxil</div>
-                    </button>
-                    <button type="button" onclick="selectParam('countertop', 'Akril Tökmə Daş (+140 ₼/m)', this)" class="param-countertop text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-xs sm:text-sm">Akril Tökmə Daş</div>
-                        <div class="text-[11px] text-white/60 mt-1">+140 ₼/m</div>
-                    </button>
-                    <button type="button" onclick="selectParam('countertop', 'Kvars / Mərmər (+220 ₼/m)', this)" class="param-countertop text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
-                        <div class="font-semibold text-xs sm:text-sm">Kvars / Mərmər</div>
-                        <div class="text-[11px] text-white/60 mt-1">+220 ₼/m</div>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Blum Mechanisms Checkbox -->
-            <label class="flex items-center justify-between gap-3 p-4 rounded-2xl border border-white/15 bg-white/5 cursor-pointer mb-8">
-                <div>
-                    <div class="font-semibold text-sm">Blum (Avstriya) vakum mexanizmlər</div>
-                    <div class="text-xs text-white/60">Səssiz bağlanan petlələr və tandem siyirmələr</div>
-                </div>
-                <input type="checkbox" id="blumCheck" checked class="w-5 h-5 accent-[#C5A059] rounded">
-            </label>
-
-            <!-- WhatsApp Button -->
-            <button type="button" onclick="sendParamsToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-4 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-3 text-base transition">
-                <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                <span>WhatsApp-a Keç</span>
-            </button>
-        </div>
-    </section>
-
-    <!-- Footer (With High-Precision NC Monogram) -->
-    <footer id="haqqimizda" class="bg-emerald-dark text-white/80 py-10 px-4 sm:px-6 mt-10 border-t border-white/10 w-full">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-[#131F33] flex items-center justify-center p-1.5 border border-[#C5A059]/45">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="ncLogoGold2" x1="18" y1="12" x2="102" y2="108" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#F1D693"/>
-                                <stop offset="48%" stop-color="#C9A255"/>
-                                <stop offset="100%" stop-color="#8C6726"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M36 14 C64 14, 83 34, 85 60" stroke="url(#ncLogoGold2)" stroke-width="4.2" stroke-linecap="butt"/>
-                        <path d="M36 22 C59 22, 75 39, 77 61" stroke="url(#ncLogoGold2)" stroke-width="3.6" stroke-linecap="butt"/>
-                        <path d="M84 14 C56 14, 37 34, 35 60 C33 88, 52 106, 82 104" stroke="url(#ncLogoGold2)" stroke-width="4.2" stroke-linecap="butt"/>
-                        <path d="M84 22 C61 22, 45 39, 43 61 C41 83, 56 97, 81 96" stroke="url(#ncLogoGold2)" stroke-width="3.6" stroke-linecap="butt"/>
-                        <path d="M97 38 C89 30, 77 28, 66 32 C53 37, 46 49, 46 62 C46 76, 55 88, 68 92 C79 95, 91 91, 98 82" stroke="url(#ncLogoGold2)" stroke-width="7" stroke-linecap="butt"/>
-                        <path d="M97 29 V43" stroke="url(#ncLogoGold2)" stroke-width="4.5" stroke-linecap="butt"/>
-                        <path d="M22 31 H36 L70 81 V31 H80 V93 H68 L33 43 V93 H22 V31 Z" fill="url(#ncLogoGold2)" stroke="#131F33" stroke-width="2"/>
-                        <path d="M17 31 H40 M17 93 H38 M65 31 H85" stroke="url(#ncLogoGold2)" stroke-width="4" stroke-linecap="butt"/>
-                    </svg>
-                </div>
-                <div class="font-serif-luxury text-2xl font-bold text-white tracking-wider">NEOCLASS</div>
-            </div>
-            <div class="text-xs text-white/60">
-                © 2026 NEOCLASS Ev Mebelləri. Bütün hüquqlar qorunur.
-            </div>
-        </div>
+    <footer>
+        <strong>NEOCLASS EV MEBELLƏRİ</strong>
+        <p>Mətbəx, qonaq, yataq otağı və dəhliz mebellərinin fərdi ölçü ilə hazırlanması.</p>
     </footer>
 
-    <!-- Auth Modal -->
-    <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-[#162B22]/50 hover:text-[#162B22] text-lg">✕</button>
-            <div class="font-serif-luxury text-3xl font-bold text-[#162B22] mb-1">NEOCLASS</div>
-            <p class="text-xs text-[#162B22]/60 mb-6">Hesabınıza daxil olun və ya birbaşa qeydiyyatdan keçin</p>
-
-            <div class="grid grid-cols-2 gap-2 p-1 bg-[#F2EFE9] rounded-xl mb-5 text-sm font-semibold">
-                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-[#162B22] shadow-sm transition">Daxil ol</button>
-                <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-[#162B22]/60 transition">Qeydiyyat</button>
-            </div>
-
-            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 text-sm">
-                <div>
-                    <label class="block font-medium mb-1">Mobil nömrə</label>
-                    <input type="tel" id="loginPhone" required placeholder="050 123 45 67" class="w-full px-4 py-3 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                </div>
-                <div>
-                    <label class="block font-medium mb-1">Parol</label>
-                    <input type="password" id="loginPass" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                </div>
-                <button type="submit" class="w-full bg-emerald-dark text-[#C5A059] font-bold py-3.5 rounded-xl transition">
-                    Daxil ol
-                </button>
-                <p class="text-[11px] text-center text-[#162B22]/50">
-                    Admin girişi üçün: nömrə <b>admin</b>, parol <b>admin123</b>
-                </p>
-            </form>
-
-            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4 text-sm">
-                <div>
-                    <label class="block font-medium mb-1">Ad və Soyad</label>
-                    <input type="text" id="regName" required placeholder="Məs: Elvin Məmmədov" class="w-full px-4 py-3 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                </div>
-                <div>
-                    <label class="block font-medium mb-1">Mobil nömrə</label>
-                    <input type="tel" id="regPhone" required placeholder="050 123 45 67" class="w-full px-4 py-3 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                </div>
-                <div>
-                    <label class="block font-medium mb-1">Parol</label>
-                    <input type="password" id="regPass" required placeholder="Minimum 4 simvol" class="w-full px-4 py-3 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
-                </div>
-                <button type="submit" class="w-full bg-[#C5A059] text-[#162B22] font-bold py-3.5 rounded-xl transition">
-                    Qeydiyyatı Tamamla
-                </button>
+    <!-- Sifariş Modalı -->
+    <div class="modal-backdrop hidden" id="order-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="section-kicker">SÜRƏTLİ SİFARİŞ</div>
+            <h3 id="modal-title" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; margin-bottom: 12px;">Model Sifarişi</h3>
+            <form class="order-form" onsubmit="submitModalOrder(event)">
+                <input type="text" id="modal-name" placeholder="Adınız" required>
+                <input type="tel" id="modal-phone" placeholder="Telefon nömrəniz" required>
+                <textarea rows="2" id="modal-note" placeholder="Ölçü və ya rəng istəyiniz"></textarea>
+                <button type="submit" class="btn-gold">Sorğunu Təsdiqlə</button>
             </form>
         </div>
     </div>
 
     <script>
-        const WHATSAPP_NUMBER = "994505550099";
-
-        const KITCHEN_CATALOG_DATA = [
+        const products = [
             {
-                id: 301,
-                title: "Neoclass Qonaq Dəsti",
-                room: "Qonaq otağı",
-                style: "Neoclass",
+                id: 1,
+                title: "Verona Neoclass Mətbəx",
+                category: "Mətbəx",
+                style: "Neoklassika",
                 material: "MDF Boya",
-                price: 680,
-                image: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=900"
+                price: "Ölçüyə uyğun",
+                desc: "Almaniya mexanizmləri və mat MDF boya örtüklü zərif neoklassik mətbəx dəsti.",
+                img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
             },
             {
-                id: 302,
-                title: "Royal Yataq Dəsti",
-                room: "Yataq otağı",
-                style: "Neoclass",
+                id: 2,
+                title: "Milano Qonaq Otağı Dəsti",
+                category: "Qonaq otağı",
+                style: "Neoklassika",
                 material: "MDF Boya",
-                price: 720,
-                image: "https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=900"
+                price: "Ölçüyə uyğun",
+                desc: "TV stend, vitrin və konsoldan ibarət fərdi ölçülü qonaq otağı mebeli.",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
             },
             {
-                id: 303,
-                title: "Minimalist Qarderob Şkaf",
-                room: "Dəhliz & Qarderob",
-                style: "Modern",
-                material: "Akril",
-                price: 550,
-                image: "https://images.pexels.com/photos/6585757/pexels-photo-6585757.jpeg?auto=compress&cs=tinysrgb&w=900"
-            },
-            {
-                id: 304,
-                title: "Klassik Qoz Qonaq Otağı",
-                room: "Qonaq otağı",
+                id: 3,
+                title: "Palermo Yataq Otağı",
+                category: "Yataq otağı",
                 style: "Klassik",
                 material: "MDF Boya",
-                price: 640,
-                image: "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=900"
+                price: "Ölçüyə uyğun",
+                desc: "Yumşaq başlıqlı çarpayı, geniş dolab və komod daxil olmaqla tam yataq dəsti.",
+                img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
             },
             {
-                id: 305,
-                title: "Zərif Uşaq Otağı Dəsti",
-                room: "Uşaq otağı",
-                style: "Neoclass",
-                material: "Membran",
-                price: 590,
-                image: "https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg?auto=compress&cs=tinysrgb&w=900"
+                id: 4,
+                title: "Florentsiya Dəhliz və Qarderob",
+                category: "Dəhliz və Qarderob",
+                style: "Neoklassika",
+                material: "Laminat",
+                price: "Ölçüyə uyğun",
+                desc: "Tavandan döşəməyə qədər güzgülü və gizli işıqlı funksional dəhliz qarderobu.",
+                img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
             },
             {
-                id: 306,
-                title: "Antrasit Dəhliz & Komod",
-                room: "Dəhliz & Qarderob",
+                id: 5,
+                title: "Luna Modern Mətbəx",
+                category: "Mətbəx",
                 style: "Modern",
                 material: "Akril",
-                price: 570,
-                image: "https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg?auto=compress&cs=tinysrgb&w=900"
+                price: "Ölçüyə uyğun",
+                desc: "Cızılmaya davamlı Türkiyə akril panelləri və yumşaq bağlanan Blum sistemləri.",
+                img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                title: "Aurelia Geyim Otağı",
+                category: "Dəhliz və Qarderob",
+                style: "Modern",
+                material: "Laminat",
+                price: "Ölçüyə uyğun",
+                desc: "Almaniya Egger materialından hazırlanan şüşə vitrinli müasir qarderob sistemi.",
+                img: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80"
             }
         ];
 
-        ['neoclass_kitchens', 'neoclass_kitchens_v2', 'neoclass_kitchens_v3'].forEach(k => localStorage.removeItem(k));
+        let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
 
-        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v5')) || KITCHEN_CATALOG_DATA;
-        let users = JSON.parse(localStorage.getItem('neoclass_users')) || [
-            { name: "Rəşad Əliyev", phone: "050 444 22 11", pass: "1234", date: "05.12.2026" }
-        ];
-        let currentUser = JSON.parse(localStorage.getItem('neoclass_current_user')) || null;
-        let wishlist = JSON.parse(localStorage.getItem('neoclass_wishlist_v5')) || [];
-
-        let selectedParams = {
-            room: "Qonaq otağı",
-            length: "4.5",
-            facade: "MDF Boya (680 ₼/m)",
-            countertop: "Standart Postforming"
-        };
-
-        function switchMainTab(tabName) {
-            const secKataloq = document.getElementById('kataloq');
-            const secSecilmisler = document.getElementById('secilmislerSection');
-            const secKabinetim = document.getElementById('kabinetimSection');
-
-            const btnKataloq = document.getElementById('tabBtnKataloq');
-            const btnSecilmisler = document.getElementById('tabBtnSecilmisler');
-            const btnKabinetim = document.getElementById('tabBtnKabinetim');
-
-            [btnKataloq, btnSecilmisler, btnKabinetim].forEach(btn => {
-                btn.classList.remove('bg-emerald-dark', 'text-[#C5A059]', 'shadow-sm');
-                btn.classList.add('bg-white', 'border', 'border-[#162B22]/15', 'text-[#162B22]');
-            });
-
-            secKataloq.classList.add('hidden');
-            secSecilmisler.classList.add('hidden');
-            secKabinetim.classList.add('hidden');
-
-            if (tabName === 'kataloq') {
-                secKataloq.classList.remove('hidden');
-                btnKataloq.classList.remove('bg-white', 'border', 'border-[#162B22]/15', 'text-[#162B22]');
-                btnKataloq.classList.add('bg-emerald-dark', 'text-[#C5A059]', 'shadow-sm');
-                renderCatalog();
-            } else if (tabName === 'secilmisler') {
-                secSecilmisler.classList.remove('hidden');
-                btnSecilmisler.classList.remove('bg-white', 'border', 'border-[#162B22]/15', 'text-[#162B22]');
-                btnSecilmisler.classList.add('bg-emerald-dark', 'text-[#C5A059]', 'shadow-sm');
-                renderWishlist();
-            } else if (tabName === 'kabinetim') {
-                secKabinetim.classList.remove('hidden');
-                btnKabinetim.classList.remove('bg-white', 'border', 'border-[#162B22]/15', 'text-[#162B22]');
-                btnKabinetim.classList.add('bg-emerald-dark', 'text-[#C5A059]', 'shadow-sm');
-                renderKabinetim();
+        function toggleFav(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(item => item !== id);
+            } else {
+                favorites.push(id);
             }
+            localStorage.setItem('neoclass_favs', JSON.stringify(favorites));
+            updateFavCount();
+            renderProducts();
+            renderFavorites();
         }
 
-        function activateSection(tabName) {
-            switchMainTab(tabName);
-            const bar = document.getElementById('mainTabsBar');
-            if (bar) {
-                bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+        function updateFavCount() {
+            document.getElementById('fav-count').textContent = favorites.length;
         }
 
-        function renderKabinetim() {
-            const box = document.getElementById('kabinetContentBox');
-            if (!currentUser) {
-                box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#162B22]/10 shadow-sm text-center">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-dark text-[#C5A059] font-serif-luxury text-2xl font-bold flex items-center justify-center mx-auto mb-4">N</div>
-                    <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22] mb-2">Şəxsi Kabinetə Daxil Olun</h3>
-                    <p class="text-sm text-[#162B22]/70 max-w-md mx-auto mb-6">
-                        Sifarişinizin istehsalatdakı hazırlanma mərhələsini izləmək, ölçülərinizi və seçilmiş modelləri yadda saxlamaq üçün hesabınıza daxil olun.
-                    </p>
-                    <button onclick="openAuthModal()" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-bold px-7 py-3 rounded-xl text-sm transition">
-                        Daxil ol / Qeydiyyat
-                    </button>
-                </div>`;
-                return;
-            }
-
-            box.innerHTML = `
-            <div class="space-y-6">
-                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#162B22]/10 shadow-sm flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-dark text-[#C5A059] font-serif-luxury text-xl font-bold flex items-center justify-center">
-                            ${currentUser.name.charAt(0).toUpperCase()}
-                        </div>
-                        <div>
-                            <div class="font-bold text-base text-[#162B22]">${currentUser.name}</div>
-                            <div class="text-xs text-[#162B22]/60">Mobil: ${currentUser.phone} • Üzv tarixi: ${currentUser.date || '2026'}</div>
-                        </div>
-                    </div>
-                    <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#F2EFE9] text-[#162B22]">
-                        Seçilmiş model sayı: <b>${wishlist.length}</b>
-                    </span>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#162B22]/10 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22]">Sifarişin İstehsalatdakı Statusu</h3>
-                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-dark text-[#C5A059]">Aktiv İstehsalat</span>
-                    </div>
-                    <p class="text-xs text-[#162B22]/65 mb-5">Sifariş verdikdən sonra mebelinizin hazırlanma mərhələləri burada canlı yenilənir:</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                        <div class="p-3.5 rounded-2xl bg-[#F2EFE9] border border-[#C5A059]">
-                            <div class="font-bold text-[#162B22]">1. Ölçü & 3D Dizayn</div>
-                            <div class="text-[#162B22]/60 mt-1">Tamamlandı ✓</div>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-[#F2EFE9] border border-[#C5A059]">
-                            <div class="font-bold text-[#162B22]">2. CNC Kəsim</div>
-                            <div class="text-[#162B22]/60 mt-1">İcra olunur...</div>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#162B22]/10 opacity-65">
-                            <div class="font-bold text-[#162B22]">3. Boya & Yığım</div>
-                            <div class="text-[#162B22]/60 mt-1">Gözlənilir</div>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#162B22]/10 opacity-65">
-                            <div class="font-bold text-[#162B22]">4. Çatdırılma & Montaj</div>
-                            <div class="text-[#162B22]/60 mt-1">Gözlənilir</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-emerald-dark text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                        <div class="text-xs text-[#C5A059] font-bold uppercase tracking-wider">Son Seçilmiş Ölçü Parametriniz</div>
-                        <div class="text-sm sm:text-base font-semibold mt-1">
-                            ${selectedParams.length} metr • ${selectedParams.facade} • ${selectedParams.countertop}
-                        </div>
-                    </div>
-                    <button type="button" onclick="sendParamsToWhatsApp()" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition shrink-0">
-                        WhatsApp-da Təsdiqlə
-                    </button>
-                </div>
-            </div>`;
-        }
-
-        function initBeforeAfterSlider() {
-            const container = document.getElementById('baContainer');
-            const beforeWrap = document.getElementById('baBeforeWrap');
-            const handle = document.getElementById('baHandle');
-            if (!container || !beforeWrap || !handle) return;
-
-            let isDragging = false;
-
-            function moveSlider(clientX) {
-                const rect = container.getBoundingClientRect();
-                let x = clientX - rect.left;
-                if (x < 0) x = 0;
-                if (x > rect.width) x = rect.width;
-                const percent = (x / rect.width) * 100;
-                beforeWrap.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
-                handle.style.left = `${percent}%`;
-            }
-
-            container.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                container.setPointerCapture(e.pointerId);
-                moveSlider(e.clientX);
-            });
-
-            container.addEventListener('pointermove', (e) => {
-                if (!isDragging) return;
-                moveSlider(e.clientX);
-            });
-
-            container.addEventListener('pointerup', () => {
-                isDragging = false;
-            });
-
-            container.addEventListener('pointercancel', () => {
-                isDragging = false;
-            });
-        }
-
-        function updateMeterUI(rawValue) {
-            const slider = document.getElementById('lengthRange');
-            const numeric = parseFloat(rawValue !== undefined ? rawValue : slider.value);
-            const displayVal = Number.isInteger(numeric) ? numeric.toString() : numeric.toFixed(1);
-
-            selectedParams.length = displayVal;
-            document.getElementById('lengthDisplayTop').textContent = displayVal;
-
-            const bubble = document.getElementById('sliderBubble');
-            bubble.textContent = displayVal + ' metr';
-
-            const min = parseFloat(slider.min);
-            const max = parseFloat(slider.max);
-            const percent = ((numeric - min) / (max - min)) * 100;
-            bubble.style.left = `calc(${percent}% + (${13 - percent * 0.26}px))`;
-        }
-
-        function selectParam(type, value, btn) {
-            selectedParams[type] = value;
-            const groupClass = type === 'room' ? '.param-room' : (type === 'facade' ? '.param-facade' : '.param-countertop');
-            document.querySelectorAll(groupClass).forEach(el => {
-                el.classList.remove('active', 'border-2', 'border-[#C5A059]', 'bg-[#C5A059]/15');
-                el.classList.add('border', 'border-white/15', 'bg-white/5');
-                const titleEl = el.querySelector('div:first-child');
-                if (titleEl) titleEl.classList.remove('text-[#C5A059]');
-            });
-            btn.classList.remove('border', 'border-white/15', 'bg-white/5');
-            btn.classList.add('active', 'border-2', 'border-[#C5A059]', 'bg-[#C5A059]/15');
-            const activeTitle = btn.querySelector('div:first-child');
-            if (activeTitle) activeTitle.classList.add('text-[#C5A059]');
-        }
-
-        function sendParamsToWhatsApp() {
-            const blum = document.getElementById('blumCheck').checked ? "Bəli (Blum Avstriya)" : "Xeyr (Standart)";
-            const text = "Salam NEOCLASS! Saytdan seçdiyim parametrlərlə mebel sifarişi üçün yazıram:\n\n" +
-                         "🏠 Otaq növü: " + selectedParams.room + "\n" +
-                         "📏 Uzunluq: " + selectedParams.length + " paqon metr\n" +
-                         "🪵 Fasad materialı: " + selectedParams.facade + "\n" +
-                         "🪨 Üst səth / dəzgah: " + selectedParams.countertop + "\n" +
-                         "⚙️ Blum mexanizmlər: " + blum + "\n\n" +
-                         "Bu parametrlərlə ətraflı məlumat ala bilərəm?";
-            const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
-            window.open(url, '_blank');
-        }
-
-        function resetFilters() {
-            document.getElementById('roomFilter').value = 'Hamısı';
-            document.getElementById('styleFilter').value = 'Hamısı';
-            document.getElementById('materialFilter').value = 'Hamısı';
-            renderCatalog();
-        }
-
-        function createKitchenCardHTML(item) {
-            const isSaved = wishlist.includes(item.id);
-            const waText = encodeURIComponent(`Salam NEOCLASS! "${item.title}" (${item.material}, ${item.price} ₼/m) mebel modeli ilə maraqlanıram.`);
+        function createCardHTML(p) {
+            const isFav = favorites.includes(p.id);
             return `
-            <div class="bg-white rounded-3xl overflow-hidden border border-[#162B22]/10 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="relative h-60 overflow-hidden bg-[#EAE5DC]">
-                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
-                    <span class="absolute top-3 left-3 bg-[#162B22]/90 text-[#C5A059] text-xs font-semibold px-3 py-1 rounded-full">${item.style}</span>
-                    <button onclick="toggleWishlist(${item.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 flex items-center justify-center text-base shadow">
-                        ${isSaved ? '❤️' : '🤍'}
-                    </button>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="text-xs text-[#162B22]/60 mb-1">${item.room || 'Ev Mebeli'} • Material: <b>${item.material}</b></div>
-                        <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22]">${item.title}</h3>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="${p.img}" alt="${p.title}">
+                        <span class="card-cat-tag">${p.category}</span>
+                        <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})" title="Seçilmişlərə əlavə et">
+                            ${isFav ? '♥' : '♡'}
+                        </button>
                     </div>
-                    <div class="mt-4 pt-4 border-t border-[#162B22]/10 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] text-[#162B22]/60 block">1 paqon metr</span>
-                            <span class="text-lg font-bold text-[#162B22]">${item.price} ₼</span>
+                    <div class="card-body">
+                        <div class="card-meta">${p.style} • ${p.material}</div>
+                        <h3 class="card-title">${p.title}</h3>
+                        <p class="card-desc">${p.desc}</p>
+                        <div class="card-footer">
+                            <span class="card-price">${p.price}</span>
+                            <button class="btn-order" onclick="openModal('${p.title}')">Sifariş Et</button>
                         </div>
-                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                            WhatsApp-da Soruş
-                        </a>
                     </div>
-                    ${currentUser && currentUser.role === 'admin' ? `
-                    <button onclick="deleteKitchen(${item.id})" class="mt-3 w-full text-xs text-red-600 border border-red-200 py-1.5 rounded-lg hover:bg-red-50">
-                        Elanı Sil (Admin)
-                    </button>` : ''}
                 </div>
-            </div>`;
+            `;
         }
 
-        function renderCatalog() {
-            const grid = document.getElementById('catalogGrid');
-            const roomVal = document.getElementById('roomFilter') ? document.getElementById('roomFilter').value : 'Hamısı';
-            const styleVal = document.getElementById('styleFilter') ? document.getElementById('styleFilter').value : 'Hamısı';
-            const matVal = document.getElementById('materialFilter') ? document.getElementById('materialFilter').value : 'Hamısı';
+        function renderProducts() {
+            const cat = document.getElementById('filter-category').value;
+            const style = document.getElementById('filter-style').value;
+            const mat = document.getElementById('filter-material').value;
 
-            const filtered = kitchens.filter(k => {
-                const matchRoom = roomVal === 'Hamısı' || (k.room || 'Qonaq otağı') === roomVal;
-                const matchStyle = styleVal === 'Hamısı' || k.style === styleVal;
-                const matchMat = matVal === 'Hamısı' || k.material === matVal;
-                return matchRoom && matchStyle && matchMat;
+            const filtered = products.filter(p => {
+                return (cat === 'all' || p.category === cat) &&
+                       (style === 'all' || p.style === style) &&
+                       (mat === 'all' || p.material === mat);
             });
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-[#162B22]/60">Seçilmiş filtrə uyğun model tapılmadı.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => createKitchenCardHTML(item)).join('');
+            document.getElementById('products-grid').innerHTML = filtered.map(createCardHTML).join('');
         }
 
-        function updateWishlistBadge() {
-            const badge = document.getElementById('wishlistCountBadge');
-            if (badge) badge.textContent = wishlist.length;
-        }
+        function renderFavorites() {
+            const favList = products.filter(p => favorites.includes(p.id));
+            const grid = document.getElementById('favorites-grid');
+            const emptyBox = document.getElementById('empty-fav-box');
 
-        function toggleWishlist(id) {
-            if (wishlist.includes(id)) {
-                wishlist = wishlist.filter(item => item !== id);
+            if (favList.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
             } else {
-                wishlist.push(id);
-            }
-            localStorage.setItem('neoclass_wishlist_v5', JSON.stringify(wishlist));
-            updateWishlistBadge();
-            renderCatalog();
-            renderWishlist();
-        }
-
-        function renderWishlist() {
-            const grid = document.getElementById('wishlistGrid');
-            const savedItems = kitchens.filter(k => wishlist.includes(k.id));
-            if (savedItems.length === 0) {
-                grid.innerHTML = `
-                <div class="col-span-full bg-white rounded-3xl p-8 border border-[#162B22]/10 text-center">
-                    <p class="text-sm text-[#162B22]/70 mb-4">Hələ seçilmişlər siyahısına mebel modeli əlavə etməmisiniz.</p>
-                    <button type="button" onclick="switchMainTab('kataloq')" class="bg-[#C5A059] text-[#162B22] font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm">
-                        Kataloqdan Model Seç
-                    </button>
-                </div>`;
-                return;
-            }
-            grid.innerHTML = savedItems.map(item => createKitchenCardHTML(item)).join('');
-        }
-
-        function openAuthModal() {
-            document.getElementById('authModal').classList.remove('hidden');
-        }
-        function closeAuthModal() {
-            document.getElementById('authModal').classList.add('hidden');
-        }
-        function switchAuthTab(tab) {
-            const loginForm = document.getElementById('loginForm');
-            const regForm = document.getElementById('registerForm');
-            const loginBtn = document.getElementById('tabLoginBtn');
-            const regBtn = document.getElementById('tabRegisterBtn');
-            if (tab === 'login') {
-                loginForm.classList.remove('hidden');
-                regForm.classList.add('hidden');
-                loginBtn.classList.add('bg-white', 'text-[#162B22]', 'shadow-sm');
-                regBtn.classList.remove('bg-white', 'text-[#162B22]', 'shadow-sm');
-            } else {
-                regForm.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-                regBtn.classList.add('bg-white', 'text-[#162B22]', 'shadow-sm');
-                loginBtn.classList.remove('bg-white', 'text-[#162B22]', 'shadow-sm');
+                emptyBox.classList.add('hidden');
+                grid.innerHTML = favList.map(createCardHTML).join('');
             }
         }
 
-        function handleRegister(e) {
+        function switchTab(tab) {
+            ['kataloq', 'secilmisler', 'kabinet'].forEach(t => {
+                document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+                document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+            });
+            if (tab === 'secilmisler') renderFavorites();
+        }
+
+        function openModal(modelName) {
+            document.getElementById('modal-title').textContent = modelName;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function submitOrder(e) {
             e.preventDefault();
-            const name = document.getElementById('regName').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
-            const pass = document.getElementById('regPass').value.trim();
-            const newUser = { name, phone, pass, role: 'user', date: new Date().toLocaleDateString('az-AZ') };
-            users.push(newUser);
-            localStorage.setItem('neoclass_users', JSON.stringify(users));
-            currentUser = newUser;
-            localStorage.setItem('neoclass_current_user', JSON.stringify(currentUser));
-            closeAuthModal();
-            updateAuthUI();
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const phone = document.getElementById('loginPhone').value.trim();
-            const pass = document.getElementById('loginPass').value.trim();
-
-            if (phone.toLowerCase() === 'admin' && pass === 'admin123') {
-                currentUser = { name: 'Sistem Admini', phone: 'admin', role: 'admin' };
-                localStorage.setItem('neoclass_current_user', JSON.stringify(currentUser));
-                closeAuthModal();
-                updateAuthUI();
-                return;
-            }
-
-            const found = users.find(u => u.phone === phone && u.pass === pass);
-            if (found) {
-                currentUser = { ...found, role: 'user' };
-                localStorage.setItem('neoclass_current_user', JSON.stringify(currentUser));
-                closeAuthModal();
-                updateAuthUI();
-            } else {
-                alert("Nömrə və ya parol yanlışdır.");
-            }
-        }
-
-        function logoutUser() {
-            currentUser = null;
-            localStorage.removeItem('neoclass_current_user');
-            document.getElementById('adminSection').classList.add('hidden');
-            updateAuthUI();
-        }
-
-        function updateAuthUI() {
-            const triggerBtn = document.getElementById('authTriggerBtn');
-            const loggedBar = document.getElementById('loggedUserBar');
-            const adminBtn = document.getElementById('adminOnlyBtn');
-
-            if (currentUser) {
-                triggerBtn.classList.add('hidden');
-                loggedBar.classList.remove('hidden');
-                loggedBar.classList.add('flex');
-                if (currentUser.role === 'admin') {
-                    adminBtn.classList.remove('hidden');
-                } else {
-                    adminBtn.classList.add('hidden');
-                }
-            } else {
-                triggerBtn.classList.remove('hidden');
-                loggedBar.classList.add('hidden');
-                loggedBar.classList.remove('flex');
-                adminBtn.classList.add('hidden');
-            }
-            renderCatalog();
-            renderKabinetim();
-        }
-
-        function toggleAdminPanel() {
-            const sec = document.getElementById('adminSection');
-            sec.classList.toggle('hidden');
-            if (!sec.classList.contains('hidden')) {
-                renderAdminUsers();
-            }
-        }
-
-        function addNewKitchen(e) {
-            e.preventDefault();
-            if (!currentUser || currentUser.role !== 'admin') return;
-            const item = {
-                id: Date.now(),
-                title: document.getElementById('newTitle').value.trim(),
-                room: document.getElementById('newRoom').value,
-                style: document.getElementById('newStyle').value,
-                material: document.getElementById('newMaterial').value,
-                price: Number(document.getElementById('newPrice').value),
-                image: document.getElementById('newImage').value.trim()
-            };
-            kitchens.unshift(item);
-            localStorage.setItem('neoclass_kitchens_v5', JSON.stringify(kitchens));
+            document.getElementById('order-success').classList.remove('hidden');
             e.target.reset();
-            renderCatalog();
-            alert("Yeni mebel elanı dərc olundu!");
         }
 
-        function deleteKitchen(id) {
-            if (!currentUser || currentUser.role !== 'admin') return;
-            kitchens = kitchens.filter(k => k.id !== id);
-            localStorage.setItem('neoclass_kitchens_v5', JSON.stringify(kitchens));
-            renderCatalog();
+        function submitModalOrder(e) {
+            e.preventDefault();
+            alert('Sifariş sorğunuz qəbul edildi! Tezliklə sizinlə əlaqə saxlanılacaq.');
+            e.target.reset();
+            closeModal();
         }
 
-        function renderAdminUsers() {
-            const tbody = document.getElementById('adminUsersTable');
-            tbody.innerHTML = users.map(u => `
-                <tr>
-                    <td class="py-2.5 pr-3 font-medium">${u.name}</td>
-                    <td class="py-2.5 pr-3">${u.phone}</td>
-                    <td class="py-2.5 text-[#162B22]/60">${u.date || 'Yeni'}</td>
-                </tr>
-            `).join('');
-        }
-
-        // Init
-        initBeforeAfterSlider();
-        updateMeterUI(4.5);
-        updateWishlistBadge();
-        updateAuthUI();
+        updateFavCount();
+        renderProducts();
     </script>
 </body>
 </html>
