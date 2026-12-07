@@ -608,6 +608,49 @@
             z-index: 4;
         }
 
+
+        /* Pagination (Səhifələmə) */
+        .pagination-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            padding: 6px 0;
+        }
+        .page-btn {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: #fbf8f1;
+        }
+        .page-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(29, 43, 36, 0.2);
+        }
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         /* Room Inquiry Box */
         .calc-box {
             background: var(--primary-dark); color: #ffffff; border-radius: 20px;
@@ -973,7 +1016,8 @@
     <div class="short-player-box">
         <div class="short-progress-bar"><div class="short-progress-fill" id="short-progress-fill"></div></div>
         <button class="detail-close" onclick="closeShortModal()">×</button>
-        <div class="short-loading-msg" id="short-loading-msg">Video yüklənir...</div>
+        <div class="short-loading-msg hidden" id="short-loading-msg">Video yüklənir...</div>
+        <canvas id="short-builtin-canvas" width="540" height="960" class="hidden" style="width:100%; height:100%; object-fit:cover; display:block;"></canvas>
         <video id="short-modal-video" playsinline webkit-playsinline preload="auto" muted></video>
         <div class="short-player-footer">
             <span class="short-duration-badge" id="short-modal-timer">00:00 / 00:30</span>
@@ -1014,7 +1058,7 @@
     <!-- 1. KATALOQ -->
     <div id="view-kataloq" class="view-animate">
         <div class="filter-box hidden" id="models-filter-box">
-            <select class="filter-select" id="filter-category" onchange="renderProducts()">
+            <select class="filter-select" id="filter-category" onchange="resetCatalogPageAndRender()">
                 <option value="all">Bütün otaqlar</option>
                 <option value="Mətbəx">Mətbəx</option>
                 <option value="Qonaq otağı">Qonaq otağı</option>
@@ -1022,13 +1066,13 @@
                 <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
                 <option value="Uşaq otağı">Uşaq otağı</option>
             </select>
-            <select class="filter-select" id="filter-style" onchange="renderProducts()">
+            <select class="filter-select" id="filter-style" onchange="resetCatalogPageAndRender()">
                 <option value="all">Bütün üslublar</option>
                 <option value="Neoclass">Neoclass</option>
                 <option value="Modern">Modern</option>
                 <option value="Klassik">Klassik</option>
             </select>
-            <select class="filter-select" id="filter-material" onchange="renderProducts()">
+            <select class="filter-select" id="filter-material" onchange="resetCatalogPageAndRender()">
                 <option value="all">Bütün materiallar</option>
                 <option value="MDF Boya">MDF Boya</option>
                 <option value="Akril">Akril</option>
@@ -1039,6 +1083,7 @@
 
         <!-- 2 SÜTUNLU MƏHSUL KATALOQU -->
         <div class="grid" id="products-grid"></div>
+        <div class="pagination-wrap hidden" id="catalog-pagination"></div>
 
         <!-- OTAQ SEÇİMİ -->
         <div class="calc-box">
@@ -1245,43 +1290,49 @@
     const WHATSAPP_NUMBER = "994504468844";
     const MAX_IMAGES = 5;
     const MAX_SHORT_SECONDS = 30;
+    const ITEMS_PER_PAGE = 20;
+    let currentCatalogPage = 1;
 
-    // Etibarlı CDN-dən açılan real MP4 videolar (hər biri max 30 saniyə oynayır)
+    // Hazır təqdimat short videoları (hər biri 30 saniyəlik, heç bir xarici server blokuna düşməyən)
     const defaultShorts = [
         {
             id: 101,
             title: "Neoclass Qonaq Otağı İcmalı",
             category: "Qonaq otağı • MDF Boya",
-            durationLabel: "0:24",
-            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+            durationLabel: "0:30",
+            videoUrl: "builtin:short_1",
             poster: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+            accentColor: "#c69c53",
             isDefault: true
         },
         {
             id: 102,
             title: "Lüks Yataq Otağı Dizaynı",
             category: "Yataq otağı • Neoclass",
-            durationLabel: "0:28",
-            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+            durationLabel: "0:30",
+            videoUrl: "builtin:short_2",
             poster: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80",
+            accentColor: "#e6c687",
             isDefault: true
         },
         {
             id: 103,
             title: "Modern Mətbəx Mebeli Detalları",
             category: "Mətbəx • Akril & Boya",
-            durationLabel: "0:20",
-            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+            durationLabel: "0:30",
+            videoUrl: "builtin:short_3",
             poster: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80",
+            accentColor: "#d4af6a",
             isDefault: true
         },
         {
             id: 104,
             title: "Qarderob və Dəhliz Həlləri",
             category: "Dəhliz & Qarderob",
-            durationLabel: "0:25",
-            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+            durationLabel: "0:30",
+            videoUrl: "builtin:short_4",
             poster: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
+            accentColor: "#c69c53",
             isDefault: true
         }
     ];
@@ -1643,12 +1694,114 @@
         }).join('');
     }
 
+    let builtinShortRaf = null;
+    let builtinShortStart = 0;
+    let builtinShortMuted = true;
+    let activeBuiltinShort = null;
+
+    function stopBuiltinShortLoop() {
+        if (builtinShortRaf) {
+            cancelAnimationFrame(builtinShortRaf);
+            builtinShortRaf = null;
+        }
+        activeBuiltinShort = null;
+    }
+
+    function startBuiltinShortReel(shortItem, posterImgEl) {
+        const canvas = document.getElementById('short-builtin-canvas');
+        const ctx = canvas.getContext('2d');
+        const fill = document.getElementById('short-progress-fill');
+        const timer = document.getElementById('short-modal-timer');
+
+        stopBuiltinShortLoop();
+        activeBuiltinShort = shortItem;
+        canvas.classList.remove('hidden');
+        builtinShortStart = performance.now();
+
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.src = shortItem.poster || "";
+
+        const slides = [
+            "BİRBAŞA İSTEHSALATDAN",
+            "ALMANİYA & TÜRKİYƏ MATERİALI",
+            "ÖLÇÜNÜZƏ ÖZƏL DİZAYN",
+            "NEOCLASS ZƏRİFLİK"
+        ];
+
+        function frame(now) {
+            if (!activeBuiltinShort) return;
+            const elapsedSec = ((now - builtinShortStart) / 1000) % MAX_SHORT_SECONDS;
+            const pct = (elapsedSec / MAX_SHORT_SECONDS) * 100;
+            fill.style.width = `${pct}%`;
+            const sec = String(Math.floor(elapsedSec)).padStart(2, '0');
+            timer.textContent = `00:${sec} / 00:30`;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Smooth Ken Burns zoom & pan over the furniture photo
+            const zoom = 1.04 + 0.10 * Math.sin(elapsedSec * 0.35);
+            const panX = Math.sin(elapsedSec * 0.25) * 24;
+            const panY = Math.cos(elapsedSec * 0.2) * 18;
+
+            if (img.complete && img.naturalWidth > 0) {
+                const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+                const drawW = img.naturalWidth * scale;
+                const drawH = img.naturalHeight * scale;
+                const dx = (w - drawW) / 2 + panX;
+                const dy = (h - drawH) / 2 + panY;
+                ctx.drawImage(img, dx, dy, drawW, drawH);
+            } else {
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, "#1d2b24");
+                grad.addColorStop(1, "#0f1713");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // Subtle dark vignette for legibility
+            const overlayGrad = ctx.createLinearGradient(0, 0, 0, h);
+            overlayGrad.addColorStop(0, "rgba(10,16,13,0.35)");
+            overlayGrad.addColorStop(0.5, "rgba(10,16,13,0.12)");
+            overlayGrad.addColorStop(1, "rgba(10,16,13,0.82)");
+            ctx.fillStyle = overlayGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Animated caption badge every 7.5s
+            const slideIdx = Math.floor(elapsedSec / 7.5) % slides.length;
+            const pulse = 0.85 + 0.15 * Math.sin(elapsedSec * 3);
+            ctx.save();
+            ctx.globalAlpha = pulse;
+            ctx.fillStyle = "rgba(29, 43, 36, 0.85)";
+            ctx.beginPath();
+            ctx.roundRect(42, 130, w - 84, 56, 28);
+            ctx.fill();
+            ctx.strokeStyle = shortItem.accentColor || "#c69c53";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = "#f3d59b";
+            ctx.font = "700 20px 'Plus Jakarta Sans', sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(slides[slideIdx], w / 2, 158);
+            ctx.restore();
+
+            builtinShortRaf = requestAnimationFrame(frame);
+        }
+
+        builtinShortRaf = requestAnimationFrame(frame);
+    }
+
     async function openShortModal(id) {
         const s = shortsList.find(x => x.id === id);
         if (!s) return;
 
         const modal = document.getElementById('short-player-modal');
         const vid = document.getElementById('short-modal-video');
+        const canvas = document.getElementById('short-builtin-canvas');
         const fill = document.getElementById('short-progress-fill');
         const timer = document.getElementById('short-modal-timer');
         const loadingMsg = document.getElementById('short-loading-msg');
@@ -1660,6 +1813,26 @@
         const waText = encodeURIComponent(`Salam! NEOCLASS Short videosundakı "${s.title}" modeli ilə maraqlanıram.${userInfo}`);
         document.getElementById('short-modal-wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
+        builtinShortMuted = true;
+        document.getElementById('short-sound-btn').textContent = "🔇 Səsi Aç";
+        fill.style.width = "0%";
+        timer.textContent = "00:00 / 00:30";
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (typeof s.videoUrl === 'string' && s.videoUrl.startsWith('builtin:')) {
+            loadingMsg.classList.add('hidden');
+            vid.classList.add('hidden');
+            vid.pause();
+            vid.removeAttribute('src');
+            startBuiltinShortReel(s);
+            return;
+        }
+
+        stopBuiltinShortLoop();
+        canvas.classList.add('hidden');
+        vid.classList.remove('hidden');
         loadingMsg.classList.remove('hidden');
         loadingMsg.textContent = "Video yüklənir...";
 
@@ -1668,9 +1841,6 @@
         vid.poster = s.poster || "";
         vid.currentTime = 0;
         vid.muted = true;
-        document.getElementById('short-sound-btn').textContent = "🔇 Səsi Aç";
-        fill.style.width = "0%";
-        timer.textContent = "00:00 / 00:30";
 
         vid.onloadeddata = () => {
             loadingMsg.classList.add('hidden');
@@ -1702,8 +1872,6 @@
             vid.play();
         };
 
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
         vid.load();
         vid.play().catch(() => {});
     }
@@ -1711,13 +1879,22 @@
     function toggleShortSound() {
         const vid = document.getElementById('short-modal-video');
         const btn = document.getElementById('short-sound-btn');
+        if (activeBuiltinShort) {
+            builtinShortMuted = !builtinShortMuted;
+            btn.textContent = builtinShortMuted ? "🔇 Səsi Aç" : "🔊 Səsi Bağla";
+            return;
+        }
         vid.muted = !vid.muted;
         btn.textContent = vid.muted ? "🔇 Səsi Aç" : "🔊 Səsi Bağla";
     }
 
     function closeShortModal() {
+        stopBuiltinShortLoop();
         const modal = document.getElementById('short-player-modal');
         const vid = document.getElementById('short-modal-video');
+        const canvas = document.getElementById('short-builtin-canvas');
+        canvas.classList.add('hidden');
+        vid.classList.remove('hidden');
         vid.pause();
         vid.removeAttribute('src');
         vid.load();
@@ -1962,6 +2139,17 @@
         updateModalGallery();
     }
 
+    function resetCatalogPageAndRender() {
+        currentCatalogPage = 1;
+        renderProducts();
+    }
+
+    function goToCatalogPage(page) {
+        currentCatalogPage = page;
+        renderProducts();
+        document.getElementById('kataloq-bolmesi').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderProducts() {
         const cat = document.getElementById('filter-category').value;
         const style = document.getElementById('filter-style').value;
@@ -1972,7 +2160,38 @@
             (style === 'all' || p.style === style) &&
             (mat === 'all' || p.material === mat)
         );
-        document.getElementById('products-grid').innerHTML = filtered.map(createCardHTML).join('');
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+        if (currentCatalogPage > totalPages) currentCatalogPage = totalPages;
+        if (currentCatalogPage < 1) currentCatalogPage = 1;
+
+        const startIdx = (currentCatalogPage - 1) * ITEMS_PER_PAGE;
+        const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+        document.getElementById('products-grid').innerHTML = pageItems.map(createCardHTML).join('');
+        renderCatalogPagination(totalPages);
+    }
+
+    function renderCatalogPagination(totalPages) {
+        const container = document.getElementById('catalog-pagination');
+        if (totalPages <= 1) {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+            return;
+        }
+
+        container.classList.remove('hidden');
+        let buttonsHtml = '';
+
+        buttonsHtml += `<button type="button" class="page-btn" onclick="goToCatalogPage(${currentCatalogPage - 1})" ${currentCatalogPage === 1 ? 'disabled' : ''}>‹</button>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+            buttonsHtml += `<button type="button" class="page-btn ${i === currentCatalogPage ? 'active' : ''}" onclick="goToCatalogPage(${i})">${i}</button>`;
+        }
+
+        buttonsHtml += `<button type="button" class="page-btn" onclick="goToCatalogPage(${currentCatalogPage + 1})" ${currentCatalogPage === totalPages ? 'disabled' : ''}>›</button>`;
+
+        container.innerHTML = buttonsHtml;
     }
 
     function toggleFav(id) {
