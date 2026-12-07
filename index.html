@@ -849,12 +849,12 @@
                     <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
                 </div>
 
-                <!-- YALNIZ QALEREYADAN / CİHAZDAN ŞƏKİL YÜKLƏMƏ (MAKSİMUM 5 ŞƏKİL) -->
+                <!-- YALNIZ QALEREYADAN / CİHAZDAN ŞƏKİL YÜKLƏMƏ (JPEG, PNG, WEBP, HEIC VƏ S. — MAKSİMUM 5 ŞƏKİL) -->
                 <div>
-                    <input type="file" id="prod-files" accept="image/*" multiple class="hidden" onchange="handleImageFiles(event)">
+                    <input type="file" id="prod-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/*" multiple class="hidden" onchange="handleImageFiles(event)">
                     <div class="upload-box" onclick="document.getElementById('prod-files').click()">
                         <strong>📷 Şəkil Yüklə (<span id="selected-img-count">0</span>/5)</strong>
-                        <span>Cihazdan şəkil seçin (maksimum 5 ədəd)</span>
+                        <span>JPEG, PNG və digər şəkil növləri • Maksimum 5 şəkil</span>
                     </div>
                     <div class="upload-preview-grid" id="upload-preview-grid"></div>
                 </div>
@@ -1338,11 +1338,17 @@
         alert('Ayarlar yadda saxlanıldı!');
     }
 
-    /* Image File Compression & Handling (Max 5 Images) */
+    /* Image File Compression & Handling (JPEG, PNG, WEBP, GIF, HEIC, etc. - Max 5 Images) */
+    function isSupportedImageFile(file) {
+        if (file.type && file.type.startsWith('image/')) return true;
+        return /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif|tiff?)$/i.test(file.name || '');
+    }
+
     function compressImageFile(file) {
         return new Promise((resolve) => {
             const reader = new FileReader();
             reader.onload = (e) => {
+                const rawDataUrl = e.target.result;
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
@@ -1361,17 +1367,25 @@
                     canvas.width = w;
                     canvas.height = h;
                     const ctx = canvas.getContext('2d');
+                    const outputMime = (file.type === 'image/png') ? 'image/png' : 'image/jpeg';
+                    if (outputMime === 'image/jpeg') {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                    }
                     ctx.drawImage(img, 0, 0, w, h);
-                    resolve(canvas.toDataURL('image/jpeg', 0.78));
+                    resolve(outputMime === 'image/png'
+                        ? canvas.toDataURL('image/png')
+                        : canvas.toDataURL('image/jpeg', 0.78));
                 };
-                img.src = e.target.result;
+                img.onerror = () => resolve(rawDataUrl);
+                img.src = rawDataUrl;
             };
             reader.readAsDataURL(file);
         });
     }
 
     async function handleImageFiles(e) {
-        const files = Array.from(e.target.files || []);
+        const files = Array.from(e.target.files || []).filter(isSupportedImageFile);
         if (!files.length) return;
 
         const remaining = MAX_IMAGES - uploadedImages.length;
