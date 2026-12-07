@@ -571,7 +571,7 @@
             color: var(--primary-dark);
         }
 
-        /* File Uploader & Preview Grid in Admin */
+        /* File Uploader & Preview Grid in Admin (Max 5 Images) */
         .upload-box {
             border: 2px dashed var(--gold);
             background: #fbf8f1;
@@ -594,7 +594,7 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 8px;
-            margin-top: 8px;
+            margin-top: 10px;
         }
         .preview-item {
             position: relative;
@@ -849,12 +849,12 @@
                     <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
                 </div>
 
-                <!-- ŞƏKİL YÜKLƏMƏ (MAKSİMUM 10 ŞƏKİL) -->
+                <!-- YALNIZ QALEREYADAN / CİHAZDAN ŞƏKİL YÜKLƏMƏ (MAKSİMUM 5 ŞƏKİL) -->
                 <div>
                     <input type="file" id="prod-files" accept="image/*" multiple class="hidden" onchange="handleImageFiles(event)">
                     <div class="upload-box" onclick="document.getElementById('prod-files').click()">
-                        <strong>📷 Qalereyadan Şəkil Seçin (<span id="selected-img-count">0</span>/10)</strong>
-                        <span>Maksimum 10 ədəd şəkil yükləyə bilərsiniz</span>
+                        <strong>📷 Şəkil Yüklə (<span id="selected-img-count">0</span>/5)</strong>
+                        <span>Cihazdan şəkil seçin (maksimum 5 ədəd)</span>
                     </div>
                     <div class="upload-preview-grid" id="upload-preview-grid"></div>
                 </div>
@@ -916,6 +916,7 @@
     const MANAGER_PHONE = "0504468844";
     const MANAGER_PASS = "Tunar...2024";
     const WHATSAPP_NUMBER = "994504468844";
+    const MAX_IMAGES = 5;
 
     const defaultProducts = [
         {
@@ -1000,7 +1001,7 @@
     let currentUser = JSON.parse(localStorage.getItem('nc_current_user') || 'null');
     let selectedRoom = "Qonaq otağı";
 
-    // Admin form temporary uploaded images (base64 array, max 10)
+    // Admin form temporary uploaded images (base64 array, max 5)
     let uploadedImages = [];
 
     // Modal gallery state
@@ -1008,11 +1009,11 @@
     let currentModalIndex = 0;
 
     function getProductImages(p) {
-        if (Array.isArray(p.images) && p.images.length > 0) return p.images;
+        if (Array.isArray(p.images) && p.images.length > 0) return p.images.slice(0, MAX_IMAGES);
         if (p.img) {
             try {
                 const parsed = JSON.parse(p.img);
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed.slice(0, MAX_IMAGES);
             } catch (e) {}
             return [p.img];
         }
@@ -1337,7 +1338,7 @@
         alert('Ayarlar yadda saxlanıldı!');
     }
 
-    /* Image File Compression & Handling (Max 10 Images) */
+    /* Image File Compression & Handling (Max 5 Images) */
     function compressImageFile(file) {
         return new Promise((resolve) => {
             const reader = new FileReader();
@@ -1373,15 +1374,15 @@
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
 
-        const remaining = 10 - uploadedImages.length;
+        const remaining = MAX_IMAGES - uploadedImages.length;
         if (remaining <= 0) {
-            alert("Maksimum 10 şəkil yükləyə bilərsiniz!");
+            alert(`Maksimum ${MAX_IMAGES} şəkil yükləyə bilərsiniz!`);
             e.target.value = '';
             return;
         }
 
         if (files.length > remaining) {
-            alert(`Maksimum 10 şəkil seçilə bilər. Yalnız ilk ${remaining} şəkil əlavə olunacaq.`);
+            alert(`Maksimum ${MAX_IMAGES} şəkil seçilə bilər. Yalnız ilk ${remaining} şəkil əlavə olunacaq.`);
         }
 
         const toProcess = files.slice(0, remaining);
@@ -1413,10 +1414,11 @@
     async function saveProduct(e) {
         e.preventDefault();
         if (uploadedImages.length === 0) {
-            alert("Zəhmət olmasa ən azı 1 şəkil seçin!");
+            alert("Zəhmət olmasa cihazdan ən azı 1 şəkil seçin!");
             return;
         }
 
+        const finalImages = uploadedImages.slice(0, MAX_IMAGES);
         const editId = document.getElementById('edit-id').value;
         const item = {
             title: document.getElementById('prod-title').value.trim(),
@@ -1424,8 +1426,8 @@
             style: document.getElementById('prod-style').value,
             material: document.getElementById('prod-mat').value,
             price: Number(document.getElementById('prod-price').value),
-            images: [...uploadedImages],
-            img: JSON.stringify(uploadedImages),
+            images: [...finalImages],
+            img: JSON.stringify(finalImages),
             desc: document.getElementById('prod-desc').value.trim()
         };
 
@@ -1472,7 +1474,7 @@
         document.getElementById('prod-price').value = p.price;
         document.getElementById('prod-desc').value = p.desc || '';
 
-        uploadedImages = [...getProductImages(p)];
+        uploadedImages = [...getProductImages(p)].slice(0, MAX_IMAGES);
         renderUploadPreviews();
 
         document.getElementById('form-heading').textContent = "Mebeli Redaktə Et";
