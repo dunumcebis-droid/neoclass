@@ -209,20 +209,20 @@
         </div>
     </section>
 
-    <!-- Hero Section -->
+    <!-- Hero Section (Pure Kitchen Interior Background) -->
     <section class="relative bg-emerald-dark text-white overflow-hidden w-full">
-        <div class="absolute inset-0 opacity-25">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Neoclass Mətbəx" class="w-full h-full object-cover">
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=80" alt="Neoclass Mətbəx Mebeli" class="w-full h-full object-cover">
         </div>
         <div class="relative max-w-7xl mx-auto px-5 sm:px-6 py-16 sm:py-24 lg:py-28">
             <div class="max-w-2xl">
-                <div class="inline-block px-4 py-1.5 rounded-full border border-[#C5A059]/40 bg-[#162B22]/80 text-[#C5A059] text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-6">
+                <div class="inline-block px-4 py-1.5 rounded-full border border-[#C5A059]/40 bg-[#162B22]/85 text-[#C5A059] text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-6">
                     Birbaşa İstehsalat Sexindən Sifariş
                 </div>
                 <h1 class="font-serif-luxury text-4xl sm:text-6xl font-bold leading-[1.12] mb-6">
                     Evinizin Ruhuna Uyğun <span class="italic text-[#C5A059]">Neoclass</span> Zəriflik
                 </h1>
-                <p class="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                <p class="text-white/85 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
                     Vasitəçisiz, birbaşa öz mebel seximizdə Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl mətbəx mebelləri hazırlayırıq.
                 </p>
                 <div>
@@ -275,13 +275,13 @@
         </div>
 
         <div id="baContainer" class="relative w-full h-72 sm:h-[420px] rounded-3xl overflow-hidden shadow-xl border border-[#162B22]/15 select-none" style="touch-action: none;">
-            <!-- After Image (Full background) -->
-            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80" alt="Sonra Neoclass" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+            <!-- After Image (Installed Neoclass Kitchen) -->
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80" alt="Sonra Neoclass Mətbəx" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
             <span class="absolute top-4 right-4 z-10 bg-[#162B22]/90 text-[#C5A059] text-[11px] font-bold px-3 py-1.5 rounded-full tracking-wide pointer-events-none">
                 SONRA (NEOCLASS)
             </span>
 
-            <!-- Before Image (Clipped overlay) -->
+            <!-- Before Image (Empty Room) -->
             <div id="baBeforeWrap" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
                 <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" alt="Əvvəl Boş Otaq" class="w-full h-full object-cover grayscale contrast-75">
                 <span class="absolute top-4 left-4 z-10 bg-black/75 text-white text-[11px] font-bold px-3 py-1.5 rounded-full tracking-wide">
@@ -320,7 +320,6 @@
                 </div>
 
                 <div class="relative pt-8 pb-2">
-                    <!-- Floating badge above thumb -->
                     <div id="sliderBubble" class="absolute top-0 -translate-x-1/2 bg-[#C5A059] text-[#162B22] text-xs font-bold px-2.5 py-1 rounded-lg shadow-md pointer-events-none whitespace-nowrap" style="left: 25%;">
                         4.5 metr
                     </div>
@@ -459,9 +458,10 @@
     <script>
         const WHATSAPP_NUMBER = "994505550099";
 
-        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens')) || [
+        // Default pure kitchen furniture photos (v2 key clears old cached bad images)
+        const DEFAULT_KITCHENS = [
             {
-                id: 1,
+                id: 101,
                 title: "Neoclass Royal Krem",
                 style: "Neoclass",
                 material: "MDF Boya",
@@ -469,22 +469,51 @@
                 image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
             },
             {
-                id: 2,
+                id: 102,
                 title: "Zümrüd & Qızılı Profil",
                 style: "Neoclass",
                 material: "MDF Boya",
                 price: 720,
-                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                image: "https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=900&q=80"
             },
             {
-                id: 3,
+                id: 103,
                 title: "Minimalist Ağ Akril",
                 style: "Modern",
                 material: "Akril",
                 price: 550,
-                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80"
+                image: "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 104,
+                title: "Klassik Qoz Ağacı",
+                style: "Klassik",
+                material: "MDF Boya",
+                price: 640,
+                image: "https://images.unsplash.com/photo-1556909114-44e3e70034e2?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 105,
+                title: "Neoclass Mərmər Ada",
+                style: "Neoclass",
+                material: "Membran",
+                price: 590,
+                image: "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 106,
+                title: "Antrasit Mat Seriya",
+                style: "Modern",
+                material: "Akril",
+                price: 570,
+                image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80"
             }
         ];
+
+        // Clear legacy storage with non-kitchen photos if present
+        localStorage.removeItem('neoclass_kitchens');
+
+        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v2')) || DEFAULT_KITCHENS;
 
         let users = JSON.parse(localStorage.getItem('neoclass_users')) || [
             { name: "Rəşad Əliyev", phone: "050 444 22 11", pass: "1234", date: "05.12.2026" }
@@ -499,7 +528,6 @@
             countertop: "Standart Postforming"
         };
 
-        // Smooth scroll to catalog
         function scrollToCatalog() {
             const el = document.getElementById('kataloq');
             if (el) {
@@ -507,7 +535,6 @@
             }
         }
 
-        // Before / After Slider Touch & Mouse Control
         function initBeforeAfterSlider() {
             const container = document.getElementById('baContainer');
             const beforeWrap = document.getElementById('baBeforeWrap');
@@ -546,7 +573,6 @@
             });
         }
 
-        // Length Slider Live Sync
         function updateMeterUI(rawValue) {
             const slider = document.getElementById('lengthRange');
             const numeric = parseFloat(rawValue !== undefined ? rawValue : slider.value);
@@ -581,11 +607,18 @@
 
         function sendParamsToWhatsApp() {
             const blum = document.getElementById('blumCheck').checked ? "Bəli (Blum Avstriya)" : "Xeyr (Standart)";
-            const text = `Salam NEOCLASS! Saytdan seçdiyim parametrlərlə mətbəx mebeli sifarişi üçün yazıram:\n\n` +
-                         `📏 Uzunluq: ${selectedParams.length} paqon metr\n` +
-                         `🪵 Fasad materialı: ${selectedParams.facade}\n` +
-                         `🪨 Dəzgah növü: ${selectedParams.countertop}\n` +
-                         `⚙️ Blum mexanizmlər: ${blum}\n\n` +
+            const text = `Salam NEOCLASS! Saytdan seçdiyim parametrlərlə mətbəx mebeli sifarişi üçün yazıram:
+
+` +
+                         `📏 Uzunluq: ${selectedParams.length} paqon metr
+` +
+                         `🪵 Fasad materialı: ${selectedParams.facade}
+` +
+                         `🪨 Dəzgah növü: ${selectedParams.countertop}
+` +
+                         `⚙️ Blum mexanizmlər: ${blum}
+
+` +
                          `Bu parametrlərlə ətraflı məlumat ala bilərəm?`;
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank');
@@ -618,7 +651,7 @@
                 const waText = encodeURIComponent(`Salam NEOCLASS! "${item.title}" (${item.material}, ${item.price} ₼/m) mətbəx modeli ilə maraqlanıram.`);
                 return `
                 <div class="bg-white rounded-3xl overflow-hidden border border-[#162B22]/10 shadow-sm hover:shadow-md transition flex flex-col">
-                    <div class="relative h-60 overflow-hidden">
+                    <div class="relative h-60 overflow-hidden bg-[#EAE5DC]">
                         <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
                         <span class="absolute top-3 left-3 bg-[#162B22]/90 text-[#C5A059] text-xs font-semibold px-3 py-1 rounded-full">${item.style}</span>
                         <button onclick="toggleWishlist(${item.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center text-base shadow">
@@ -767,7 +800,7 @@
                 image: document.getElementById('newImage').value.trim()
             };
             kitchens.unshift(item);
-            localStorage.setItem('neoclass_kitchens', JSON.stringify(kitchens));
+            localStorage.setItem('neoclass_kitchens_v2', JSON.stringify(kitchens));
             e.target.reset();
             renderCatalog();
             alert("Yeni mətbəx elanı dərc olundu!");
@@ -776,7 +809,7 @@
         function deleteKitchen(id) {
             if (!currentUser || currentUser.role !== 'admin') return;
             kitchens = kitchens.filter(k => k.id !== id);
-            localStorage.setItem('neoclass_kitchens', JSON.stringify(kitchens));
+            localStorage.setItem('neoclass_kitchens_v2', JSON.stringify(kitchens));
             renderCatalog();
         }
 
