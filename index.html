@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>NEOCLASS — Mətbəx Mebeli Sexi</title>
+    <title>NEOCLASS — Ev Mebelləri</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +113,7 @@
                 </div>
                 <div class="leading-tight">
                     <div class="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wider text-[#162B22]">NEOCLASS</div>
-                    <div class="text-[9px] sm:text-[10px] tracking-[0.18em] text-[#C5A059] font-semibold uppercase">Mətbəx Mebeli Sexi</div>
+                    <div class="text-[9px] sm:text-[10px] tracking-[0.18em] text-[#C5A059] font-semibold uppercase">Ev Mebelləri</div>
                 </div>
             </a>
 
@@ -162,6 +162,15 @@
                         <div>
                             <label class="block font-medium mb-1">Modelin Adı</label>
                             <input type="text" id="newTitle" required placeholder="Məs: Neoclass Gold Seriya" class="w-full px-3.5 py-2.5 rounded-xl border border-[#162B22]/20 focus:outline-none focus:border-[#C5A059]">
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">Otaq Kateqoriyası</label>
+                            <select id="newRoom" class="w-full px-3 py-2.5 rounded-xl border border-[#162B22]/20 bg-white">
+                                <option value="Qonaq otağı">Qonaq otağı</option>
+                                <option value="Yataq otağı">Yataq otağı</option>
+                                <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
+                                <option value="Uşaq otağı">Uşaq otağı</option>
+                            </select>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
@@ -217,18 +226,18 @@
     <!-- Hero Section -->
     <section class="relative bg-emerald-dark text-white overflow-hidden w-full">
         <div class="absolute inset-0 opacity-30">
-            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Neoclass Mətbəx Mebeli" class="w-full h-full object-cover">
+            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Neoclass Ev Mebelləri" class="w-full h-full object-cover">
         </div>
         <div class="relative max-w-7xl mx-auto px-5 sm:px-6 py-14 sm:py-24">
             <div class="max-w-2xl">
                 <div class="inline-block px-4 py-1.5 rounded-full border border-[#C5A059]/40 bg-[#162B22]/85 text-[#C5A059] text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-5">
-                    Birbaşa İstehsalat Sexindən Sifariş
+                    Birbaşa İstehsalat İstehsalatındən Sifariş
                 </div>
                 <h1 class="font-serif-luxury text-4xl sm:text-6xl font-bold leading-[1.12] mb-5">
                     Evinizin Ruhuna Uyğun <span class="italic text-[#C5A059]">Neoclass</span> Zəriflik
                 </h1>
                 <p class="text-white/85 text-base sm:text-lg leading-relaxed mb-7 max-w-xl">
-                    Vasitəçisiz, birbaşa öz mebel seximizdə Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl mətbəx mebelləri hazırlayırıq.
+                    Vasitəçisiz, birbaşa öz mebel istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl ev mebelləri hazırlayırıq.
                 </p>
                 <div>
                     <button type="button" onclick="activateSection('kataloq')" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-bold px-8 py-3.5 rounded-xl text-sm sm:text-base transition shadow-lg">
@@ -261,11 +270,18 @@
     <section id="kataloq" class="pt-6 pb-8 sm:pt-10 sm:pb-10 px-4 sm:px-6 max-w-7xl mx-auto w-full">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-                <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Seximizin İşləri</span>
-                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Mətbəx Modelləri</h2>
+                <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">İstehsalatımızın İşləri</span>
+                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Mebel Modelləri</h2>
             </div>
             <!-- Filter Bar -->
             <div class="bg-white p-3 rounded-2xl border border-[#162B22]/10 shadow-sm flex flex-wrap items-center gap-2">
+                <select id="roomFilter" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-[#162B22]/15 text-xs sm:text-sm bg-[#FAF8F5] font-medium focus:outline-none focus:border-[#C5A059]">
+                    <option value="Hamısı">Bütün otaqlar</option>
+                    <option value="Qonaq otağı">Qonaq otağı</option>
+                    <option value="Yataq otağı">Yataq otağı</option>
+                    <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
+                    <option value="Uşaq otağı">Uşaq otağı</option>
+                </select>
                 <select id="styleFilter" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-[#162B22]/15 text-xs sm:text-sm bg-[#FAF8F5] font-medium focus:outline-none focus:border-[#C5A059]">
                     <option value="Hamısı">Bütün üslublar</option>
                     <option value="Neoclass">Neoclass</option>
@@ -292,7 +308,7 @@
         <div class="flex items-center justify-between mb-6">
             <div>
                 <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Bəyəndikləriniz</span>
-                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Seçilmiş Mətbəx Modelləri</h2>
+                <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Seçilmiş Mebel Modelləri</h2>
             </div>
             <button type="button" onclick="switchMainTab('kataloq')" class="text-xs sm:text-sm font-semibold text-[#162B22] bg-white border border-[#162B22]/15 px-4 py-2 rounded-xl hover:border-[#C5A059]">
                 ← Kataloqa qayıt
@@ -320,15 +336,15 @@
     <section id="evvel-sonra" class="py-8 sm:py-12 px-4 sm:px-6 max-w-4xl mx-auto w-full">
         <div class="text-center mb-6">
             <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Real Nəticə</span>
-            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Boş Divarlardan Xəyalınızdakı Mətbəxə</h2>
+            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#162B22] mt-1">Boş Divarlardan Xəyalınızdakı Ev Mebeliə</h2>
             <p class="text-sm text-[#162B22]/70 max-w-xl mx-auto mt-2">
-                Mərkəzdəki xətti sağa və sola sürüşdürərək təmir sonrası boş mətbəx otağının Neoclass toxunuşu ilə necə dəyişdiyini görün.
+                Mərkəzdəki xətti sağa və sola sürüşdürərək təmir sonrası boş otağın Neoclass toxunuşu ilə necə dəyişdiyini görün.
             </p>
         </div>
 
         <div id="baContainer" class="relative w-full h-72 sm:h-[420px] rounded-3xl overflow-hidden shadow-xl border border-[#162B22]/15 select-none" style="touch-action: none;">
             <!-- After Image (Installed Neoclass Kitchen) -->
-            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Sonra Neoclass Mətbəx" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Sonra Neoclass Ev Mebeli" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
             <span class="absolute top-4 right-4 z-10 bg-[#162B22]/90 text-[#C5A059] text-[11px] font-bold px-3 py-1.5 rounded-full tracking-wide pointer-events-none">
                 SONRA (NEOCLASS)
             </span>
@@ -354,16 +370,39 @@
     <section id="kalkulyator" class="py-8 sm:py-12 px-4 sm:px-6 max-w-4xl mx-auto w-full">
         <div class="bg-emerald-dark text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-[#C5A059]/20">
             <span class="text-xs font-bold tracking-widest uppercase text-[#C5A059]">Ölçü və Material Seçimi</span>
-            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-1 mb-3">Mətbəx Parametrləri</h2>
+            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mt-1 mb-3">Ev Mebeli Parametrləri</h2>
             <p class="text-white/75 text-sm sm:text-base mb-8">
-                Mətbəxinizin təxmini ölçüsünü və üstünlük verdiyiniz materialları seçib birbaşa WhatsApp-da bizə göndərin.
+                Mebelinizin təxmini ölçüsünü və üstünlük verdiyiniz materialları seçib birbaşa WhatsApp-da bizə göndərin.
             </p>
+
+            <!-- Room Type Selection -->
+            <div class="mb-7">
+                <div class="text-sm font-medium text-white/90 mb-3">Otaq Növü</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="roomTypeOptions">
+                    <button type="button" onclick="selectParam('room', 'Qonaq otağı', this)" class="param-room active text-left p-3 rounded-2xl border-2 border-[#C5A059] bg-[#C5A059]/15 transition">
+                        <div class="font-semibold text-xs sm:text-sm text-[#C5A059]">Qonaq otağı</div>
+                        <div class="text-[11px] text-white/70 mt-0.5">TV stend, vitrin</div>
+                    </button>
+                    <button type="button" onclick="selectParam('room', 'Yataq otağı', this)" class="param-room text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
+                        <div class="font-semibold text-xs sm:text-sm">Yataq otağı</div>
+                        <div class="text-[11px] text-white/60 mt-0.5">Karyola, dolab, komod</div>
+                    </button>
+                    <button type="button" onclick="selectParam('room', 'Dəhliz & Qarderob', this)" class="param-room text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
+                        <div class="font-semibold text-xs sm:text-sm">Dəhliz & Qarderob</div>
+                        <div class="text-[11px] text-white/60 mt-0.5">Giriş şkafı, askılıq</div>
+                    </button>
+                    <button type="button" onclick="selectParam('room', 'Uşaq otağı', this)" class="param-room text-left p-3 rounded-2xl border border-white/15 bg-white/5 hover:border-[#C5A059]/60 transition">
+                        <div class="font-semibold text-xs sm:text-sm">Uşaq otağı</div>
+                        <div class="text-[11px] text-white/60 mt-0.5">Çarpayı, yazı masası</div>
+                    </button>
+                </div>
+            </div>
 
             <!-- Length Slider with Live Synced Readout -->
             <div class="mb-8">
                 <div class="flex items-center justify-between gap-4 mb-4">
                     <label for="lengthRange" class="text-sm sm:text-base font-medium text-white/90">
-                        Mətbəxin ümumi uzunluğu (paqon metr)
+                        Mebelin ümumi uzunluğu (paqon metr)
                     </label>
                     <div class="bg-white/10 border border-[#C5A059]/40 px-4 py-2 rounded-xl text-center shrink-0 min-w-[82px]">
                         <span id="lengthDisplayTop" class="text-xl font-bold text-[#C5A059]">4.5</span>
@@ -471,7 +510,7 @@
                 <div class="font-serif-luxury text-2xl font-bold text-white tracking-wider">NEOCLASS</div>
             </div>
             <div class="text-xs text-white/60">
-                © 2026 NEOCLASS Mətbəx Mebeli. Bütün hüquqlar qorunur.
+                © 2026 NEOCLASS Ev Mebelləri. Bütün hüquqlar qorunur.
             </div>
         </div>
     </footer>
@@ -531,64 +570,71 @@
         const KITCHEN_CATALOG_DATA = [
             {
                 id: 301,
-                title: "Neoclass Royal Krem",
+                title: "Neoclass Qonaq Dəsti",
+                room: "Qonaq otağı",
                 style: "Neoclass",
                 material: "MDF Boya",
                 price: 680,
-                image: "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=900"
+                image: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
                 id: 302,
-                title: "Zümrüd & Qızılı Profil",
+                title: "Royal Yataq Dəsti",
+                room: "Yataq otağı",
                 style: "Neoclass",
                 material: "MDF Boya",
                 price: 720,
-                image: "https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&w=900"
+                image: "https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
                 id: 303,
-                title: "Minimalist Ağ Akril",
+                title: "Minimalist Qarderob Şkaf",
+                room: "Dəhliz & Qarderob",
                 style: "Modern",
                 material: "Akril",
                 price: 550,
-                image: "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=900"
+                image: "https://images.pexels.com/photos/6585757/pexels-photo-6585757.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
                 id: 304,
-                title: "Klassik Qoz Ağacı",
+                title: "Klassik Qoz Qonaq Otağı",
+                room: "Qonaq otağı",
                 style: "Klassik",
                 material: "MDF Boya",
                 price: 640,
-                image: "https://images.pexels.com/photos/2635038/pexels-photo-2635038.jpeg?auto=compress&cs=tinysrgb&w=900"
+                image: "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
                 id: 305,
-                title: "Neoclass Mərmər Ada",
+                title: "Zərif Uşaq Otağı Dəsti",
+                room: "Uşaq otağı",
                 style: "Neoclass",
                 material: "Membran",
                 price: 590,
-                image: "https://images.pexels.com/photos/3935350/pexels-photo-3935350.jpeg?auto=compress&cs=tinysrgb&w=900"
+                image: "https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
                 id: 306,
-                title: "Antrasit Mat Seriya",
+                title: "Antrasit Dəhliz & Komod",
+                room: "Dəhliz & Qarderob",
                 style: "Modern",
                 material: "Akril",
                 price: 570,
-                image: "https://images.pexels.com/photos/279648/pexels-photo-279648.jpeg?auto=compress&cs=tinysrgb&w=900"
+                image: "https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg?auto=compress&cs=tinysrgb&w=900"
             }
         ];
 
         ['neoclass_kitchens', 'neoclass_kitchens_v2', 'neoclass_kitchens_v3'].forEach(k => localStorage.removeItem(k));
 
-        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v4')) || KITCHEN_CATALOG_DATA;
+        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v5')) || KITCHEN_CATALOG_DATA;
         let users = JSON.parse(localStorage.getItem('neoclass_users')) || [
             { name: "Rəşad Əliyev", phone: "050 444 22 11", pass: "1234", date: "05.12.2026" }
         ];
         let currentUser = JSON.parse(localStorage.getItem('neoclass_current_user')) || null;
-        let wishlist = JSON.parse(localStorage.getItem('neoclass_wishlist_v4')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('neoclass_wishlist_v5')) || [];
 
         let selectedParams = {
+            room: "Qonaq otağı",
             length: "4.5",
             facade: "MDF Boya (680 ₼/m)",
             countertop: "Standart Postforming"
@@ -646,7 +692,7 @@
                     <div class="w-14 h-14 rounded-2xl bg-emerald-dark text-[#C5A059] font-serif-luxury text-2xl font-bold flex items-center justify-center mx-auto mb-4">N</div>
                     <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22] mb-2">Şəxsi Kabinetə Daxil Olun</h3>
                     <p class="text-sm text-[#162B22]/70 max-w-md mx-auto mb-6">
-                        Sifarişinizin sexdəki hazırlanma mərhələsini izləmək, ölçülərinizi və seçilmiş modelləri yadda saxlamaq üçün hesabınıza daxil olun.
+                        Sifarişinizin istehsalatdakı hazırlanma mərhələsini izləmək, ölçülərinizi və seçilmiş modelləri yadda saxlamaq üçün hesabınıza daxil olun.
                     </p>
                     <button onclick="openAuthModal()" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-bold px-7 py-3 rounded-xl text-sm transition">
                         Daxil ol / Qeydiyyat
@@ -674,7 +720,7 @@
 
                 <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#162B22]/10 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22]">Sifarişin Sexdəki Statusu</h3>
+                        <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22]">Sifarişin İstehsalatdakı Statusu</h3>
                         <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-dark text-[#C5A059]">Aktiv İstehsalat</span>
                     </div>
                     <p class="text-xs text-[#162B22]/65 mb-5">Sifariş verdikdən sonra mebelinizin hazırlanma mərhələləri burada canlı yenilənir:</p>
@@ -769,7 +815,7 @@
 
         function selectParam(type, value, btn) {
             selectedParams[type] = value;
-            const groupClass = type === 'facade' ? '.param-facade' : '.param-countertop';
+            const groupClass = type === 'room' ? '.param-room' : (type === 'facade' ? '.param-facade' : '.param-countertop');
             document.querySelectorAll(groupClass).forEach(el => {
                 el.classList.remove('active', 'border-2', 'border-[#C5A059]', 'bg-[#C5A059]/15');
                 el.classList.add('border', 'border-white/15', 'bg-white/5');
@@ -784,24 +830,19 @@
 
         function sendParamsToWhatsApp() {
             const blum = document.getElementById('blumCheck').checked ? "Bəli (Blum Avstriya)" : "Xeyr (Standart)";
-            const text = `Salam NEOCLASS! Saytdan seçdiyim parametrlərlə mətbəx mebeli sifarişi üçün yazıram:
-
-` +
-                         `📏 Uzunluq: ${selectedParams.length} paqon metr
-` +
-                         `🪵 Fasad materialı: ${selectedParams.facade}
-` +
-                         `🪨 Dəzgah növü: ${selectedParams.countertop}
-` +
-                         `⚙️ Blum mexanizmlər: ${blum}
-
-` +
-                         `Bu parametrlərlə ətraflı məlumat ala bilərəm?`;
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+            const text = "Salam NEOCLASS! Saytdan seçdiyim parametrlərlə mebel sifarişi üçün yazıram:\n\n" +
+                         "🏠 Otaq növü: " + selectedParams.room + "\n" +
+                         "📏 Uzunluq: " + selectedParams.length + " paqon metr\n" +
+                         "🪵 Fasad materialı: " + selectedParams.facade + "\n" +
+                         "🪨 Üst səth / dəzgah: " + selectedParams.countertop + "\n" +
+                         "⚙️ Blum mexanizmlər: " + blum + "\n\n" +
+                         "Bu parametrlərlə ətraflı məlumat ala bilərəm?";
+            const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
             window.open(url, '_blank');
         }
 
         function resetFilters() {
+            document.getElementById('roomFilter').value = 'Hamısı';
             document.getElementById('styleFilter').value = 'Hamısı';
             document.getElementById('materialFilter').value = 'Hamısı';
             renderCatalog();
@@ -809,7 +850,7 @@
 
         function createKitchenCardHTML(item) {
             const isSaved = wishlist.includes(item.id);
-            const waText = encodeURIComponent(`Salam NEOCLASS! "${item.title}" (${item.material}, ${item.price} ₼/m) mətbəx modeli ilə maraqlanıram.`);
+            const waText = encodeURIComponent(`Salam NEOCLASS! "${item.title}" (${item.material}, ${item.price} ₼/m) mebel modeli ilə maraqlanıram.`);
             return `
             <div class="bg-white rounded-3xl overflow-hidden border border-[#162B22]/10 shadow-sm hover:shadow-md transition flex flex-col">
                 <div class="relative h-60 overflow-hidden bg-[#EAE5DC]">
@@ -821,7 +862,7 @@
                 </div>
                 <div class="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                        <div class="text-xs text-[#162B22]/60 mb-1">Material: <b>${item.material}</b></div>
+                        <div class="text-xs text-[#162B22]/60 mb-1">${item.room || 'Ev Mebeli'} • Material: <b>${item.material}</b></div>
                         <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22]">${item.title}</h3>
                     </div>
                     <div class="mt-4 pt-4 border-t border-[#162B22]/10 flex items-center justify-between gap-2">
@@ -843,13 +884,15 @@
 
         function renderCatalog() {
             const grid = document.getElementById('catalogGrid');
+            const roomVal = document.getElementById('roomFilter') ? document.getElementById('roomFilter').value : 'Hamısı';
             const styleVal = document.getElementById('styleFilter') ? document.getElementById('styleFilter').value : 'Hamısı';
             const matVal = document.getElementById('materialFilter') ? document.getElementById('materialFilter').value : 'Hamısı';
 
             const filtered = kitchens.filter(k => {
+                const matchRoom = roomVal === 'Hamısı' || (k.room || 'Qonaq otağı') === roomVal;
                 const matchStyle = styleVal === 'Hamısı' || k.style === styleVal;
                 const matchMat = matVal === 'Hamısı' || k.material === matVal;
-                return matchStyle && matchMat;
+                return matchRoom && matchStyle && matchMat;
             });
 
             if (filtered.length === 0) {
@@ -871,7 +914,7 @@
             } else {
                 wishlist.push(id);
             }
-            localStorage.setItem('neoclass_wishlist_v4', JSON.stringify(wishlist));
+            localStorage.setItem('neoclass_wishlist_v5', JSON.stringify(wishlist));
             updateWishlistBadge();
             renderCatalog();
             renderWishlist();
@@ -883,7 +926,7 @@
             if (savedItems.length === 0) {
                 grid.innerHTML = `
                 <div class="col-span-full bg-white rounded-3xl p-8 border border-[#162B22]/10 text-center">
-                    <p class="text-sm text-[#162B22]/70 mb-4">Hələ seçilmişlər siyahısına mətbəx modeli əlavə etməmisiniz.</p>
+                    <p class="text-sm text-[#162B22]/70 mb-4">Hələ seçilmişlər siyahısına mebel modeli əlavə etməmisiniz.</p>
                     <button type="button" onclick="switchMainTab('kataloq')" class="bg-[#C5A059] text-[#162B22] font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm">
                         Kataloqdan Model Seç
                     </button>
@@ -937,7 +980,7 @@
             const pass = document.getElementById('loginPass').value.trim();
 
             if (phone.toLowerCase() === 'admin' && pass === 'admin123') {
-                currentUser = { name: 'Sex Admini', phone: 'admin', role: 'admin' };
+                currentUser = { name: 'Sistem Admini', phone: 'admin', role: 'admin' };
                 localStorage.setItem('neoclass_current_user', JSON.stringify(currentUser));
                 closeAuthModal();
                 updateAuthUI();
@@ -1000,22 +1043,23 @@
             const item = {
                 id: Date.now(),
                 title: document.getElementById('newTitle').value.trim(),
+                room: document.getElementById('newRoom').value,
                 style: document.getElementById('newStyle').value,
                 material: document.getElementById('newMaterial').value,
                 price: Number(document.getElementById('newPrice').value),
                 image: document.getElementById('newImage').value.trim()
             };
             kitchens.unshift(item);
-            localStorage.setItem('neoclass_kitchens_v4', JSON.stringify(kitchens));
+            localStorage.setItem('neoclass_kitchens_v5', JSON.stringify(kitchens));
             e.target.reset();
             renderCatalog();
-            alert("Yeni mətbəx elanı dərc olundu!");
+            alert("Yeni mebel elanı dərc olundu!");
         }
 
         function deleteKitchen(id) {
             if (!currentUser || currentUser.role !== 'admin') return;
             kitchens = kitchens.filter(k => k.id !== id);
-            localStorage.setItem('neoclass_kitchens_v4', JSON.stringify(kitchens));
+            localStorage.setItem('neoclass_kitchens_v5', JSON.stringify(kitchens));
             renderCatalog();
         }
 
