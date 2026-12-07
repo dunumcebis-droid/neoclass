@@ -30,7 +30,7 @@
             line-height: 1.5;
         }
 
-        /* Auth Overlay (Entry Screen) */
+        /* Auth Overlay */
         .auth-overlay {
             position: fixed;
             inset: 0;
@@ -105,17 +105,14 @@
             font-family: inherit;
             font-size: 14px;
             outline: none;
-            transition: border-color 0.2s;
         }
 
-        .auth-form input:focus {
-            border-color: var(--gold);
-        }
+        .auth-form input:focus { border-color: var(--gold); }
 
         /* Header */
         header {
             background-color: #ffffff;
-            padding: 14px 20px;
+            padding: 14px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -125,42 +122,42 @@
             z-index: 100;
         }
 
-        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .logo-box {
-            width: 44px; height: 44px;
+            width: 42px; height: 42px;
             background-color: var(--primary-dark);
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 22px; font-weight: 700; color: var(--gold);
+            font-size: 21px; font-weight: 700; color: var(--gold);
             border: 1px solid rgba(198, 156, 83, 0.35);
         }
         .brand-text h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 22px; font-weight: 700; color: var(--text-dark);
+            font-size: 21px; font-weight: 700; color: var(--text-dark);
             letter-spacing: 1px; line-height: 1.1;
         }
         .brand-text span {
-            display: block; font-size: 10px; font-weight: 600;
-            letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase;
+            display: block; font-size: 9.5px; font-weight: 600;
+            letter-spacing: 1.6px; color: var(--gold); text-transform: uppercase;
         }
 
-        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .header-actions { display: flex; align-items: center; gap: 6px; }
         .user-pill {
             font-size: 12px;
             font-weight: 600;
             color: var(--text-dark);
             background: var(--bg-main);
-            padding: 7px 12px;
+            padding: 7px 11px;
             border-radius: 999px;
-            max-width: 140px;
+            max-width: 110px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .btn-outline {
             background: transparent; border: 1px solid var(--border-light);
-            color: var(--text-dark); padding: 8px 14px; border-radius: 999px;
+            color: var(--text-dark); padding: 7px 13px; border-radius: 999px;
             font-size: 12px; font-weight: 600; cursor: pointer;
         }
         .btn-outline:hover { border-color: var(--primary-dark); }
@@ -168,55 +165,96 @@
         .hero {
             background: linear-gradient(rgba(20, 30, 25, 0.74), rgba(20, 30, 25, 0.80)),
                         url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-            padding: 52px 20px 60px; color: #ffffff;
+            padding: 48px 18px 54px; color: #ffffff;
         }
         .hero-container { max-width: 1100px; margin: 0 auto; }
         .hero-badge {
             display: inline-block; background-color: rgba(29, 43, 36, 0.9);
             border: 1px solid rgba(198, 156, 83, 0.45); color: #e6c687;
             font-size: 11px; font-weight: 600; letter-spacing: 1.4px;
-            padding: 7px 16px; border-radius: 999px; text-transform: uppercase; margin-bottom: 18px;
+            padding: 7px 15px; border-radius: 999px; text-transform: uppercase; margin-bottom: 16px;
         }
         .hero h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(34px, 6vw, 54px); font-weight: 600; line-height: 1.12; margin-bottom: 16px;
+            font-size: clamp(32px, 6vw, 52px); font-weight: 600; line-height: 1.12; margin-bottom: 14px;
         }
         .hero h2 span { color: var(--gold); font-style: italic; }
-        .hero p { font-size: 15px; color: rgba(255,255,255,0.88); max-width: 560px; margin-bottom: 26px; }
+        .hero p { font-size: 14.5px; color: rgba(255,255,255,0.88); max-width: 560px; margin-bottom: 24px; }
         .btn-gold {
             background-color: var(--gold); color: var(--primary-dark); border: none;
-            padding: 14px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+            padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
             width: 100%;
         }
         .btn-gold:hover { background-color: var(--gold-hover); }
         .btn-gold-inline {
             background-color: var(--gold); color: var(--primary-dark); border: none;
-            padding: 14px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+            padding: 13px 26px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
         }
         .btn-gold-inline:hover { background-color: var(--gold-hover); }
 
+        /* Tabs Bar: Kataloq | Seçilmişlər | Mebel Modelləri (+ Kabinetim) */
         .tabs-bar {
-            max-width: 1100px; margin: 18px auto 0; padding: 0 20px;
-            display: flex; gap: 8px; flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 18px auto 0;
+            padding: 0 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .tab-btn {
-            flex: 1; min-width: 110px; padding: 12px 14px; border-radius: 12px;
-            border: 1px solid var(--border-light); background: #fff; color: var(--text-dark);
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 6px;
+            flex: 1;
+            min-width: 96px;
+            padding: 11px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-align: center;
         }
-        .tab-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
-        .badge-count { background: var(--bg-main); color: var(--text-dark); font-size: 11px; padding: 2px 7px; border-radius: 999px; }
-        .tab-btn.active .badge-count { background: rgba(255,255,255,0.2); color: #fff; }
+        .tab-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+        .tab-btn.filter-open {
+            border-color: var(--gold);
+            background: #fbf8f1;
+            color: var(--primary-dark);
+        }
+        .badge-count {
+            background: var(--bg-main);
+            color: var(--text-dark);
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .tab-btn.active .badge-count {
+            background: rgba(255,255,255,0.2);
+            color: #ffffff;
+        }
 
-        .main-section { max-width: 1100px; margin: 28px auto 60px; padding: 0 20px; }
+        .main-section { max-width: 1100px; margin: 20px auto 60px; padding: 0 16px; }
         .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
-        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; margin-bottom: 18px; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px; }
 
+        /* Filter Box (toggled by Mebel Modelləri button) */
         .filter-box {
-            background: #fff; border: 1px solid var(--border-light); border-radius: 16px;
-            padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 10px; margin-bottom: 24px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(24, 34, 29, 0.05);
         }
         .filter-select {
             width: 100%; padding: 11px 12px; border-radius: 10px;
@@ -224,46 +262,116 @@
             font-family: inherit; font-size: 13.5px; font-weight: 500;
         }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-        .card {
-            background: #fff; border: 1px solid var(--border-light); border-radius: 18px;
-            overflow: hidden; display: flex; flex-direction: column;
+        /* 2-Column Product Grid even on mobile */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
         }
-        .card-img-wrap { position: relative; height: 220px; }
-        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-        .card-cat-tag {
-            position: absolute; top: 12px; left: 12px; background: rgba(29,43,36,0.9);
-            color: #fff; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
-        }
-        .fav-btn {
-            position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
-            border-radius: 50%; border: none; background: rgba(255,255,255,0.92);
-            font-size: 18px; cursor: pointer;
-        }
-        .fav-btn.saved { color: #c0392b; }
-        .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-        .card-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-        .card-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-        .card-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
-        .card-footer {
-            display: flex; align-items: center; justify-content: space-between;
-            padding-top: 12px; border-top: 1px solid var(--border-light);
-        }
-        .price-label { font-size: 11px; color: var(--text-muted); display: block; }
-        .card-price { font-size: 18px; font-weight: 700; color: var(--primary-dark); }
-        .btn-wa {
-            background: var(--whatsapp); color: #fff; border: none; padding: 10px 16px;
-            border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-            text-decoration: none; display: inline-block;
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
         }
 
-        /* Calculator Box */
-        .calc-box {
-            background: var(--primary-dark); color: #fff; border-radius: 20px;
-            padding: 26px 20px; margin-top: 44px;
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
-        .calc-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; margin-bottom: 8px; }
-        .calc-box p { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+        .card-img-wrap { position: relative; height: 145px; }
+        @media (min-width: 768px) {
+            .card-img-wrap { height: 220px; }
+        }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .card-cat-tag {
+            position: absolute; top: 8px; left: 8px; background: rgba(29,43,36,0.9);
+            color: #ffffff; font-size: 10px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+        }
+        .fav-btn {
+            position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.92);
+            font-size: 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .fav-btn.saved { color: #c0392b; }
+
+        .card-body {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 768px) {
+            .card-body { padding: 18px; }
+        }
+        .card-meta {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        @media (min-width: 768px) {
+            .card-title { font-size: 24px; }
+        }
+        .card-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-footer {
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .price-label { font-size: 10px; color: var(--text-muted); }
+        .card-price { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+        .btn-wa {
+            background: var(--whatsapp);
+            color: #ffffff;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            width: 100%;
+        }
+
+        /* Calculator Box (No Price Display) */
+        .calc-box {
+            background: var(--primary-dark); color: #ffffff; border-radius: 20px;
+            padding: 24px 18px; margin-top: 36px;
+        }
+        .calc-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin-bottom: 8px; }
+        .calc-box p { font-size: 13.5px; color: rgba(255,255,255,0.8); margin-bottom: 18px; }
         .calc-label { font-size: 13px; font-weight: 600; color: var(--gold); margin: 16px 0 8px; display: block; }
         .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .choice-card {
@@ -271,19 +379,23 @@
             border-radius: 12px; padding: 12px; cursor: pointer;
         }
         .choice-card.selected { border-color: var(--gold); background: rgba(198,156,83,0.16); }
-        .choice-card strong { display: block; font-size: 14px; color: #fff; }
+        .choice-card strong { display: block; font-size: 14px; color: #ffffff; }
         .choice-card span { font-size: 12px; color: rgba(255,255,255,0.75); }
         .range-wrap { margin: 14px 0; }
         .range-wrap input[type=range] { width: 100%; accent-color: var(--gold); }
-        .total-bar {
-            background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px;
-            display: flex; align-items: center; justify-content: space-between; margin: 18px 0;
+        .calc-action-bar {
+            margin-top: 20px;
+        }
+        .calc-action-bar .btn-wa {
+            padding: 14px 20px;
+            font-size: 14px;
+            border-radius: 12px;
         }
 
         /* Management Panel Styles */
         .panel-box {
-            background: #fff; border: 1px solid var(--border-light); border-radius: 18px;
-            padding: 24px; margin-bottom: 20px;
+            background: #ffffff; border: 1px solid var(--border-light); border-radius: 18px;
+            padding: 20px; margin-bottom: 18px;
         }
         .admin-form { display: grid; gap: 12px; }
         .admin-form input, .admin-form select, .admin-form textarea {
@@ -292,9 +404,9 @@
         }
         .admin-row {
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            padding: 12px; border-bottom: 1px solid var(--border-light); flex-wrap: wrap;
+            padding: 12px 0; border-bottom: 1px solid var(--border-light); flex-wrap: wrap;
         }
-        .admin-row img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+        .admin-row img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
         .btn-danger { background: #c0392b; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
         .btn-edit { background: var(--primary-dark); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
 
@@ -305,12 +417,12 @@
 
         footer {
             background: var(--primary-dark); color: rgba(255,255,255,0.85);
-            padding: 36px 20px; text-align: center; font-size: 13px;
+            padding: 34px 20px; text-align: center; font-size: 13px;
         }
-        .social-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+        .social-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
         .social-links a {
-            color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,0.25);
-            padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+            color: #ffffff; text-decoration: none; border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600;
         }
         .hidden { display: none !important; }
     </style>
@@ -322,19 +434,17 @@
     <div class="auth-card">
         <div class="auth-logo">NC</div>
         <h2>NEOCLASS</h2>
-        <p id="auth-subtitle">Kataloqa və qiymətlərə baxmaq üçün qeydiyyatdan keçin</p>
+        <p id="auth-subtitle">Kataloqa baxmaq üçün qeydiyyatdan keçin</p>
 
         <form class="auth-form" onsubmit="handleAuthSubmit(event)">
             <label for="auth-phone">Mobil nömrə</label>
             <input type="tel" id="auth-phone" placeholder="050 000 00 00" oninput="checkPhoneRole()" required>
 
-            <!-- Normal istifadəçi sahələri -->
             <div id="user-reg-fields" style="display:flex; flex-direction:column; gap:12px;">
                 <label for="auth-name">Ad və Soyad</label>
                 <input type="text" id="auth-name" placeholder="Adınız və Soyadınız">
             </div>
 
-            <!-- Gizli idarəçi parol sahəsi (yalnız 0504468844 yazıldıqda açılır) -->
             <div id="manager-pass-field" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
                 <label for="auth-code">Giriş kodu</label>
                 <input type="password" id="auth-code" placeholder="Giriş kodunu daxil edin">
@@ -368,19 +478,19 @@
     </div>
 </section>
 
+<!-- NAVİQASİYA DÜYMƏLƏRİ: KATALOQ | SEÇİLMİŞLƏR | MEBEL MODELLƏRİ -->
 <nav class="tabs-bar">
     <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
     <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
+    <button class="tab-btn" id="tab-modeller" onclick="toggleModelsFilter()">Mebel Modelləri ▾</button>
     <button class="tab-btn hidden" id="tab-kabinet" onclick="switchTab('kabinet')">Kabinetim</button>
 </nav>
 
 <main class="main-section" id="kataloq-bolmesi">
     <!-- KATALOQ -->
     <div id="view-kataloq">
-        <div class="section-kicker">İSTEHSALATIMIZIN İŞLƏRİ</div>
-        <h2 class="section-title">Mebel Modelləri</h2>
-
-        <div class="filter-box">
+        <!-- "Mebel Modelləri" düyməsinə klikləyəndə açılan filtr bölməsi -->
+        <div class="filter-box hidden" id="models-filter-box">
             <select class="filter-select" id="filter-category" onchange="renderProducts()">
                 <option value="all">Bütün otaqlar</option>
                 <option value="Mətbəx">Mətbəx</option>
@@ -404,9 +514,10 @@
             </select>
         </div>
 
+        <!-- 2 SÜTUNLU MƏHSUL KATALOQU -->
         <div class="grid" id="products-grid"></div>
 
-        <!-- ÖLÇÜ VƏ MATERİAL KALKULYATORU -->
+        <!-- ÖLÇÜ VƏ MATERİAL SEÇİMİ (QİYMƏT YAZISI YOXDUR) -->
         <div class="calc-box">
             <div class="section-kicker">ÖLÇÜ VƏ MATERİAL SEÇİMİ</div>
             <h3>Ev Mebeli Parametrləri</h3>
@@ -427,17 +538,13 @@
 
             <span class="calc-label">Fasad Materialı</span>
             <div class="choice-grid" id="mat-choices">
-                <div class="choice-card" onclick="selectMat(this, 'Laminat', 320)"><strong>Laminat</strong><span>320 ₼/m</span></div>
-                <div class="choice-card" onclick="selectMat(this, 'Membran', 450)"><strong>Membran</strong><span>450 ₼/m</span></div>
-                <div class="choice-card" onclick="selectMat(this, 'Akril', 550)"><strong>Akril</strong><span>550 ₼/m</span></div>
-                <div class="choice-card selected" onclick="selectMat(this, 'MDF Boya', 680)"><strong>MDF Boya</strong><span>680 ₼/m</span></div>
+                <div class="choice-card" onclick="selectMat(this, 'Laminat')"><strong>Laminat</strong><span>Almaniya / Türkiyə</span></div>
+                <div class="choice-card" onclick="selectMat(this, 'Membran')"><strong>Membran</strong><span>Mat / Parlaq</span></div>
+                <div class="choice-card" onclick="selectMat(this, 'Akril')"><strong>Akril</strong><span>Cızılmaya davamlı</span></div>
+                <div class="choice-card selected" onclick="selectMat(this, 'MDF Boya')"><strong>MDF Boya</strong><span>Fərdi rəng seçimi</span></div>
             </div>
 
-            <div class="total-bar">
-                <div>
-                    <span style="font-size:12px; color:rgba(255,255,255,0.75);">Təxmini hesablama:</span>
-                    <div id="calc-total" style="font-size:24px; font-weight:700; color:var(--gold);">3060 ₼</div>
-                </div>
+            <div class="calc-action-bar">
                 <button class="btn-wa" onclick="sendCalcWhatsApp()">WhatsApp-a Keç</button>
             </div>
         </div>
@@ -451,7 +558,7 @@
         <p id="empty-fav-msg" class="hidden" style="color:var(--text-muted);">Hələ seçilmiş mebel yoxdur.</p>
     </div>
 
-    <!-- İDARƏETMƏ BÖLMƏSİ (YALNIZ İDARƏÇİ GİRİŞİ İLƏ AÇILIR) -->
+    <!-- İDARƏETMƏ BÖLMƏSİ -->
     <div id="view-kabinet" class="hidden">
         <div class="section-kicker">KATALOQ İDARƏETMƏSİ</div>
         <h2 class="section-title">Mebellərin İdarə Edilməsi</h2>
@@ -462,7 +569,6 @@
                 <button class="btn-outline" onclick="toggleSupabaseConfig()">Supabase Ayarları</button>
             </div>
 
-            <!-- SUPABASE AYARLARI -->
             <div id="supabase-config-box" class="hidden" style="background:var(--bg-main); padding:16px; border-radius:12px; margin-bottom:18px;">
                 <h4 style="margin-bottom:8px;">Supabase Bulud Baza Bağlantısı</h4>
                 <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Bütün istifadəçilərin dəyişiklikləri dərhal görməsi üçün Supabase Project URL və Anon Key daxil edin.</p>
@@ -605,10 +711,8 @@
     let supabaseClient = null;
     let currentUser = JSON.parse(localStorage.getItem('nc_current_user') || 'null');
 
-    // Calculator state
     let selectedRoom = "Qonaq otağı";
     let selectedMat = "MDF Boya";
-    let selectedMatPrice = 680;
 
     function normalizePhone(raw) {
         let digits = raw.replace(/\D/g, '');
@@ -623,7 +727,7 @@
         document.getElementById('manager-pass-field').classList.toggle('hidden', !isManager);
         document.getElementById('auth-subtitle').textContent = isManager
             ? "Giriş kodunu daxil edin"
-            : "Kataloqa və qiymətlərə baxmaq üçün qeydiyyatdan keçin";
+            : "Kataloqa baxmaq üçün qeydiyyatdan keçin";
     }
 
     async function handleAuthSubmit(e) {
@@ -653,7 +757,6 @@
             currentUser = { name: name, phone: phone, role: "user", date: new Date().toLocaleString('az-AZ') };
             localStorage.setItem('nc_current_user', JSON.stringify(currentUser));
 
-            // Save user record
             let users = JSON.parse(localStorage.getItem('nc_users_list') || '[]');
             if (!users.some(u => u.phone === phone)) {
                 users.unshift(currentUser);
@@ -701,6 +804,15 @@
         applyAuthState();
     }
 
+    function toggleModelsFilter() {
+        switchTab('kataloq');
+        const box = document.getElementById('models-filter-box');
+        const btn = document.getElementById('tab-modeller');
+        const isHidden = box.classList.toggle('hidden');
+        btn.classList.toggle('filter-open', !isHidden);
+        btn.innerHTML = isHidden ? 'Mebel Modelləri ▾' : 'Mebel Modelləri ▴';
+    }
+
     function initSupabase() {
         const url = localStorage.getItem('nc_sb_url') || '';
         const key = localStorage.getItem('nc_sb_key') || '';
@@ -716,7 +828,7 @@
                 console.error(e);
             }
         }
-        document.getElementById('db-status').textContent = "Rejim: Lokal Yaddaş (Supabase ayarlanmayıb)";
+        document.getElementById('db-status').textContent = "Rejim: Lokal Yaddaş";
         return false;
     }
 
@@ -753,11 +865,11 @@
                     <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
                 </div>
                 <div class="card-body">
-                    <div class="card-meta">${p.category} • Material: ${p.material}</div>
+                    <div class="card-meta">${p.category} • ${p.material}</div>
                     <h3 class="card-title">${p.title}</h3>
                     <p class="card-desc">${p.desc || ''}</p>
                     <div class="card-footer">
-                        <div>
+                        <div class="price-row">
                             <span class="price-label">1 paqon metr</span>
                             <span class="card-price">${p.price} ₼</span>
                         </div>
@@ -804,41 +916,34 @@
         }
     }
 
-    // Calculator functions
     function selectRoom(el, room) {
         document.querySelectorAll('#room-choices .choice-card').forEach(c => c.classList.remove('selected'));
         el.classList.add('selected');
         selectedRoom = room;
     }
 
-    function selectMat(el, mat, price) {
+    function selectMat(el, mat) {
         document.querySelectorAll('#mat-choices .choice-card').forEach(c => c.classList.remove('selected'));
         el.classList.add('selected');
         selectedMat = mat;
-        selectedMatPrice = price;
-        updateCalc();
     }
 
     function updateCalc() {
         const len = parseFloat(document.getElementById('length-range').value);
         document.getElementById('length-val').textContent = len;
-        document.getElementById('calc-total').textContent = Math.round(len * selectedMatPrice) + " ₼";
     }
 
     function sendCalcWhatsApp() {
         const len = document.getElementById('length-range').value;
-        const total = document.getElementById('calc-total').textContent;
         const clientLine = currentUser ? `
 • Müştəri: ${currentUser.name} (${currentUser.phone})` : '';
-        const msg = encodeURIComponent(`Salam! NEOCLASS saytından hesablama:${clientLine}
+        const msg = encodeURIComponent(`Salam! NEOCLASS saytından sifariş sorğusu:${clientLine}
 • Otaq: ${selectedRoom}
 • Uzunluq: ${len} paqon metr
-• Material: ${selectedMat}
-• Təxmini qiymət: ${total}`);
+• Material: ${selectedMat}`);
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     }
 
-    // Navigation
     function switchTab(tab) {
         ['kataloq', 'secilmisler', 'kabinet'].forEach(t => {
             document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
@@ -860,7 +965,6 @@
         alert('Ayarlar yadda saxlanıldı!');
     }
 
-    // CRUD
     async function saveProduct(e) {
         e.preventDefault();
         const editId = document.getElementById('edit-id').value;
@@ -962,7 +1066,7 @@
                     <strong>${u.name}</strong>
                     <div style="font-size:12px; color:var(--text-muted);">${u.phone} • ${u.date || ''}</div>
                 </div>
-                <a class="btn-wa" href="https://wa.me/994${u.phone.slice(1)}" target="_blank">WhatsApp</a>
+                <a class="btn-wa" style="width:auto;" href="https://wa.me/994${u.phone.slice(1)}" target="_blank">WhatsApp</a>
             </div>
         `).join('');
     }
