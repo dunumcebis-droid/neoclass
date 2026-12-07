@@ -244,7 +244,7 @@
         .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
         .section-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px; }
 
-        /* Filter Box (toggled by Mebel Modelləri button) */
+        /* Filter Box */
         .filter-box {
             background: #ffffff;
             border: 1px solid var(--border-light);
@@ -282,7 +282,10 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
+        .card:active { transform: scale(0.985); }
         .card-img-wrap { position: relative; height: 145px; }
         @media (min-width: 768px) {
             .card-img-wrap { height: 220px; }
@@ -292,11 +295,16 @@
             position: absolute; top: 8px; left: 8px; background: rgba(29,43,36,0.9);
             color: #ffffff; font-size: 10px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
         }
+        .photo-count-tag {
+            position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.68);
+            color: #ffffff; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+        }
         .fav-btn {
             position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
             border-radius: 50%; border: none; background: rgba(255,255,255,0.92);
             font-size: 15px; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
+            z-index: 2;
         }
         .fav-btn.saved { color: #c0392b; }
 
@@ -365,31 +373,228 @@
             width: 100%;
         }
 
-        /* Calculator Box (No Price Display) */
+        /* Room Inquiry Box (Only Room Selection + WhatsApp) */
         .calc-box {
             background: var(--primary-dark); color: #ffffff; border-radius: 20px;
             padding: 24px 18px; margin-top: 36px;
         }
         .calc-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin-bottom: 8px; }
         .calc-box p { font-size: 13.5px; color: rgba(255,255,255,0.8); margin-bottom: 18px; }
-        .calc-label { font-size: 13px; font-weight: 600; color: var(--gold); margin: 16px 0 8px; display: block; }
+        .calc-label { font-size: 13px; font-weight: 600; color: var(--gold); margin: 12px 0 10px; display: block; }
         .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .choice-card {
             background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 12px; padding: 12px; cursor: pointer;
+            border-radius: 12px; padding: 14px 12px; cursor: pointer;
         }
         .choice-card.selected { border-color: var(--gold); background: rgba(198,156,83,0.16); }
         .choice-card strong { display: block; font-size: 14px; color: #ffffff; }
         .choice-card span { font-size: 12px; color: rgba(255,255,255,0.75); }
-        .range-wrap { margin: 14px 0; }
-        .range-wrap input[type=range] { width: 100%; accent-color: var(--gold); }
-        .calc-action-bar {
-            margin-top: 20px;
-        }
+        .calc-action-bar { margin-top: 20px; }
         .calc-action-bar .btn-wa {
             padding: 14px 20px;
             font-size: 14px;
             border-radius: 12px;
+        }
+
+        /* Product Detail Modal */
+        .detail-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 22, 18, 0.85);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+        .detail-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 640px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+        .detail-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .gallery-main {
+            position: relative;
+            background: #111;
+            height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 768px) {
+            .gallery-main { height: 380px; }
+        }
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.88);
+            color: var(--text-dark);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-prev { left: 10px; }
+        .gallery-next { right: 10px; }
+        .gallery-counter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .gallery-thumbs {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px;
+            overflow-x: auto;
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .gallery-thumbs img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.6;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+        }
+        .gallery-thumbs img.active-thumb {
+            opacity: 1;
+            border-color: var(--gold);
+        }
+        .detail-body {
+            padding: 20px;
+        }
+        .detail-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .detail-badge {
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .detail-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .detail-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .detail-price-box {
+            background: var(--bg-main);
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .detail-price-box strong {
+            font-size: 20px;
+            color: var(--primary-dark);
+        }
+
+        /* File Uploader & Preview Grid in Admin */
+        .upload-box {
+            border: 2px dashed var(--gold);
+            background: #fbf8f1;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .upload-box strong {
+            display: block;
+            font-size: 14px;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+        .upload-box span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .upload-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .preview-remove {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(192, 57, 43, 0.92);
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            line-height: 1;
         }
 
         /* Management Panel Styles */
@@ -398,7 +603,10 @@
             padding: 20px; margin-bottom: 18px;
         }
         .admin-form { display: grid; gap: 12px; }
-        .admin-form input, .admin-form select, .admin-form textarea {
+        .admin-form input[type="text"],
+        .admin-form input[type="number"],
+        .admin-form select,
+        .admin-form textarea {
             width: 100%; padding: 12px; border-radius: 10px;
             border: 1px solid var(--border-light); font-family: inherit; font-size: 14px;
         }
@@ -455,6 +663,36 @@
     </div>
 </div>
 
+<!-- MEBEL DETALLARI MODALI (KLİKLƏYƏNDƏ AÇILIR) -->
+<div class="detail-modal hidden" id="product-detail-modal" onclick="if(event.target === this) closeProductModal()">
+    <div class="detail-card">
+        <button class="detail-close" onclick="closeProductModal()">×</button>
+        <div class="gallery-main">
+            <img id="modal-main-img" src="" alt="">
+            <button class="gallery-nav gallery-prev hidden" id="modal-prev-btn" onclick="changeModalSlide(-1)">‹</button>
+            <button class="gallery-nav gallery-next hidden" id="modal-next-btn" onclick="changeModalSlide(1)">›</button>
+            <span class="gallery-counter hidden" id="modal-slide-counter">1 / 1</span>
+        </div>
+        <div class="gallery-thumbs hidden" id="modal-thumbs"></div>
+        <div class="detail-body">
+            <div class="detail-badges">
+                <span class="detail-badge" id="modal-cat"></span>
+                <span class="detail-badge" id="modal-style"></span>
+                <span class="detail-badge" id="modal-mat"></span>
+            </div>
+            <h2 class="detail-title" id="modal-title"></h2>
+            <p class="detail-desc" id="modal-desc"></p>
+            <div class="detail-price-box">
+                <span style="font-size:13px; color:var(--text-muted);">1 paqon metr qiyməti</span>
+                <strong id="modal-price"></strong>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <a class="btn-wa" id="modal-wa-btn" href="#" target="_blank" style="padding:14px; font-size:14px; border-radius:12px;">WhatsApp-da Sifariş Ver</a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <header>
     <a href="#" class="brand">
         <div class="logo-box">NC</div>
@@ -478,7 +716,7 @@
     </div>
 </section>
 
-<!-- NAVİQASİYA DÜYMƏLƏRİ: KATALOQ | SEÇİLMİŞLƏR | MEBEL MODELLƏRİ -->
+<!-- NAVİQASİYA DÜYMƏLƏRİ -->
 <nav class="tabs-bar">
     <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
     <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
@@ -489,7 +727,6 @@
 <main class="main-section" id="kataloq-bolmesi">
     <!-- KATALOQ -->
     <div id="view-kataloq">
-        <!-- "Mebel Modelləri" düyməsinə klikləyəndə açılan filtr bölməsi -->
         <div class="filter-box hidden" id="models-filter-box">
             <select class="filter-select" id="filter-category" onchange="renderProducts()">
                 <option value="all">Bütün otaqlar</option>
@@ -517,11 +754,11 @@
         <!-- 2 SÜTUNLU MƏHSUL KATALOQU -->
         <div class="grid" id="products-grid"></div>
 
-        <!-- ÖLÇÜ VƏ MATERİAL SEÇİMİ (QİYMƏT YAZISI YOXDUR) -->
+        <!-- OTAQ SEÇİMİ (ÖLÇÜ VƏ MATERİAL BÖLMƏSİ SİLİNDİ) -->
         <div class="calc-box">
-            <div class="section-kicker">ÖLÇÜ VƏ MATERİAL SEÇİMİ</div>
-            <h3>Ev Mebeli Parametrləri</h3>
-            <p>Mebelinizin təxmini ölçüsünü və üstünlük verdiyiniz materialları seçib birbaşa WhatsApp-da bizə göndərin.</p>
+            <div class="section-kicker">FƏRDİ SİFARİŞ SORĞUSU</div>
+            <h3>Otaq Növünü Seçin</h3>
+            <p>Hansı otaq üçün mebel sifariş etmək istəyirsinizsə seçin və birbaşa WhatsApp-da bizə yazın.</p>
 
             <span class="calc-label">Otaq Növü</span>
             <div class="choice-grid" id="room-choices">
@@ -529,19 +766,6 @@
                 <div class="choice-card" onclick="selectRoom(this, 'Yataq otağı')"><strong>Yataq otağı</strong><span>Karyola, dolab, komod</span></div>
                 <div class="choice-card" onclick="selectRoom(this, 'Dəhliz & Qarderob')"><strong>Dəhliz & Qarderob</strong><span>Giriş şkafı, askılıq</span></div>
                 <div class="choice-card" onclick="selectRoom(this, 'Mətbəx mebeli')"><strong>Mətbəx mebeli</strong><span>Alt və üst dolablar</span></div>
-            </div>
-
-            <span class="calc-label">Mebelin ümumi uzunluğu: <strong id="length-val">4.5</strong> paqon metr</span>
-            <div class="range-wrap">
-                <input type="range" id="length-range" min="2" max="12" step="0.5" value="4.5" oninput="updateCalc()">
-            </div>
-
-            <span class="calc-label">Fasad Materialı</span>
-            <div class="choice-grid" id="mat-choices">
-                <div class="choice-card" onclick="selectMat(this, 'Laminat')"><strong>Laminat</strong><span>Almaniya / Türkiyə</span></div>
-                <div class="choice-card" onclick="selectMat(this, 'Membran')"><strong>Membran</strong><span>Mat / Parlaq</span></div>
-                <div class="choice-card" onclick="selectMat(this, 'Akril')"><strong>Akril</strong><span>Cızılmaya davamlı</span></div>
-                <div class="choice-card selected" onclick="selectMat(this, 'MDF Boya')"><strong>MDF Boya</strong><span>Fərdi rəng seçimi</span></div>
             </div>
 
             <div class="calc-action-bar">
@@ -606,7 +830,17 @@
                     </select>
                     <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
                 </div>
-                <input type="url" id="prod-img" placeholder="Şəkil linki (https://...)" required>
+
+                <!-- ŞƏKİL YÜKLƏMƏ (MAKSİMUM 10 ŞƏKİL) -->
+                <div>
+                    <input type="file" id="prod-files" accept="image/*" multiple class="hidden" onchange="handleImageFiles(event)">
+                    <div class="upload-box" onclick="document.getElementById('prod-files').click()">
+                        <strong>📷 Qalereyadan Şəkil Seçin (<span id="selected-img-count">0</span>/10)</strong>
+                        <span>Maksimum 10 ədəd şəkil yükləyə bilərsiniz</span>
+                    </div>
+                    <div class="upload-preview-grid" id="upload-preview-grid"></div>
+                </div>
+
                 <textarea rows="2" id="prod-desc" placeholder="Qısa təsvir..."></textarea>
                 <div style="display:flex; gap:10px;">
                     <button type="submit" class="btn-gold" id="save-prod-btn">Mebeli Əlavə Et</button>
@@ -652,7 +886,10 @@
             material: "MDF Boya",
             price: 680,
             desc: "Almaniya və Türkiyə materialları ilə hazırlanan zərif qonaq otağı dəsti.",
-            img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+            images: [
+                "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+            ]
         },
         {
             id: 2,
@@ -662,7 +899,10 @@
             material: "MDF Boya",
             price: 720,
             desc: "Yumşaq başlıqlı çarpayı və geniş funksional dolab sistemi.",
-            img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
+            images: [
+                "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
+            ]
         },
         {
             id: 3,
@@ -672,7 +912,9 @@
             material: "Akril",
             price: 550,
             desc: "Dəhliz və yataq otağı üçün ölçüyə özəl müasir qarderob.",
-            img: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80"
+            images: [
+                "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=80"
+            ]
         },
         {
             id: 4,
@@ -682,7 +924,9 @@
             material: "MDF Boya",
             price: 640,
             desc: "Təbii ağac teksturalı klassik qonaq otağı mebeli.",
-            img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+            images: [
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+            ]
         },
         {
             id: 5,
@@ -692,7 +936,9 @@
             material: "Membran",
             price: 590,
             desc: "Ekoloji təmiz materiallardan hazırlanan uşaq otağı dəsti.",
-            img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
+            images: [
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
+            ]
         },
         {
             id: 6,
@@ -702,7 +948,9 @@
             material: "Akril",
             price: 570,
             desc: "Müasir giriş dəhlizi üçün güzgülü və gizli işıqlı mebel.",
-            img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+            images: [
+                "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+            ]
         }
     ];
 
@@ -710,9 +958,26 @@
     let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
     let supabaseClient = null;
     let currentUser = JSON.parse(localStorage.getItem('nc_current_user') || 'null');
-
     let selectedRoom = "Qonaq otağı";
-    let selectedMat = "MDF Boya";
+
+    // Admin form temporary uploaded images (base64 array, max 10)
+    let uploadedImages = [];
+
+    // Modal gallery state
+    let currentModalImages = [];
+    let currentModalIndex = 0;
+
+    function getProductImages(p) {
+        if (Array.isArray(p.images) && p.images.length > 0) return p.images;
+        if (p.img) {
+            try {
+                const parsed = JSON.parse(p.img);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            } catch (e) {}
+            return [p.img];
+        }
+        return ["https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"];
+    }
 
     function normalizePhone(raw) {
         let digits = raw.replace(/\D/g, '');
@@ -854,15 +1119,18 @@
     }
 
     function createCardHTML(p) {
+        const imgs = getProductImages(p);
+        const mainImg = imgs[0];
         const isFav = favorites.includes(p.id);
         const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
         const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modeli haqqında məlumat almaq istəyirəm.${userInfo}`);
         return `
-            <div class="card">
+            <div class="card" onclick="openProductModal(${p.id})">
                 <div class="card-img-wrap">
-                    <img src="${p.img}" alt="${p.title}">
+                    <img src="${mainImg}" alt="${p.title}">
                     <span class="card-cat-tag">${p.style}</span>
-                    <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
+                    ${imgs.length > 1 ? `<span class="photo-count-tag">📷 ${imgs.length}</span>` : ''}
+                    <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="event.stopPropagation(); toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
                 </div>
                 <div class="card-body">
                     <div class="card-meta">${p.category} • ${p.material}</div>
@@ -873,11 +1141,78 @@
                             <span class="price-label">1 paqon metr</span>
                             <span class="card-price">${p.price} ₼</span>
                         </div>
-                        <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank">WhatsApp-da Soruş</a>
+                        <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" onclick="event.stopPropagation()">WhatsApp-da Soruş</a>
                     </div>
                 </div>
             </div>
         `;
+    }
+
+    /* Product Detail Modal Logic */
+    function openProductModal(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+
+        currentModalImages = getProductImages(p);
+        currentModalIndex = 0;
+
+        document.getElementById('modal-cat').textContent = p.category;
+        document.getElementById('modal-style').textContent = p.style;
+        document.getElementById('modal-mat').textContent = p.material;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-desc').textContent = p.desc || 'Fərdi ölçü və dizaynla istehsal olunur.';
+        document.getElementById('modal-price').textContent = `${p.price} ₼`;
+
+        const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
+        const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modelini sifariş etmək istəyirəm.${userInfo}`);
+        document.getElementById('modal-wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+        updateModalGallery();
+        document.getElementById('product-detail-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+        document.getElementById('product-detail-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function updateModalGallery() {
+        const total = currentModalImages.length;
+        document.getElementById('modal-main-img').src = currentModalImages[currentModalIndex];
+
+        const prevBtn = document.getElementById('modal-prev-btn');
+        const nextBtn = document.getElementById('modal-next-btn');
+        const counter = document.getElementById('modal-slide-counter');
+        const thumbs = document.getElementById('modal-thumbs');
+
+        if (total > 1) {
+            prevBtn.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            counter.classList.remove('hidden');
+            counter.textContent = `${currentModalIndex + 1} / ${total}`;
+
+            thumbs.classList.remove('hidden');
+            thumbs.innerHTML = currentModalImages.map((src, idx) => `
+                <img src="${src}" class="${idx === currentModalIndex ? 'active-thumb' : ''}" onclick="setModalSlide(${idx})">
+            `).join('');
+        } else {
+            prevBtn.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            counter.classList.add('hidden');
+            thumbs.classList.add('hidden');
+        }
+    }
+
+    function changeModalSlide(step) {
+        const total = currentModalImages.length;
+        currentModalIndex = (currentModalIndex + step + total) % total;
+        updateModalGallery();
+    }
+
+    function setModalSlide(idx) {
+        currentModalIndex = idx;
+        updateModalGallery();
     }
 
     function renderProducts() {
@@ -922,25 +1257,11 @@
         selectedRoom = room;
     }
 
-    function selectMat(el, mat) {
-        document.querySelectorAll('#mat-choices .choice-card').forEach(c => c.classList.remove('selected'));
-        el.classList.add('selected');
-        selectedMat = mat;
-    }
-
-    function updateCalc() {
-        const len = parseFloat(document.getElementById('length-range').value);
-        document.getElementById('length-val').textContent = len;
-    }
-
     function sendCalcWhatsApp() {
-        const len = document.getElementById('length-range').value;
         const clientLine = currentUser ? `
 • Müştəri: ${currentUser.name} (${currentUser.phone})` : '';
         const msg = encodeURIComponent(`Salam! NEOCLASS saytından sifariş sorğusu:${clientLine}
-• Otaq: ${selectedRoom}
-• Uzunluq: ${len} paqon metr
-• Material: ${selectedMat}`);
+• Otaq növü: ${selectedRoom}`);
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     }
 
@@ -965,8 +1286,86 @@
         alert('Ayarlar yadda saxlanıldı!');
     }
 
+    /* Image File Compression & Handling (Max 10 Images) */
+    function compressImageFile(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(canvas.toDataURL('image/jpeg', 0.78));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function handleImageFiles(e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const remaining = 10 - uploadedImages.length;
+        if (remaining <= 0) {
+            alert("Maksimum 10 şəkil yükləyə bilərsiniz!");
+            e.target.value = '';
+            return;
+        }
+
+        if (files.length > remaining) {
+            alert(`Maksimum 10 şəkil seçilə bilər. Yalnız ilk ${remaining} şəkil əlavə olunacaq.`);
+        }
+
+        const toProcess = files.slice(0, remaining);
+        for (const file of toProcess) {
+            const compressed = await compressImageFile(file);
+            uploadedImages.push(compressed);
+        }
+
+        e.target.value = '';
+        renderUploadPreviews();
+    }
+
+    function removeUploadedImage(idx) {
+        uploadedImages.splice(idx, 1);
+        renderUploadPreviews();
+    }
+
+    function renderUploadPreviews() {
+        document.getElementById('selected-img-count').textContent = uploadedImages.length;
+        const grid = document.getElementById('upload-preview-grid');
+        grid.innerHTML = uploadedImages.map((src, idx) => `
+            <div class="preview-item">
+                <img src="${src}" alt="Şəkil ${idx + 1}">
+                <button type="button" class="preview-remove" onclick="removeUploadedImage(${idx})">×</button>
+            </div>
+        `).join('');
+    }
+
     async function saveProduct(e) {
         e.preventDefault();
+        if (uploadedImages.length === 0) {
+            alert("Zəhmət olmasa ən azı 1 şəkil seçin!");
+            return;
+        }
+
         const editId = document.getElementById('edit-id').value;
         const item = {
             title: document.getElementById('prod-title').value.trim(),
@@ -974,27 +1373,41 @@
             style: document.getElementById('prod-style').value,
             material: document.getElementById('prod-mat').value,
             price: Number(document.getElementById('prod-price').value),
-            img: document.getElementById('prod-img').value.trim(),
+            images: [...uploadedImages],
+            img: JSON.stringify(uploadedImages),
             desc: document.getElementById('prod-desc').value.trim()
         };
 
-        if (supabaseClient) {
-            if (editId) {
-                await supabaseClient.from('products').update(item).eq('id', Number(editId));
+        try {
+            if (supabaseClient) {
+                const dbItem = {
+                    title: item.title,
+                    category: item.category,
+                    style: item.style,
+                    material: item.material,
+                    price: item.price,
+                    img: item.img,
+                    desc: item.desc
+                };
+                if (editId) {
+                    await supabaseClient.from('products').update(dbItem).eq('id', Number(editId));
+                } else {
+                    await supabaseClient.from('products').insert([dbItem]);
+                }
+                await loadProducts();
             } else {
-                await supabaseClient.from('products').insert([item]);
+                if (editId) {
+                    products = products.map(p => p.id === Number(editId) ? { ...item, id: Number(editId) } : p);
+                } else {
+                    products.unshift({ ...item, id: Date.now() });
+                }
+                localStorage.setItem('neoclass_products', JSON.stringify(products));
+                renderAll();
             }
-            await loadProducts();
-        } else {
-            if (editId) {
-                products = products.map(p => p.id === Number(editId) ? { ...item, id: Number(editId) } : p);
-            } else {
-                products.unshift({ ...item, id: Date.now() });
-            }
-            localStorage.setItem('neoclass_products', JSON.stringify(products));
-            renderAll();
+            resetAdminForm();
+        } catch (err) {
+            alert("Yadda saxlanarkən xəta baş verdi. Şəkillərin sayını bir az azaldıb yenidən yoxlayın.");
         }
-        resetAdminForm();
     }
 
     function editProduct(id) {
@@ -1006,17 +1419,22 @@
         document.getElementById('prod-style').value = p.style;
         document.getElementById('prod-mat').value = p.material;
         document.getElementById('prod-price').value = p.price;
-        document.getElementById('prod-img').value = p.img;
         document.getElementById('prod-desc').value = p.desc || '';
+
+        uploadedImages = [...getProductImages(p)];
+        renderUploadPreviews();
 
         document.getElementById('form-heading').textContent = "Mebeli Redaktə Et";
         document.getElementById('save-prod-btn').textContent = "Dəyişikliyi Yadda Saxla";
         document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        document.getElementById('view-kabinet').scrollIntoView({ behavior: 'smooth' });
     }
 
     function resetAdminForm() {
         document.getElementById('edit-id').value = '';
         document.querySelector('#view-kabinet form').reset();
+        uploadedImages = [];
+        renderUploadPreviews();
         document.getElementById('form-heading').textContent = "Yeni Mebel Əlavə Et";
         document.getElementById('save-prod-btn').textContent = "Mebeli Əlavə Et";
         document.getElementById('cancel-edit-btn').classList.add('hidden');
@@ -1036,21 +1454,24 @@
 
     function renderAdminList() {
         const list = document.getElementById('admin-products-list');
-        list.innerHTML = products.map(p => `
-            <div class="admin-row">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <img src="${p.img}" alt="${p.title}">
-                    <div>
-                        <strong>${p.title}</strong>
-                        <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${p.style} • ${p.material} • <b>${p.price} ₼/m</b></div>
+        list.innerHTML = products.map(p => {
+            const imgs = getProductImages(p);
+            return `
+                <div class="admin-row">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="${imgs[0]}" alt="${p.title}">
+                        <div>
+                            <strong>${p.title}</strong>
+                            <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${p.style} • ${p.material} • <b>${p.price} ₼/m</b> • 📷 ${imgs.length} şəkil</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn-edit" onclick="editProduct(${p.id})">Düzəlt</button>
+                        <button class="btn-danger" onclick="deleteProduct(${p.id})">Sil</button>
                     </div>
                 </div>
-                <div style="display:flex; gap:6px;">
-                    <button class="btn-edit" onclick="editProduct(${p.id})">Düzəlt</button>
-                    <button class="btn-danger" onclick="deleteProduct(${p.id})">Sil</button>
-                </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     }
 
     function renderUsersList() {
