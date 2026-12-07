@@ -450,7 +450,7 @@
         .short-card:active {
             transform: scale(0.97);
         }
-        .short-card video {
+        .short-card img.short-cover {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -459,7 +459,7 @@
         .short-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 35%, transparent 55%, rgba(12, 19, 15, 0.92) 100%);
+            background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, transparent 35%, transparent 55%, rgba(12, 19, 15, 0.94) 100%);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -473,8 +473,8 @@
             gap: 6px;
         }
         .short-duration-badge {
-            background: rgba(29, 43, 36, 0.85);
-            border: 1px solid rgba(198, 156, 83, 0.5);
+            background: rgba(29, 43, 36, 0.88);
+            border: 1px solid rgba(198, 156, 83, 0.55);
             color: #f3d59b;
             font-size: 10px;
             font-weight: 700;
@@ -485,7 +485,7 @@
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            background: rgba(198, 156, 83, 0.92);
+            background: rgba(198, 156, 83, 0.94);
             color: var(--primary-dark);
             display: flex;
             align-items: center;
@@ -493,12 +493,7 @@
             font-size: 18px;
             font-weight: 700;
             margin: auto;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-        .short-card.playing .short-play-circle {
-            opacity: 0;
-            transform: scale(0.7);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.45);
         }
         .short-bottom-info h4 {
             font-family: 'Cormorant Garamond', serif;
@@ -521,7 +516,7 @@
         }
         .short-btn-mini {
             flex: 1;
-            background: rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.18);
             backdrop-filter: blur(6px);
             color: #ffffff;
             border: 1px solid rgba(255,255,255,0.28);
@@ -567,6 +562,23 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+            background: #0d1410;
+        }
+        .short-loading-msg {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(29, 43, 36, 0.9);
+            border: 1px solid var(--gold);
+            color: #f3d59b;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 3;
+            pointer-events: none;
         }
         .short-progress-bar {
             position: absolute;
@@ -619,7 +631,7 @@
             border-radius: 12px;
         }
 
-        /* Product Detail Modal */
+        /* Product Detail Modal (Şəkillər + 1 Video) */
         .detail-modal {
             position: fixed;
             inset: 0;
@@ -661,15 +673,16 @@
         .gallery-main {
             position: relative;
             background: #111;
-            height: 290px;
+            height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         @media (min-width: 768px) {
-            .gallery-main { height: 380px; }
+            .gallery-main { height: 390px; }
         }
-        .gallery-main img {
+        .gallery-main img,
+        .gallery-main video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -690,6 +703,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 4;
         }
         .gallery-prev { left: 10px; }
         .gallery-next { right: 10px; }
@@ -698,11 +712,12 @@
             bottom: 10px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0,0,0,0.65);
+            background: rgba(0,0,0,0.68);
             color: #fff;
             font-size: 12px;
             padding: 3px 10px;
             border-radius: 999px;
+            z-index: 4;
         }
         .gallery-thumbs {
             display: flex;
@@ -712,17 +727,30 @@
             background: var(--bg-main);
             border-bottom: 1px solid var(--border-light);
         }
-        .gallery-thumbs img {
+        .thumb-box {
             width: 56px;
             height: 56px;
-            object-fit: cover;
             border-radius: 8px;
             cursor: pointer;
-            opacity: 0.6;
+            opacity: 0.65;
             border: 2px solid transparent;
             flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+            background: #1d2b24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
         }
-        .gallery-thumbs img.active-thumb {
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .thumb-box.active-thumb {
             opacity: 1;
             border-color: var(--gold);
         }
@@ -769,14 +797,18 @@
             color: var(--primary-dark);
         }
 
-        /* File Uploader & Preview Grid in Admin (Max 5 Images) */
+        /* File Uploader & Preview Grid in Admin (Max 5 Images + 1 Video) */
         .upload-box {
             border: 2px dashed var(--gold);
             background: #fbf8f1;
             border-radius: 12px;
-            padding: 16px;
+            padding: 15px;
             text-align: center;
             cursor: pointer;
+        }
+        .upload-box.video-box {
+            border-color: var(--primary-dark);
+            background: #f1f5f3;
         }
         .upload-box strong {
             display: block;
@@ -800,25 +832,43 @@
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid var(--border-light);
+            background: #111;
         }
-        .preview-item img {
+        .preview-item img,
+        .preview-item video {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
         .preview-remove {
             position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 20px;
-            height: 20px;
+            top: 3px;
+            right: 3px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             border: none;
-            background: rgba(192, 57, 43, 0.92);
+            background: rgba(192, 57, 43, 0.94);
             color: #fff;
-            font-size: 12px;
+            font-size: 13px;
             cursor: pointer;
             line-height: 1;
+            z-index: 3;
+        }
+        .video-preview-wrap {
+            position: relative;
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #000;
+            max-height: 210px;
+        }
+        .video-preview-wrap video {
+            width: 100%;
+            max-height: 210px;
+            object-fit: contain;
+            display: block;
         }
 
         /* Management Panel Styles */
@@ -887,12 +937,13 @@
     </div>
 </div>
 
-<!-- MEBEL DETALLARI MODALI -->
+<!-- MEBEL DETALLARI MODALI (MAX 5 ŞƏKİL + 1 VİDEO) -->
 <div class="detail-modal hidden" id="product-detail-modal" onclick="if(event.target === this) closeProductModal()">
     <div class="detail-card">
         <button class="detail-close" onclick="closeProductModal()">×</button>
-        <div class="gallery-main">
+        <div class="gallery-main" id="modal-media-stage">
             <img id="modal-main-img" src="" alt="">
+            <video id="modal-main-video" class="hidden" controls playsinline webkit-playsinline></video>
             <button class="gallery-nav gallery-prev hidden" id="modal-prev-btn" onclick="changeModalSlide(-1)">‹</button>
             <button class="gallery-nav gallery-next hidden" id="modal-next-btn" onclick="changeModalSlide(1)">›</button>
             <span class="gallery-counter hidden" id="modal-slide-counter">1 / 1</span>
@@ -922,7 +973,8 @@
     <div class="short-player-box">
         <div class="short-progress-bar"><div class="short-progress-fill" id="short-progress-fill"></div></div>
         <button class="detail-close" onclick="closeShortModal()">×</button>
-        <video id="short-modal-video" playsinline webkit-playsinline muted></video>
+        <div class="short-loading-msg" id="short-loading-msg">Video yüklənir...</div>
+        <video id="short-modal-video" playsinline webkit-playsinline preload="auto" muted></video>
         <div class="short-player-footer">
             <span class="short-duration-badge" id="short-modal-timer">00:00 / 00:30</span>
             <h3 id="short-modal-title" style="font-family:'Cormorant Garamond',serif; font-size:26px; margin:8px 0 4px;"></h3>
@@ -1024,11 +1076,12 @@
         <p id="empty-fav-msg" class="hidden" style="color:var(--text-muted);">Hələ seçilmiş mebel yoxdur.</p>
     </div>
 
-    <!-- 4. İDARƏETMƏ BÖLMƏSİ -->
+    <!-- 4. İDARƏETMƏ BÖLMƏSİ (KABİNETİM) -->
     <div id="view-kabinet" class="hidden">
         <div class="section-kicker">KATALOQ İDARƏETMƏSİ</div>
-        <h2 class="section-title">Mebellərin İdarə Edilməsi</h2>
+        <h2 class="section-title">Kabinetim — İdarəetmə Paneli</h2>
 
+        <!-- A) YENİ MEBEL ELANI YERLƏŞDİRMƏ (MAX 5 ŞƏKİL + 1 VİDEO) -->
         <div class="panel-box">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                 <span class="status-pill" id="db-status">Rejim: Lokal Yaddaş</span>
@@ -1073,13 +1126,27 @@
                     <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
                 </div>
 
+                <!-- MAKSİMUM 5 ŞƏKİL -->
                 <div>
                     <input type="file" id="prod-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/*" multiple class="hidden" onchange="handleImageFiles(event)">
                     <div class="upload-box" onclick="document.getElementById('prod-files').click()">
                         <strong>📷 Şəkil Yüklə (<span id="selected-img-count">0</span>/5)</strong>
-                        <span>JPEG, PNG və digər şəkil növləri • Maksimum 5 şəkil</span>
+                        <span>Maksimum 5 şəkil (JPEG, PNG və digər şəkil növləri)</span>
                     </div>
                     <div class="upload-preview-grid" id="upload-preview-grid"></div>
+                </div>
+
+                <!-- 1 ƏDƏD VİDEO -->
+                <div>
+                    <input type="file" id="prod-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" onchange="handleProductVideoFile(event)">
+                    <div class="upload-box video-box" onclick="document.getElementById('prod-video-file').click()">
+                        <strong>🎥 Mebel Videosu Yüklə (<span id="selected-prod-vid-count">0</span>/1)</strong>
+                        <span>Maksimum 1 ədəd video (MP4, MOV və s.)</span>
+                    </div>
+                    <div id="prod-video-preview-box" class="hidden video-preview-wrap">
+                        <button type="button" class="preview-remove" onclick="removeProductVideo()">×</button>
+                        <video id="prod-video-preview" controls playsinline></video>
+                    </div>
                 </div>
 
                 <textarea rows="2" id="prod-desc" placeholder="Qısa təsvir..."></textarea>
@@ -1090,11 +1157,44 @@
             </form>
         </div>
 
+        <!-- B) AYRI SHORT VİDEO (MAX 30 SANİYƏ) ƏLAVƏ ETMƏ BÖLMƏSİ -->
+        <div class="panel-box" style="border: 1.5px solid var(--gold);">
+            <div class="section-kicker" style="margin-bottom:4px;">AYRI BÖLMƏ • SHORT VİDEOLAR</div>
+            <h3 style="margin-bottom:6px;">🎬 Yeni Short Video Əlavə Et (Max 30 san)</h3>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Bu bölmədən birbaşa "Short" bölməsinə maksimum 30 saniyəlik yeni video yerləşdirə bilərsiniz.</p>
+
+            <form class="admin-form" onsubmit="saveShortVideo(event)">
+                <input type="text" id="short-title-input" placeholder="Short video başlığı (məs: Yeni Neoclass Mətbəx)" required>
+                <input type="text" id="short-cat-input" placeholder="Kateqoriya / Material (məs: Mətbəx • MDF Boya)" required>
+
+                <div>
+                    <input type="file" id="short-file-input" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" onchange="handleShortFileSelect(event)">
+                    <div class="upload-box video-box" onclick="document.getElementById('short-file-input').click()">
+                        <strong>🎬 Short Video Seç (Maksimum 30 saniyə)</strong>
+                        <span id="short-file-status">Cihazdan video seçin (30 saniyədən uzun videolar qəbul edilmir)</span>
+                    </div>
+                    <div id="short-admin-preview-box" class="hidden video-preview-wrap">
+                        <button type="button" class="preview-remove" onclick="clearShortUpload()">×</button>
+                        <video id="short-admin-preview" controls playsinline></video>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gold">Short Videonu Paylaş</button>
+            </form>
+
+            <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-light);">
+                <h4 style="margin-bottom:8px; font-size:14px;">Paylaşılmış Short Videolar</h4>
+                <div id="admin-shorts-list"></div>
+            </div>
+        </div>
+
+        <!-- C) MÖVCUD MEBELLƏR -->
         <div class="panel-box">
             <h3 style="margin-bottom:12px;">Mövcud Mebellər</h3>
             <div id="admin-products-list"></div>
         </div>
 
+        <!-- D) MÜŞTƏRİLƏR -->
         <div class="panel-box">
             <h3 style="margin-bottom:12px;">Qeydiyyatdan Keçən Müştərilər</h3>
             <div id="registered-users-list"></div>
@@ -1146,39 +1246,43 @@
     const MAX_IMAGES = 5;
     const MAX_SHORT_SECONDS = 30;
 
-    // Hazır Təqdimat Short Videoları (Hər biri maksimum 30 saniyə oynayır)
+    // Etibarlı CDN-dən açılan real MP4 videolar (hər biri max 30 saniyə oynayır)
     const defaultShorts = [
         {
             id: 101,
             title: "Neoclass Qonaq Otağı İcmalı",
             category: "Qonaq otağı • MDF Boya",
             durationLabel: "0:24",
-            videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-living-room-with-modern-furniture-and-plants-42937-large.mp4",
-            poster: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80"
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+            poster: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
         },
         {
             id: 102,
             title: "Lüks Yataq Otağı Dizaynı",
             category: "Yataq otağı • Neoclass",
             durationLabel: "0:28",
-            videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-modern-bedroom-with-a-large-bed-and-windows-42943-large.mp4",
-            poster: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80"
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+            poster: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
         },
         {
             id: 103,
             title: "Modern Mətbəx Mebeli Detalları",
             category: "Mətbəx • Akril & Boya",
             durationLabel: "0:20",
-            videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-modern-kitchen-with-wooden-cabinets-42939-large.mp4",
-            poster: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80"
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+            poster: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
         },
         {
             id: 104,
             title: "Qarderob və Dəhliz Həlləri",
             category: "Dəhliz & Qarderob",
             durationLabel: "0:25",
-            videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-interior-of-a-modern-house-with-wooden-elements-42935-large.mp4",
-            poster: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80"
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+            poster: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
         }
     ];
 
@@ -1194,7 +1298,8 @@
             images: [
                 "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
                 "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
-            ]
+            ],
+            video: ""
         },
         {
             id: 2,
@@ -1207,7 +1312,8 @@
             images: [
                 "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
                 "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
-            ]
+            ],
+            video: ""
         },
         {
             id: 3,
@@ -1219,7 +1325,8 @@
             desc: "Dəhliz və yataq otağı üçün ölçüyə özəl müasir qarderob.",
             images: [
                 "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=80"
-            ]
+            ],
+            video: ""
         },
         {
             id: 4,
@@ -1231,7 +1338,8 @@
             desc: "Təbii ağac teksturalı klassik qonaq otağı mebeli.",
             images: [
                 "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
-            ]
+            ],
+            video: ""
         },
         {
             id: 5,
@@ -1243,7 +1351,8 @@
             desc: "Ekoloji təmiz materiallardan hazırlanan uşaq otağı dəsti.",
             images: [
                 "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
-            ]
+            ],
+            video: ""
         },
         {
             id: 6,
@@ -1255,19 +1364,75 @@
             desc: "Müasir giriş dəhlizi üçün güzgülü və gizli işıqlı mebel.",
             images: [
                 "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
-            ]
+            ],
+            video: ""
         }
     ];
 
     let products = [];
+    let shortsList = [];
     let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
     let supabaseClient = null;
     let currentUser = JSON.parse(localStorage.getItem('nc_current_user') || 'null');
     let selectedRoom = "Qonaq otağı";
 
     let uploadedImages = [];
-    let currentModalImages = [];
+    let uploadedProductVideo = "";
+    let uploadedShortVideoData = "";
+    let uploadedShortDurationText = "0:30";
+
+    // Modal Media Gallery (Şəkillər + 1 Video)
+    let currentModalMedia = [];
     let currentModalIndex = 0;
+
+    /* IndexedDB Köməkçisi — Böyük Video Faylları Problemsiz Saxlamaq Üçün */
+    function openMediaDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open("NeoclassMediaDB", 1);
+            req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains("videos")) {
+                    db.createObjectStore("videos");
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function saveBlobToIDB(key, blob) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("videos", "readwrite");
+            tx.objectStore("videos").put(blob, key);
+            tx.oncomplete = () => resolve(key);
+            tx.onerror = () => reject(tx.error);
+        });
+    }
+
+    async function getBlobFromIDB(key) {
+        if (!key || !key.startsWith("idb:")) return key;
+        const db = await openMediaDB();
+        return new Promise((resolve) => {
+            const tx = db.transaction("videos", "readonly");
+            const req = tx.objectStore("videos").get(key);
+            req.onsuccess = () => {
+                if (req.result instanceof Blob) {
+                    resolve(URL.createObjectURL(req.result));
+                } else {
+                    resolve(req.result || "");
+                }
+            };
+            req.onerror = () => resolve("");
+        });
+    }
+
+    async function deleteBlobFromIDB(key) {
+        if (!key || !key.startsWith("idb:")) return;
+        const db = await openMediaDB();
+        const tx = db.transaction("videos", "readwrite");
+        tx.objectStore("videos").delete(key);
+    }
 
     function getProductImages(p) {
         if (Array.isArray(p.images) && p.images.length > 0) return p.images.slice(0, MAX_IMAGES);
@@ -1275,10 +1440,22 @@
             try {
                 const parsed = JSON.parse(p.img);
                 if (Array.isArray(parsed) && parsed.length > 0) return parsed.slice(0, MAX_IMAGES);
+                if (parsed && Array.isArray(parsed.images)) return parsed.images.slice(0, MAX_IMAGES);
             } catch (e) {}
             return [p.img];
         }
         return ["https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"];
+    }
+
+    function getProductVideo(p) {
+        if (p.video) return p.video;
+        if (p.img) {
+            try {
+                const parsed = JSON.parse(p.img);
+                if (parsed && parsed.video) return parsed.video;
+            } catch (e) {}
+        }
+        return "";
     }
 
     function normalizePhone(raw) {
@@ -1412,13 +1589,20 @@
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (!error && data && data.length > 0) {
                 products = data;
+                loadShorts();
                 renderAll();
                 return;
             }
         }
         const saved = localStorage.getItem('neoclass_products');
         products = saved ? JSON.parse(saved) : [...defaultProducts];
+        loadShorts();
         renderAll();
+    }
+
+    function loadShorts() {
+        const savedShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        shortsList = [...savedShorts, ...defaultShorts];
     }
 
     function renderAll() {
@@ -1427,20 +1611,22 @@
         renderShorts();
         renderFavorites();
         renderAdminList();
+        renderAdminShortsList();
     }
 
     /* SHORT VİDEOLAR RENDER & 30 SANİYƏ LİMİT MƏNTİQİ */
     function renderShorts() {
         const grid = document.getElementById('shorts-grid');
-        grid.innerHTML = defaultShorts.map(s => {
+        grid.innerHTML = shortsList.map(s => {
             const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
             const waText = encodeURIComponent(`Salam! NEOCLASS Short videosundakı "${s.title}" mebeli haqqında məlumat almaq istəyirəm.${userInfo}`);
+            const coverImg = s.poster || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80";
             return `
                 <div class="short-card" onclick="openShortModal(${s.id})">
-                    <video src="${s.videoUrl}" poster="${s.poster}" muted loop playsinline preload="metadata"></video>
+                    <img class="short-cover" src="${coverImg}" alt="${s.title}">
                     <div class="short-overlay">
                         <div class="short-top-bar">
-                            <span class="short-duration-badge">▶ ${s.durationLabel} / max 30s</span>
+                            <span class="short-duration-badge">▶ ${s.durationLabel || '0:30'} / max 30s</span>
                         </div>
                         <div class="short-play-circle">▶</div>
                         <div class="short-bottom-info">
@@ -1457,14 +1643,15 @@
         }).join('');
     }
 
-    function openShortModal(id) {
-        const s = defaultShorts.find(x => x.id === id);
+    async function openShortModal(id) {
+        const s = shortsList.find(x => x.id === id);
         if (!s) return;
 
         const modal = document.getElementById('short-player-modal');
         const vid = document.getElementById('short-modal-video');
         const fill = document.getElementById('short-progress-fill');
         const timer = document.getElementById('short-modal-timer');
+        const loadingMsg = document.getElementById('short-loading-msg');
 
         document.getElementById('short-modal-title').textContent = s.title;
         document.getElementById('short-modal-desc').textContent = s.category + " • Maksimum 30 saniyəlik real təqdimat";
@@ -1473,13 +1660,27 @@
         const waText = encodeURIComponent(`Salam! NEOCLASS Short videosundakı "${s.title}" modeli ilə maraqlanıram.${userInfo}`);
         document.getElementById('short-modal-wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
-        vid.src = s.videoUrl;
-        vid.poster = s.poster;
+        loadingMsg.classList.remove('hidden');
+        loadingMsg.textContent = "Video yüklənir...";
+
+        const resolvedUrl = await getBlobFromIDB(s.videoUrl);
+        vid.src = resolvedUrl;
+        vid.poster = s.poster || "";
         vid.currentTime = 0;
         vid.muted = true;
         document.getElementById('short-sound-btn').textContent = "🔇 Səsi Aç";
         fill.style.width = "0%";
         timer.textContent = "00:00 / 00:30";
+
+        vid.onloadeddata = () => {
+            loadingMsg.classList.add('hidden');
+        };
+        vid.onplaying = () => {
+            loadingMsg.classList.add('hidden');
+        };
+        vid.onerror = () => {
+            loadingMsg.textContent = "Video yüklənmədi. Yenidən yoxlayın.";
+        };
 
         vid.ontimeupdate = () => {
             const current = Math.min(vid.currentTime, MAX_SHORT_SECONDS);
@@ -1490,7 +1691,6 @@
             const maxSec = String(Math.floor(maxCap)).padStart(2, '0');
             timer.textContent = `00:${sec} / 00:${maxSec}`;
 
-            // Maksimum 30 saniyə tamamlananda videonu avtomatik başa qaytar
             if (vid.currentTime >= MAX_SHORT_SECONDS) {
                 vid.currentTime = 0;
                 vid.play();
@@ -1504,6 +1704,7 @@
 
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        vid.load();
         vid.play().catch(() => {});
     }
 
@@ -1524,18 +1725,131 @@
         document.body.style.overflow = '';
     }
 
+    /* ADMIN: AYRI SHORT VİDEO (MAX 30 SANİYƏ) YÜKLƏMƏ */
+    function handleShortFileSelect(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const tempUrl = URL.createObjectURL(file);
+        const probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => {
+            const dur = Math.round(probe.duration || 0);
+            if (probe.duration > MAX_SHORT_SECONDS + 0.5) {
+                alert(`Seçdiyiniz video ${dur} saniyədir. Short videolar maksimum 30 saniyə ola bilər!`);
+                e.target.value = '';
+                clearShortUpload();
+                URL.revokeObjectURL(tempUrl);
+                return;
+            }
+            uploadedShortVideoData = file;
+            uploadedShortDurationText = `0:${String(Math.max(1, dur)).padStart(2, '0')}`;
+            document.getElementById('short-file-status').textContent = `Seçildi: ${file.name} (${uploadedShortDurationText})`;
+            const prevVid = document.getElementById('short-admin-preview');
+            prevVid.src = tempUrl;
+            document.getElementById('short-admin-preview-box').classList.remove('hidden');
+        };
+        probe.onerror = () => {
+            alert("Video faylı oxuna bilmədi.");
+            e.target.value = '';
+        };
+        probe.src = tempUrl;
+    }
+
+    function clearShortUpload() {
+        uploadedShortVideoData = "";
+        uploadedShortDurationText = "0:30";
+        document.getElementById('short-file-input').value = '';
+        document.getElementById('short-file-status').textContent = "Cihazdan video seçin (30 saniyədən uzun videolar qəbul edilmir)";
+        const prevVid = document.getElementById('short-admin-preview');
+        prevVid.pause();
+        prevVid.removeAttribute('src');
+        document.getElementById('short-admin-preview-box').classList.add('hidden');
+    }
+
+    async function saveShortVideo(e) {
+        e.preventDefault();
+        if (!uploadedShortVideoData) {
+            alert("Zəhmət olmasa cihazdan maksimum 30 saniyəlik video seçin!");
+            return;
+        }
+
+        const title = document.getElementById('short-title-input').value.trim();
+        const category = document.getElementById('short-cat-input').value.trim();
+        const idbKey = "idb:short_" + Date.now();
+
+        await saveBlobToIDB(idbKey, uploadedShortVideoData);
+
+        const newShort = {
+            id: Date.now(),
+            title: title,
+            category: category,
+            durationLabel: uploadedShortDurationText,
+            videoUrl: idbKey,
+            poster: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+            isDefault: false
+        };
+
+        const savedShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        savedShorts.unshift(newShort);
+        localStorage.setItem('neoclass_custom_shorts', JSON.stringify(savedShorts));
+
+        document.getElementById('short-title-input').value = '';
+        document.getElementById('short-cat-input').value = '';
+        clearShortUpload();
+
+        loadShorts();
+        renderShorts();
+        renderAdminShortsList();
+        alert("Short video uğurla əlavə edildi!");
+    }
+
+    async function deleteShortVideo(id) {
+        if (!confirm("Bu Short videonu silmək istədiyinizə əminsiniz?")) return;
+        let savedShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        const target = savedShorts.find(x => x.id === id);
+        if (target) {
+            await deleteBlobFromIDB(target.videoUrl);
+        }
+        savedShorts = savedShorts.filter(x => x.id !== id);
+        localStorage.setItem('neoclass_custom_shorts', JSON.stringify(savedShorts));
+        loadShorts();
+        renderShorts();
+        renderAdminShortsList();
+    }
+
+    function renderAdminShortsList() {
+        const box = document.getElementById('admin-shorts-list');
+        const customShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        if (customShorts.length === 0) {
+            box.innerHTML = '<p style="font-size:12.5px; color:var(--text-muted);">Hələ əlavə edilmiş xüsusi Short video yoxdur (hazır 4 təqdimat videosu aktivdir).</p>';
+            return;
+        }
+        box.innerHTML = customShorts.map(s => `
+            <div class="admin-row">
+                <div>
+                    <strong>🎬 ${s.title}</strong>
+                    <div style="font-size:12px; color:var(--text-muted);">${s.category} • Müddət: ${s.durationLabel}</div>
+                </div>
+                <button class="btn-danger" onclick="deleteShortVideo(${s.id})">Sil</button>
+            </div>
+        `).join('');
+    }
+
     function createCardHTML(p) {
         const imgs = getProductImages(p);
+        const vid = getProductVideo(p);
         const mainImg = imgs[0];
         const isFav = favorites.includes(p.id);
         const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
         const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modeli haqqında məlumat almaq istəyirəm.${userInfo}`);
+        const mediaBadge = `${imgs.length > 1 ? `📷 ${imgs.length}` : ''}${vid ? ' 🎥' : ''}`.trim();
         return `
             <div class="card" onclick="openProductModal(${p.id})">
                 <div class="card-img-wrap">
                     <img src="${mainImg}" alt="${p.title}">
                     <span class="card-cat-tag">${p.style}</span>
-                    ${imgs.length > 1 ? `<span class="photo-count-tag">📷 ${imgs.length}</span>` : ''}
+                    ${mediaBadge ? `<span class="photo-count-tag">${mediaBadge}</span>` : ''}
                     <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="event.stopPropagation(); toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
                 </div>
                 <div class="card-body">
@@ -1554,11 +1868,20 @@
         `;
     }
 
-    function openProductModal(id) {
+    async function openProductModal(id) {
         const p = products.find(x => x.id === id);
         if (!p) return;
 
-        currentModalImages = getProductImages(p);
+        const imgs = getProductImages(p);
+        const rawVid = getProductVideo(p);
+        currentModalMedia = imgs.map(src => ({ type: 'image', src }));
+
+        if (rawVid) {
+            const resolvedVidUrl = await getBlobFromIDB(rawVid);
+            if (resolvedVidUrl) {
+                currentModalMedia.push({ type: 'video', src: resolvedVidUrl });
+            }
+        }
         currentModalIndex = 0;
 
         document.getElementById('modal-cat').textContent = p.category;
@@ -1578,13 +1901,30 @@
     }
 
     function closeProductModal() {
+        const vidEl = document.getElementById('modal-main-video');
+        vidEl.pause();
+        vidEl.removeAttribute('src');
         document.getElementById('product-detail-modal').classList.add('hidden');
         document.body.style.overflow = '';
     }
 
     function updateModalGallery() {
-        const total = currentModalImages.length;
-        document.getElementById('modal-main-img').src = currentModalImages[currentModalIndex];
+        const total = currentModalMedia.length;
+        const item = currentModalMedia[currentModalIndex];
+        const imgEl = document.getElementById('modal-main-img');
+        const vidEl = document.getElementById('modal-main-video');
+
+        if (item.type === 'video') {
+            imgEl.classList.add('hidden');
+            vidEl.classList.remove('hidden');
+            vidEl.src = item.src;
+            vidEl.play().catch(() => {});
+        } else {
+            vidEl.pause();
+            vidEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+            imgEl.src = item.src;
+        }
 
         const prevBtn = document.getElementById('modal-prev-btn');
         const nextBtn = document.getElementById('modal-next-btn');
@@ -1598,8 +1938,10 @@
             counter.textContent = `${currentModalIndex + 1} / ${total}`;
 
             thumbs.classList.remove('hidden');
-            thumbs.innerHTML = currentModalImages.map((src, idx) => `
-                <img src="${src}" class="${idx === currentModalIndex ? 'active-thumb' : ''}" onclick="setModalSlide(${idx})">
+            thumbs.innerHTML = currentModalMedia.map((m, idx) => `
+                <div class="thumb-box ${idx === currentModalIndex ? 'active-thumb' : ''}" onclick="setModalSlide(${idx})">
+                    ${m.type === 'video' ? '▶ Video' : `<img src="${m.src}" alt="">`}
+                </div>
             `).join('');
         } else {
             prevBtn.classList.add('hidden');
@@ -1610,7 +1952,7 @@
     }
 
     function changeModalSlide(step) {
-        const total = currentModalImages.length;
+        const total = currentModalMedia.length;
         currentModalIndex = (currentModalIndex + step + total) % total;
         updateModalGallery();
     }
@@ -1682,7 +2024,7 @@
 
             if (isTarget) {
                 viewEl.classList.remove('view-animate');
-                void viewEl.offsetWidth; // Reflow ilə animasiyanı yenidən işə sal
+                void viewEl.offsetWidth;
                 viewEl.classList.add('view-animate');
             }
         });
@@ -1792,11 +2134,41 @@
         `).join('');
     }
 
+    /* MEBEL ÜÇÜN 1 ƏDƏD VİDEO SEÇİMİ */
+    function handleProductVideoFile(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        uploadedProductVideo = file;
+        document.getElementById('selected-prod-vid-count').textContent = "1";
+        const prevVid = document.getElementById('prod-video-preview');
+        prevVid.src = URL.createObjectURL(file);
+        document.getElementById('prod-video-preview-box').classList.remove('hidden');
+    }
+
+    function removeProductVideo() {
+        uploadedProductVideo = "";
+        document.getElementById('prod-video-file').value = '';
+        document.getElementById('selected-prod-vid-count').textContent = "0";
+        const prevVid = document.getElementById('prod-video-preview');
+        prevVid.pause();
+        prevVid.removeAttribute('src');
+        document.getElementById('prod-video-preview-box').classList.add('hidden');
+    }
+
     async function saveProduct(e) {
         e.preventDefault();
         if (uploadedImages.length === 0) {
             alert("Zəhmət olmasa cihazdan ən azı 1 şəkil seçin!");
             return;
+        }
+
+        let storedVideoRef = "";
+        if (uploadedProductVideo instanceof File) {
+            const vidKey = "idb:prodvid_" + Date.now();
+            await saveBlobToIDB(vidKey, uploadedProductVideo);
+            storedVideoRef = vidKey;
+        } else if (typeof uploadedProductVideo === 'string') {
+            storedVideoRef = uploadedProductVideo;
         }
 
         const finalImages = uploadedImages.slice(0, MAX_IMAGES);
@@ -1808,6 +2180,7 @@
             material: document.getElementById('prod-mat').value,
             price: Number(document.getElementById('prod-price').value),
             images: [...finalImages],
+            video: storedVideoRef,
             img: JSON.stringify(finalImages),
             desc: document.getElementById('prod-desc').value.trim()
         };
@@ -1840,11 +2213,11 @@
             }
             resetAdminForm();
         } catch (err) {
-            alert("Yadda saxlanarkən xəta baş verdi. Şəkillərin sayını bir az azaldıb yenidən yoxlayın.");
+            alert("Yadda saxlanarkən xəta baş verdi.");
         }
     }
 
-    function editProduct(id) {
+    async function editProduct(id) {
         const p = products.find(x => x.id === id);
         if (!p) return;
         document.getElementById('edit-id').value = p.id;
@@ -1858,6 +2231,17 @@
         uploadedImages = [...getProductImages(p)].slice(0, MAX_IMAGES);
         renderUploadPreviews();
 
+        const existingVid = getProductVideo(p);
+        if (existingVid) {
+            uploadedProductVideo = existingVid;
+            document.getElementById('selected-prod-vid-count').textContent = "1";
+            const resolvedUrl = await getBlobFromIDB(existingVid);
+            document.getElementById('prod-video-preview').src = resolvedUrl;
+            document.getElementById('prod-video-preview-box').classList.remove('hidden');
+        } else {
+            removeProductVideo();
+        }
+
         document.getElementById('form-heading').textContent = "Mebeli Redaktə Et";
         document.getElementById('save-prod-btn').textContent = "Dəyişikliyi Yadda Saxla";
         document.getElementById('cancel-edit-btn').classList.remove('hidden');
@@ -1869,6 +2253,7 @@
         document.querySelector('#view-kabinet form').reset();
         uploadedImages = [];
         renderUploadPreviews();
+        removeProductVideo();
         document.getElementById('form-heading').textContent = "Yeni Mebel Əlavə Et";
         document.getElementById('save-prod-btn').textContent = "Mebeli Əlavə Et";
         document.getElementById('cancel-edit-btn').classList.add('hidden');
@@ -1876,6 +2261,10 @@
 
     async function deleteProduct(id) {
         if (!confirm('Bu mebeli silmək istədiyinizə əminsiniz?')) return;
+        const target = products.find(p => p.id === id);
+        if (target && getProductVideo(target)) {
+            await deleteBlobFromIDB(getProductVideo(target));
+        }
         if (supabaseClient) {
             await supabaseClient.from('products').delete().eq('id', id);
             await loadProducts();
@@ -1890,13 +2279,14 @@
         const list = document.getElementById('admin-products-list');
         list.innerHTML = products.map(p => {
             const imgs = getProductImages(p);
+            const hasVid = Boolean(getProductVideo(p));
             return `
                 <div class="admin-row">
                     <div style="display:flex; align-items:center; gap:12px;">
                         <img src="${imgs[0]}" alt="${p.title}">
                         <div>
                             <strong>${p.title}</strong>
-                            <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${p.style} • ${p.material} • <b>${p.price} ₼/m</b> • 📷 ${imgs.length} şəkil</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${p.style} • ${p.material} • <b>${p.price} ₼/m</b> • 📷 ${imgs.length} şəkil${hasVid ? ' • 🎥 1 video' : ''}</div>
                         </div>
                     </div>
                     <div style="display:flex; gap:6px;">
