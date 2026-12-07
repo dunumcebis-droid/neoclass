@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NEOCLASS — Ev Mebelləri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --bg-main: #f6f4ef;
+            --bg-card: #ffffff;
+            --primary-dark: #1d2b24;
+            --primary-green: #24362d;
+            --gold: #c69c53;
+            --gold-hover: #b48a42;
+            --text-dark: #18221d;
+            --text-muted: #656e69;
+            --border-light: #e4e0d8;
+            --whatsapp: #25d366;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 86px;
+        }
+
+        /* Tab Keçid Effektləri */
+        @keyframes viewFadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(16px) scale(0.985);
+                filter: blur(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .view-animate {
+            animation: viewFadeSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Auth Overlay */
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(18, 28, 23, 0.88), rgba(18, 28, 23, 0.94)),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 22px;
+            max-width: 420px;
+            width: 100%;
+            padding: 32px 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .auth-logo {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-dark);
+            color: var(--gold);
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid rgba(198, 156, 83, 0.4);
+        }
+
+        .auth-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .auth-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .auth-form label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: -6px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .auth-form input:focus { border-color: var(--gold); }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-box {
+            width: 42px; height: 42px;
+            background-color: var(--primary-dark);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px; font-weight: 700; color: var(--gold);
+            border: 1px solid rgba(198, 156, 83, 0.35);
+        }
+        .brand-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px; font-weight: 700; color: var(--text-dark);
+            letter-spacing: 1px; line-height: 1.1;
+        }
+        .brand-text span {
+            display: block; font-size: 9.5px; font-weight: 600;
+            letter-spacing: 1.6px; color: var(--gold); text-transform: uppercase;
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 6px; }
+        .user-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: var(--bg-main);
+            padding: 7px 11px;
+            border-radius: 999px;
+            max-width: 110px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-outline {
+            background: transparent; border: 1px solid var(--border-light);
+            color: var(--text-dark); padding: 7px 13px; border-radius: 999px;
+            font-size: 12px; font-weight: 600; cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--primary-dark); }
+
+        .hero {
+            background: linear-gradient(rgba(20, 30, 25, 0.74), rgba(20, 30, 25, 0.80)),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            padding: 44px 18px 50px; color: #ffffff;
+        }
+        .hero-container { max-width: 1100px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-block; background-color: rgba(29, 43, 36, 0.9);
+            border: 1px solid rgba(198, 156, 83, 0.45); color: #e6c687;
+            font-size: 11px; font-weight: 600; letter-spacing: 1.4px;
+            padding: 7px 15px; border-radius: 999px; text-transform: uppercase; margin-bottom: 16px;
+        }
+        .hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 6vw, 52px); font-weight: 600; line-height: 1.12; margin-bottom: 14px;
+        }
+        .hero h2 span { color: var(--gold); font-style: italic; }
+        .hero p { font-size: 14.5px; color: rgba(255,255,255,0.88); max-width: 560px; margin-bottom: 24px; }
+        .btn-gold {
+            background-color: var(--gold); color: var(--primary-dark); border: none;
+            padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+            width: 100%;
+        }
+        .btn-gold:hover { background-color: var(--gold-hover); }
+        .btn-gold-inline {
+            background-color: var(--gold); color: var(--primary-dark); border: none;
+            padding: 13px 26px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        .btn-gold-inline:hover { background-color: var(--gold-hover); }
+
+        /* Aşağıda Sabit Sıralanan 5 Bölməli Panel */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-light);
+            box-shadow: 0 -6px 24px rgba(24, 34, 29, 0.08);
+            padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+            display: flex;
+            align-items: stretch;
+            justify-content: space-around;
+            z-index: 900;
+        }
+        .bottom-nav-inner {
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+        }
+        .nav-item-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 11px;
+            padding: 6px 2px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            line-height: 1.15;
+            text-align: center;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-item-btn:active {
+            transform: scale(0.92);
+        }
+        .nav-item-btn .nav-icon {
+            font-size: 15px;
+            line-height: 1;
+            transition: transform 0.22s ease;
+        }
+        .nav-item-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 43, 36, 0.22);
+        }
+        .nav-item-btn.active .nav-icon {
+            transform: scale(1.12);
+        }
+        .nav-item-btn.filter-open {
+            background: #fbf8f1;
+            color: var(--primary-dark);
+            border-color: var(--gold);
+        }
+        .nav-badge {
+            display: inline-block;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 0 5px;
+            border-radius: 999px;
+            margin-left: 1px;
+        }
+        .nav-item-btn.active .nav-badge {
+            background: var(--gold);
+            color: var(--primary-dark);
+        }
+
+        .main-section { max-width: 1100px; margin: 20px auto 36px; padding: 0 16px; }
+        .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px; }
+
+        /* Filter Box */
+        .filter-box {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(24, 34, 29, 0.05);
+            animation: viewFadeSlideIn 0.28s ease forwards;
+        }
+        .filter-select {
+            width: 100%; padding: 11px 12px; border-radius: 10px;
+            border: 1px solid var(--border-light); background: var(--bg-main);
+            font-family: inherit; font-size: 13.5px; font-weight: 500;
+        }
+
+        /* 2-Column Product Grid even on mobile */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .card:active { transform: scale(0.985); }
+        .card-img-wrap { position: relative; height: 145px; }
+        @media (min-width: 768px) {
+            .card-img-wrap { height: 220px; }
+        }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .card-cat-tag {
+            position: absolute; top: 8px; left: 8px; background: rgba(29,43,36,0.9);
+            color: #ffffff; font-size: 10px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+        }
+        .photo-count-tag {
+            position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.68);
+            color: #ffffff; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+        }
+        .fav-btn {
+            position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.92);
+            font-size: 15px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2;
+        }
+        .fav-btn.saved { color: #c0392b; }
+
+        .card-body {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 768px) {
+            .card-body { padding: 18px; }
+        }
+        .card-meta {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        @media (min-width: 768px) {
+            .card-title { font-size: 24px; }
+        }
+        .card-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-footer {
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .price-label { font-size: 10px; color: var(--text-muted); }
+        .card-price { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+        .btn-wa {
+            background: var(--whatsapp);
+            color: #ffffff;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            width: 100%;
+        }
+
+        /* SHORT VİDEOLAR (REELS) BÖLMƏSİ */
+        .shorts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        @media (min-width: 768px) {
+            .shorts-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+            }
+        }
+        .short-card {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #111915;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(24, 34, 29, 0.14);
+            border: 1px solid rgba(198, 156, 83, 0.25);
+            transition: transform 0.22s ease;
+        }
+        .short-card:active {
+            transform: scale(0.97);
+        }
+        .short-card img.short-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .short-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, transparent 35%, transparent 55%, rgba(12, 19, 15, 0.94) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            pointer-events: none;
+        }
+        .short-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .short-duration-badge {
+            background: rgba(29, 43, 36, 0.88);
+            border: 1px solid rgba(198, 156, 83, 0.55);
+            color: #f3d59b;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+        .short-play-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(198, 156, 83, 0.94);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin: auto;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+        }
+        .short-bottom-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #ffffff;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+        .short-bottom-info span {
+            display: block;
+            color: rgba(255,255,255,0.78);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+        .short-actions-row {
+            display: flex;
+            gap: 6px;
+            pointer-events: auto;
+        }
+        .short-btn-mini {
+            flex: 1;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 10.5px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .short-btn-mini.wa {
+            background: var(--whatsapp);
+            border-color: var(--whatsapp);
+            color: #fff;
+        }
+
+        /* Fullscreen Short Player Modal */
+        .short-fullscreen-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 12, 10, 0.96);
+            z-index: 9800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            animation: viewFadeSlideIn 0.25s ease forwards;
+        }
+        .short-player-box {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
+            aspect-ratio: 9 / 16;
+            max-height: 88vh;
+            background: #000;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(198, 156, 83, 0.4);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+        }
+        .short-player-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #0d1410;
+        }
+        .short-loading-msg {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(29, 43, 36, 0.9);
+            border: 1px solid var(--gold);
+            color: #f3d59b;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .short-progress-bar {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 54px;
+            height: 4px;
+            background: rgba(255,255,255,0.28);
+            border-radius: 999px;
+            overflow: hidden;
+            z-index: 5;
+        }
+        .short-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gold);
+            transition: width 0.1s linear;
+        }
+        .short-player-footer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 20px 16px 18px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.92));
+            color: #fff;
+            z-index: 4;
+        }
+
+
+        /* Pagination (Səhifələmə) */
+        .pagination-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            padding: 6px 0;
+        }
+        .page-btn {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: #fbf8f1;
+        }
+        .page-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(29, 43, 36, 0.2);
+        }
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Room Inquiry Box */
+        .calc-box {
+            background: var(--primary-dark); color: #ffffff; border-radius: 20px;
+            padding: 24px 18px; margin-top: 36px;
+        }
+        .calc-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin-bottom: 8px; }
+        .calc-box p { font-size: 13.5px; color: rgba(255,255,255,0.8); margin-bottom: 18px; }
+        .calc-label { font-size: 13px; font-weight: 600; color: var(--gold); margin: 12px 0 10px; display: block; }
+        .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .choice-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px; padding: 14px 12px; cursor: pointer;
+        }
+        .choice-card.selected { border-color: var(--gold); background: rgba(198,156,83,0.16); }
+        .choice-card strong { display: block; font-size: 14px; color: #ffffff; }
+        .choice-card span { font-size: 12px; color: rgba(255,255,255,0.75); }
+        .calc-action-bar { margin-top: 20px; }
+        .calc-action-bar .btn-wa {
+            padding: 14px 20px;
+            font-size: 14px;
+            border-radius: 12px;
+        }
+
+        /* Product Detail Modal (Şəkillər + 1 Video) */
+        .detail-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 22, 18, 0.85);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+            animation: viewFadeSlideIn 0.25s ease forwards;
+        }
+        .detail-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 640px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+        .detail-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .gallery-main {
+            position: relative;
+            background: #111;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 768px) {
+            .gallery-main { height: 390px; }
+        }
+        .gallery-main img,
+        .gallery-main video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.88);
+            color: var(--text-dark);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+        }
+        .gallery-prev { left: 10px; }
+        .gallery-next { right: 10px; }
+        .gallery-counter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.68);
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            z-index: 4;
+        }
+        .gallery-thumbs {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px;
+            overflow-x: auto;
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .thumb-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.65;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+            background: #1d2b24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .thumb-box.active-thumb {
+            opacity: 1;
+            border-color: var(--gold);
+        }
+        .detail-body {
+            padding: 20px;
+        }
+        .detail-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .detail-badge {
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .detail-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .detail-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .detail-price-box {
+            background: var(--bg-main);
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .detail-price-box strong {
+            font-size: 20px;
+            color: var(--primary-dark);
+        }
+
+        /* File Uploader & Preview Grid in Admin (Max 5 Images + 1 Video) */
+        .upload-box {
+            border: 2px dashed var(--gold);
+            background: #fbf8f1;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .upload-box.video-box {
+            border-color: var(--primary-dark);
+            background: #f1f5f3;
+        }
+        .upload-box strong {
+            display: block;
+            font-size: 14px;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+        .upload-box span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .upload-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #111;
+        }
+        .preview-item img,
+        .preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .preview-remove {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(192, 57, 43, 0.94);
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 3;
+        }
+        .video-preview-wrap {
+            position: relative;
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #000;
+            max-height: 210px;
+        }
+        .video-preview-wrap video {
+            width: 100%;
+            max-height: 210px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Management Panel Styles */
+        .panel-box {
+            background: #ffffff; border: 1px solid var(--border-light); border-radius: 18px;
+            padding: 20px; margin-bottom: 18px;
+        }
+        .admin-form { display: grid; gap: 12px; }
+        .admin-form input[type="text"],
+        .admin-form input[type="number"],
+        .admin-form select,
+        .admin-form textarea {
+            width: 100%; padding: 12px; border-radius: 10px;
+            border: 1px solid var(--border-light); font-family: inherit; font-size: 14px;
+        }
+        .admin-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 0; border-bottom: 1px solid var(--border-light); flex-wrap: wrap;
+        }
+        .admin-row img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+        .btn-danger { background: #c0392b; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+        .btn-edit { background: var(--primary-dark); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+
+        .status-pill {
+            display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px;
+            background: #eef5f0; color: #1e6b3b; font-weight: 600;
+        }
+
+        footer {
+            background: var(--primary-dark); color: rgba(255,255,255,0.85);
+            padding: 34px 20px; text-align: center; font-size: 13px;
+        }
+        .social-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+        .social-links a {
+            color: #ffffff; text-decoration: none; border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<!-- BİRBAŞA AÇILAN QEYDİYYAT / GİRİŞ EKRANI -->
+<div class="auth-overlay" id="auth-overlay">
+    <div class="auth-card">
+        <div class="auth-logo">NC</div>
+        <h2>NEOCLASS</h2>
+        <p id="auth-subtitle">Kataloqa baxmaq üçün qeydiyyatdan keçin</p>
+
+        <form class="auth-form" onsubmit="handleAuthSubmit(event)">
+            <label for="auth-phone">Mobil nömrə</label>
+            <input type="tel" id="auth-phone" placeholder="050 000 00 00" oninput="checkPhoneRole()" required>
+
+            <div id="user-reg-fields" style="display:flex; flex-direction:column; gap:12px;">
+                <label for="auth-name">Ad və Soyad</label>
+                <input type="text" id="auth-name" placeholder="Adınız və Soyadınız">
+            </div>
+
+            <div id="manager-pass-field" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+                <label for="auth-code">Giriş kodu</label>
+                <input type="password" id="auth-code" placeholder="Giriş kodunu daxil edin">
+            </div>
+
+            <button type="submit" class="btn-gold" style="margin-top:6px;">Daxil Ol</button>
+        </form>
+    </div>
+</div>
+
+<!-- MEBEL DETALLARI MODALI (MAX 5 ŞƏKİL + 1 VİDEO) -->
+<div class="detail-modal hidden" id="product-detail-modal" onclick="if(event.target === this) closeProductModal()">
+    <div class="detail-card">
+        <button class="detail-close" onclick="closeProductModal()">×</button>
+        <div class="gallery-main" id="modal-media-stage">
+            <img id="modal-main-img" src="" alt="">
+            <video id="modal-main-video" class="hidden" controls playsinline webkit-playsinline></video>
+            <button class="gallery-nav gallery-prev hidden" id="modal-prev-btn" onclick="changeModalSlide(-1)">‹</button>
+            <button class="gallery-nav gallery-next hidden" id="modal-next-btn" onclick="changeModalSlide(1)">›</button>
+            <span class="gallery-counter hidden" id="modal-slide-counter">1 / 1</span>
+        </div>
+        <div class="gallery-thumbs hidden" id="modal-thumbs"></div>
+        <div class="detail-body">
+            <div class="detail-badges">
+                <span class="detail-badge" id="modal-cat"></span>
+                <span class="detail-badge" id="modal-style"></span>
+                <span class="detail-badge" id="modal-mat"></span>
+            </div>
+            <h2 class="detail-title" id="modal-title"></h2>
+            <p class="detail-desc" id="modal-desc"></p>
+            <div class="detail-price-box">
+                <span style="font-size:13px; color:var(--text-muted);">1 paqon metr qiyməti</span>
+                <strong id="modal-price"></strong>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <a class="btn-wa" id="modal-wa-btn" href="#" target="_blank" style="padding:14px; font-size:14px; border-radius:12px;">WhatsApp-da Sifariş Ver</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TAM EKRAN SHORT VİDEO PLEYERİ (MAKSİMUM 30 SANİYƏ) -->
+<div class="short-fullscreen-modal hidden" id="short-player-modal" onclick="if(event.target === this) closeShortModal()">
+    <div class="short-player-box">
+        <div class="short-progress-bar"><div class="short-progress-fill" id="short-progress-fill"></div></div>
+        <button class="detail-close" onclick="closeShortModal()">×</button>
+        <div class="short-loading-msg" id="short-loading-msg">Video yüklənir...</div>
+        <video id="short-modal-video" playsinline webkit-playsinline preload="auto" muted></video>
+        <div class="short-player-footer">
+            <span class="short-duration-badge" id="short-modal-timer">00:00 / 00:30</span>
+            <h3 id="short-modal-title" style="font-family:'Cormorant Garamond',serif; font-size:26px; margin:8px 0 4px;"></h3>
+            <p id="short-modal-desc" style="font-size:12.5px; color:rgba(255,255,255,0.82); margin-bottom:12px;"></p>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="short-btn-mini" id="short-sound-btn" onclick="toggleShortSound()" style="padding:11px; font-size:12.5px;">🔇 Səsi Aç</button>
+                <a class="short-btn-mini wa" id="short-modal-wa" href="#" target="_blank" style="padding:11px; font-size:12.5px;">WhatsApp-da Soruş</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header>
+    <a href="#" class="brand">
+        <div class="logo-box">NC</div>
+        <div class="brand-text">
+            <h1>NEOCLASS</h1>
+            <span>EV MEBELLƏRİ</span>
+        </div>
+    </a>
+    <div class="header-actions">
+        <span class="user-pill" id="header-user-name">Qonaq</span>
+        <button class="btn-outline" onclick="logoutUser()">Çıxış</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-badge">BİRBAŞA İSTEHSALATDAN SİFARİŞ</div>
+        <h2>Evinizin Ruhuna Uyğun <span>Neoclass</span> Zəriflik</h2>
+        <p>Vasitəçisiz, birbaşa öz istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl ev mebelləri hazırlayırıq.</p>
+        <button class="btn-gold-inline" onclick="switchTab('kataloq')">Kataloqa Bax</button>
+    </div>
+</section>
+
+<main class="main-section" id="kataloq-bolmesi">
+    <!-- 1. KATALOQ -->
+    <div id="view-kataloq" class="view-animate">
+        <div class="filter-box hidden" id="models-filter-box">
+            <select class="filter-select" id="filter-category" onchange="resetCatalogPageAndRender()">
+                <option value="all">Bütün otaqlar</option>
+                <option value="Mətbəx">Mətbəx</option>
+                <option value="Qonaq otağı">Qonaq otağı</option>
+                <option value="Yataq otağı">Yataq otağı</option>
+                <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
+                <option value="Uşaq otağı">Uşaq otağı</option>
+            </select>
+            <select class="filter-select" id="filter-style" onchange="resetCatalogPageAndRender()">
+                <option value="all">Bütün üslublar</option>
+                <option value="Neoclass">Neoclass</option>
+                <option value="Modern">Modern</option>
+                <option value="Klassik">Klassik</option>
+            </select>
+            <select class="filter-select" id="filter-material" onchange="resetCatalogPageAndRender()">
+                <option value="all">Bütün materiallar</option>
+                <option value="MDF Boya">MDF Boya</option>
+                <option value="Akril">Akril</option>
+                <option value="Membran">Membran</option>
+                <option value="Laminat">Laminat</option>
+            </select>
+        </div>
+
+        <!-- 2 SÜTUNLU MƏHSUL KATALOQU -->
+        <div class="grid" id="products-grid"></div>
+        <div class="pagination-wrap hidden" id="catalog-pagination"></div>
+
+        <!-- OTAQ SEÇİMİ -->
+        <div class="calc-box">
+            <div class="section-kicker">FƏRDİ SİFARİŞ SORĞUSU</div>
+            <h3>Otaq Növünü Seçin</h3>
+            <p>Hansı otaq üçün mebel sifariş etmək istəyirsinizsə seçin və birbaşa WhatsApp-da bizə yazın.</p>
+
+            <span class="calc-label">Otaq Növü</span>
+            <div class="choice-grid" id="room-choices">
+                <div class="choice-card selected" onclick="selectRoom(this, 'Qonaq otağı')"><strong>Qonaq otağı</strong><span>TV stend, vitrin</span></div>
+                <div class="choice-card" onclick="selectRoom(this, 'Yataq otağı')"><strong>Yataq otağı</strong><span>Karyola, dolab, komod</span></div>
+                <div class="choice-card" onclick="selectRoom(this, 'Dəhliz & Qarderob')"><strong>Dəhliz & Qarderob</strong><span>Giriş şkafı, askılıq</span></div>
+                <div class="choice-card" onclick="selectRoom(this, 'Mətbəx mebeli')"><strong>Mətbəx mebeli</strong><span>Alt və üst dolablar</span></div>
+            </div>
+
+            <div class="calc-action-bar">
+                <button class="btn-wa" onclick="sendCalcWhatsApp()">WhatsApp-a Keç</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SHORT VİDEOLAR BÖLMƏSİ (MAKSİMUM 30 SANİYƏ) -->
+    <div id="view-shorts" class="hidden">
+        <div class="section-kicker">İSTEHSALAT & REAL INTERYER • MAX 30 SAN</div>
+        <h2 class="section-title">Short Videolar</h2>
+        <p style="font-size:13.5px; color:var(--text-muted); margin:-8px 0 18px;">Hazırladığımız mebellərin real video icmalları (hər video maksimum 30 saniyə).</p>
+        <div class="shorts-grid" id="shorts-grid"></div>
+    </div>
+
+    <!-- 3. SEÇİLMİŞLƏR -->
+    <div id="view-secilmisler" class="hidden">
+        <div class="section-kicker">BƏYƏNDİKLƏRİNİZ</div>
+        <h2 class="section-title">Seçilmiş Mebellər</h2>
+        <div class="grid" id="favorites-grid"></div>
+        <p id="empty-fav-msg" class="hidden" style="color:var(--text-muted);">Hələ seçilmiş mebel yoxdur.</p>
+    </div>
+
+    <!-- 4. İDARƏETMƏ BÖLMƏSİ (KABİNETİM) -->
+    <div id="view-kabinet" class="hidden">
+        <div class="section-kicker">KATALOQ İDARƏETMƏSİ</div>
+        <h2 class="section-title">Kabinetim — İdarəetmə Paneli</h2>
+
+        <!-- A) YENİ MEBEL ELANI YERLƏŞDİRMƏ (MAX 5 ŞƏKİL + 1 VİDEO) -->
+        <div class="panel-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <span class="status-pill" id="db-status">Rejim: Lokal Yaddaş</span>
+                <button class="btn-outline" onclick="toggleSupabaseConfig()">Supabase Ayarları</button>
+            </div>
+
+            <div id="supabase-config-box" class="hidden" style="background:var(--bg-main); padding:16px; border-radius:12px; margin-bottom:18px;">
+                <h4 style="margin-bottom:8px;">Supabase Bulud Baza Bağlantısı</h4>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Bütün istifadəçilərin dəyişiklikləri dərhal görməsi üçün Supabase Project URL və Anon Key daxil edin.</p>
+                <div class="admin-form">
+                    <input type="text" id="sb-url" placeholder="Supabase Project URL (https://xxxx.supabase.co)">
+                    <input type="text" id="sb-key" placeholder="Supabase Anon Public Key">
+                    <button class="btn-gold" onclick="saveSettings()">Ayarları Yadda Saxla</button>
+                </div>
+            </div>
+
+            <h3 id="form-heading" style="margin-bottom:12px;">Yeni Mebel Əlavə Et</h3>
+            <form class="admin-form" onsubmit="saveProduct(event)">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="prod-title" placeholder="Mebel adı (məs: Neoclass Qonaq Dəsti)" required>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <select id="prod-cat">
+                        <option value="Qonaq otağı">Qonaq otağı</option>
+                        <option value="Yataq otağı">Yataq otağı</option>
+                        <option value="Mətbəx">Mətbəx</option>
+                        <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
+                        <option value="Uşaq otağı">Uşaq otağı</option>
+                    </select>
+                    <select id="prod-style">
+                        <option value="Neoclass">Neoclass</option>
+                        <option value="Modern">Modern</option>
+                        <option value="Klassik">Klassik</option>
+                    </select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <select id="prod-mat">
+                        <option value="MDF Boya">MDF Boya</option>
+                        <option value="Akril">Akril</option>
+                        <option value="Membran">Membran</option>
+                        <option value="Laminat">Laminat</option>
+                    </select>
+                    <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
+                </div>
+
+                <!-- MAKSİMUM 5 ŞƏKİL -->
+                <div>
+                    <input type="file" id="prod-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/*" multiple class="hidden" onchange="handleImageFiles(event)">
+                    <div class="upload-box" onclick="document.getElementById('prod-files').click()">
+                        <strong>📷 Şəkil Yüklə (<span id="selected-img-count">0</span>/5)</strong>
+                        <span>Maksimum 5 şəkil (JPEG, PNG və digər şəkil növləri)</span>
+                    </div>
+                    <div class="upload-preview-grid" id="upload-preview-grid"></div>
+                </div>
+
+                <!-- 1 ƏDƏD VİDEO -->
+                <div>
+                    <input type="file" id="prod-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" onchange="handleProductVideoFile(event)">
+                    <div class="upload-box video-box" onclick="document.getElementById('prod-video-file').click()">
+                        <strong>🎥 Mebel Videosu Yüklə (<span id="selected-prod-vid-count">0</span>/1)</strong>
+                        <span>Maksimum 1 ədəd video (MP4, MOV və s.)</span>
+                    </div>
+                    <div id="prod-video-preview-box" class="hidden video-preview-wrap">
+                        <button type="button" class="preview-remove" onclick="removeProductVideo()">×</button>
+                        <video id="prod-video-preview" controls playsinline></video>
+                    </div>
+                </div>
+
+                <textarea rows="2" id="prod-desc" placeholder="Qısa təsvir..."></textarea>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" class="btn-gold" id="save-prod-btn">Mebeli Əlavə Et</button>
+                    <button type="button" class="btn-outline hidden" id="cancel-edit-btn" onclick="resetAdminForm()">Ləğv Et</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- B) AYRI SHORT VİDEO (MAX 30 SANİYƏ) ƏLAVƏ ETMƏ BÖLMƏSİ -->
+        <div class="panel-box" style="border: 1.5px solid var(--gold);">
+            <div class="section-kicker" style="margin-bottom:4px;">AYRI BÖLMƏ • SHORT VİDEOLAR</div>
+            <h3 style="margin-bottom:6px;">🎬 Yeni Short Video Əlavə Et (Max 30 san)</h3>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Bu bölmədən birbaşa "Short" bölməsinə maksimum 30 saniyəlik yeni video yerləşdirə bilərsiniz.</p>
+
+            <form class="admin-form" onsubmit="saveShortVideo(event)">
+                <input type="text" id="short-title-input" placeholder="Short video başlığı (məs: Yeni Neoclass Mətbəx)" required>
+                <input type="text" id="short-cat-input" placeholder="Kateqoriya / Material (məs: Mətbəx • MDF Boya)" required>
+
+                <div>
+                    <input type="file" id="short-file-input" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" onchange="handleShortFileSelect(event)">
+                    <div class="upload-box video-box" onclick="document.getElementById('short-file-input').click()">
+                        <strong>🎬 Short Video Seç (Maksimum 30 saniyə)</strong>
+                        <span id="short-file-status">Cihazdan video seçin (30 saniyədən uzun videolar qəbul edilmir)</span>
+                    </div>
+                    <div id="short-admin-preview-box" class="hidden video-preview-wrap">
+                        <button type="button" class="preview-remove" onclick="clearShortUpload()">×</button>
+                        <video id="short-admin-preview" controls playsinline></video>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gold">Short Videonu Paylaş</button>
+            </form>
+
+            <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-light);">
+                <h4 style="margin-bottom:8px; font-size:14px;">Paylaşılmış Short Videolar</h4>
+                <div id="admin-shorts-list"></div>
+            </div>
+        </div>
+
+        <!-- C) MÖVCUD MEBELLƏR -->
+        <div class="panel-box">
+            <h3 style="margin-bottom:12px;">Mövcud Mebellər</h3>
+            <div id="admin-products-list"></div>
+        </div>
+
+        <!-- D) MÜŞTƏRİLƏR -->
+        <div class="panel-box">
+            <h3 style="margin-bottom:12px;">Qeydiyyatdan Keçən Müştərilər</h3>
+            <div id="registered-users-list"></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <strong style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:22px;">NEOCLASS EV MEBELLƏRİ</strong>
+    <p style="margin-top:6px;">Bütün ev mebellərinin fərdi ölçü və dizaynla istehsalı.</p>
+    <div class="social-links">
+        <a href="https://wa.me/994504468844" target="_blank">WhatsApp</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://tiktok.com" target="_blank">TikTok</a>
+        <a href="https://maps.google.com" target="_blank">Mağaza Konumu</a>
+    </div>
+</footer>
+
+<!-- AŞAĞIDA SABİT 5 BÖLMƏLİ NAVİQASİYA: KATALOQ | SHORT | SEÇİLMİŞLƏR | MODELLƏR | KABİNETİM -->
+<nav class="bottom-nav" aria-label="Əsas bölmələr">
+    <div class="bottom-nav-inner">
+        <button class="nav-item-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">
+            <span class="nav-icon">🏠</span>
+            <span>Kataloq</span>
+        </button>
+        <button class="nav-item-btn" id="tab-shorts" onclick="switchTab('shorts')">
+            <span class="nav-icon">🎬</span>
+            <span>Short</span>
+        </button>
+        <button class="nav-item-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">
+            <span class="nav-icon">♥</span>
+            <span>Seçilmişlər <span class="nav-badge" id="fav-count">0</span></span>
+        </button>
+        <button class="nav-item-btn" id="tab-modeller" onclick="toggleModelsFilter()">
+            <span class="nav-icon">🛋️</span>
+            <span id="models-nav-label">Modellər ▾</span>
+        </button>
+        <button class="nav-item-btn" id="tab-kabinet" onclick="openKabinetTab()">
+            <span class="nav-icon">👤</span>
+            <span>Kabinetim</span>
+        </button>
+    </div>
+</nav>
+
+<script>
+    const MANAGER_PHONE = "0504468844";
+    const MANAGER_PASS = "Tunar...2024";
+    const WHATSAPP_NUMBER = "994504468844";
+    const MAX_IMAGES = 5;
+    const MAX_SHORT_SECONDS = 30;
+    const ITEMS_PER_PAGE = 20;
+    let currentCatalogPage = 1;
+
+    // Etibarlı CDN-dən açılan real MP4 videolar (hər biri max 30 saniyə oynayır)
+    const defaultShorts = [
+        {
+            id: 101,
+            title: "Neoclass Qonaq Otağı İcmalı",
+            category: "Qonaq otağı • MDF Boya",
+            durationLabel: "0:24",
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+            poster: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
+        },
+        {
+            id: 102,
+            title: "Lüks Yataq Otağı Dizaynı",
+            category: "Yataq otağı • Neoclass",
+            durationLabel: "0:28",
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+            poster: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
+        },
+        {
+            id: 103,
+            title: "Modern Mətbəx Mebeli Detalları",
+            category: "Mətbəx • Akril & Boya",
+            durationLabel: "0:20",
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+            poster: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
+        },
+        {
+            id: 104,
+            title: "Qarderob və Dəhliz Həlləri",
+            category: "Dəhliz & Qarderob",
+            durationLabel: "0:25",
+            videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+            poster: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
+            isDefault: true
+        }
+    ];
+
+    const defaultProducts = [
+        {
+            id: 1,
+            title: "Neoclass Qonaq Dəsti",
+            category: "Qonaq otağı",
+            style: "Neoclass",
+            material: "MDF Boya",
+            price: 680,
+            desc: "Almaniya və Türkiyə materialları ilə hazırlanan zərif qonaq otağı dəsti.",
+            images: [
+                "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+            ],
+            video: ""
+        },
+        {
+            id: 2,
+            title: "Royal Yataq Dəsti",
+            category: "Yataq otağı",
+            style: "Neoclass",
+            material: "MDF Boya",
+            price: 720,
+            desc: "Yumşaq başlıqlı çarpayı və geniş funksional dolab sistemi.",
+            images: [
+                "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
+            ],
+            video: ""
+        },
+        {
+            id: 3,
+            title: "Minimalist Qarderob Şkaf",
+            category: "Dəhliz & Qarderob",
+            style: "Modern",
+            material: "Akril",
+            price: 550,
+            desc: "Dəhliz və yataq otağı üçün ölçüyə özəl müasir qarderob.",
+            images: [
+                "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=80"
+            ],
+            video: ""
+        },
+        {
+            id: 4,
+            title: "Klassik Qoz Qonaq Otağı",
+            category: "Qonaq otağı",
+            style: "Klassik",
+            material: "MDF Boya",
+            price: 640,
+            desc: "Təbii ağac teksturalı klassik qonaq otağı mebeli.",
+            images: [
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+            ],
+            video: ""
+        },
+        {
+            id: 5,
+            title: "Zərif Uşaq Otağı Dəsti",
+            category: "Uşaq otağı",
+            style: "Neoclass",
+            material: "Membran",
+            price: 590,
+            desc: "Ekoloji təmiz materiallardan hazırlanan uşaq otağı dəsti.",
+            images: [
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
+            ],
+            video: ""
+        },
+        {
+            id: 6,
+            title: "Antrasit Dəhliz & Komod",
+            category: "Dəhliz & Qarderob",
+            style: "Modern",
+            material: "Akril",
+            price: 570,
+            desc: "Müasir giriş dəhlizi üçün güzgülü və gizli işıqlı mebel.",
+            images: [
+                "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+            ],
+            video: ""
+        }
+    ];
+
+    let products = [];
+    let shortsList = [];
+    let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
+    let supabaseClient = null;
+    let currentUser = JSON.parse(localStorage.getItem('nc_current_user') || 'null');
+    let selectedRoom = "Qonaq otağı";
+
+    let uploadedImages = [];
+    let uploadedProductVideo = "";
+    let uploadedShortVideoData = "";
+    let uploadedShortDurationText = "0:30";
+
+    // Modal Media Gallery (Şəkillər + 1 Video)
+    let currentModalMedia = [];
+    let currentModalIndex = 0;
+
+    /* IndexedDB Köməkçisi — Böyük Video Faylları Problemsiz Saxlamaq Üçün */
+    function openMediaDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open("NeoclassMediaDB", 1);
+            req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains("videos")) {
+                    db.createObjectStore("videos");
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function saveBlobToIDB(key, blob) {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction("videos", "readwrite");
+            tx.objectStore("videos").put(blob, key);
+            tx.oncomplete = () => resolve(key);
+            tx.onerror = () => reject(tx.error);
+        });
+    }
+
+    async function getBlobFromIDB(key) {
+        if (!key || !key.startsWith("idb:")) return key;
+        const db = await openMediaDB();
+        return new Promise((resolve) => {
+            const tx = db.transaction("videos", "readonly");
+            const req = tx.objectStore("videos").get(key);
+            req.onsuccess = () => {
+                if (req.result instanceof Blob) {
+                    resolve(URL.createObjectURL(req.result));
+                } else {
+                    resolve(req.result || "");
+                }
+            };
+            req.onerror = () => resolve("");
+        });
+    }
+
+    async function deleteBlobFromIDB(key) {
+        if (!key || !key.startsWith("idb:")) return;
+        const db = await openMediaDB();
+        const tx = db.transaction("videos", "readwrite");
+        tx.objectStore("videos").delete(key);
+    }
+
+    function getProductImages(p) {
+        if (Array.isArray(p.images) && p.images.length > 0) return p.images.slice(0, MAX_IMAGES);
+        if (p.img) {
+            try {
+                const parsed = JSON.parse(p.img);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed.slice(0, MAX_IMAGES);
+                if (parsed && Array.isArray(parsed.images)) return parsed.images.slice(0, MAX_IMAGES);
+            } catch (e) {}
+            return [p.img];
+        }
+        return ["https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"];
+    }
+
+    function getProductVideo(p) {
+        if (p.video) return p.video;
+        if (p.img) {
+            try {
+                const parsed = JSON.parse(p.img);
+                if (parsed && parsed.video) return parsed.video;
+            } catch (e) {}
+        }
+        return "";
+    }
+
+    function normalizePhone(raw) {
+        let digits = raw.replace(/\D/g, '');
+        if (digits.startsWith('994')) digits = '0' + digits.slice(3);
+        return digits;
+    }
+
+    function checkPhoneRole() {
+        const phone = normalizePhone(document.getElementById('auth-phone').value);
+        const isManager = (phone === MANAGER_PHONE);
+        document.getElementById('user-reg-fields').classList.toggle('hidden', isManager);
+        document.getElementById('manager-pass-field').classList.toggle('hidden', !isManager);
+        document.getElementById('auth-subtitle').textContent = isManager
+            ? "Giriş kodunu daxil edin"
+            : "Kataloqa baxmaq üçün qeydiyyatdan keçin";
+    }
+
+    async function handleAuthSubmit(e) {
+        e.preventDefault();
+        const phone = normalizePhone(document.getElementById('auth-phone').value);
+        if (phone.length < 9) {
+            alert("Zəhmət olmasa düzgün mobil nömrə daxil edin.");
+            return;
+        }
+
+        if (phone === MANAGER_PHONE) {
+            const code = document.getElementById('auth-code').value;
+            if (code !== MANAGER_PASS) {
+                alert("Giriş kodu yanlışdır!");
+                return;
+            }
+            currentUser = { name: "Tunar", phone: phone, role: "manager" };
+            localStorage.setItem('nc_current_user', JSON.stringify(currentUser));
+            applyAuthState();
+            switchTab('kabinet');
+        } else {
+            const name = document.getElementById('auth-name').value.trim();
+            if (!name) {
+                alert("Zəhmət olmasa Ad və Soyadınızı yazın.");
+                return;
+            }
+            currentUser = { name: name, phone: phone, role: "user", date: new Date().toLocaleString('az-AZ') };
+            localStorage.setItem('nc_current_user', JSON.stringify(currentUser));
+
+            let users = JSON.parse(localStorage.getItem('nc_users_list') || '[]');
+            if (!users.some(u => u.phone === phone)) {
+                users.unshift(currentUser);
+                localStorage.setItem('nc_users_list', JSON.stringify(users));
+            }
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from('users').insert([{ name: name, phone: phone }]);
+                } catch (err) {}
+            }
+            applyAuthState();
+        }
+    }
+
+    function applyAuthState() {
+        const overlay = document.getElementById('auth-overlay');
+        const headerName = document.getElementById('header-user-name');
+
+        if (!currentUser) {
+            overlay.classList.remove('hidden');
+            return;
+        }
+
+        overlay.classList.add('hidden');
+        headerName.textContent = currentUser.name;
+
+        if (currentUser.role === 'manager') {
+            renderUsersList();
+        }
+    }
+
+    function openKabinetTab() {
+        if (!currentUser || currentUser.role !== 'manager') {
+            alert("Kabinetim idarəetmə bölməsi yalnız idarəçi üçündür.");
+            return;
+        }
+        renderUsersList();
+        switchTab('kabinet');
+    }
+
+    function logoutUser() {
+        localStorage.removeItem('nc_current_user');
+        currentUser = null;
+        document.getElementById('auth-phone').value = '';
+        document.getElementById('auth-name').value = '';
+        document.getElementById('auth-code').value = '';
+        checkPhoneRole();
+        switchTab('kataloq');
+        applyAuthState();
+    }
+
+    function toggleModelsFilter() {
+        switchTab('kataloq', false);
+        const box = document.getElementById('models-filter-box');
+        const btn = document.getElementById('tab-modeller');
+        const label = document.getElementById('models-nav-label');
+        const isHidden = box.classList.toggle('hidden');
+        btn.classList.toggle('filter-open', !isHidden);
+        label.textContent = isHidden ? 'Modellər ▾' : 'Modellər ▴';
+        if (!isHidden) {
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function initSupabase() {
+        const url = localStorage.getItem('nc_sb_url') || '';
+        const key = localStorage.getItem('nc_sb_key') || '';
+        document.getElementById('sb-url').value = url;
+        document.getElementById('sb-key').value = key;
+
+        if (url && key && window.supabase) {
+            try {
+                supabaseClient = window.supabase.createClient(url, key);
+                document.getElementById('db-status').textContent = "Rejim: Supabase Bulud Baza (Aktiv)";
+                return true;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+        document.getElementById('db-status').textContent = "Rejim: Lokal Yaddaş";
+        return false;
+    }
+
+    async function loadProducts() {
+        if (supabaseClient) {
+            const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
+            if (!error && data && data.length > 0) {
+                products = data;
+                loadShorts();
+                renderAll();
+                return;
+            }
+        }
+        const saved = localStorage.getItem('neoclass_products');
+        products = saved ? JSON.parse(saved) : [...defaultProducts];
+        loadShorts();
+        renderAll();
+    }
+
+    function loadShorts() {
+        const savedShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        shortsList = [...savedShorts, ...defaultShorts];
+    }
+
+    function renderAll() {
+        updateFavCount();
+        renderProducts();
+        renderShorts();
+        renderFavorites();
+        renderAdminList();
+        renderAdminShortsList();
+    }
+
+    /* SHORT VİDEOLAR RENDER & 30 SANİYƏ LİMİT MƏNTİQİ */
+    function renderShorts() {
+        const grid = document.getElementById('shorts-grid');
+        grid.innerHTML = shortsList.map(s => {
+            const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
+            const waText = encodeURIComponent(`Salam! NEOCLASS Short videosundakı "${s.title}" mebeli haqqında məlumat almaq istəyirəm.${userInfo}`);
+            const coverImg = s.poster || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80";
+            return `
+                <div class="short-card" onclick="openShortModal(${s.id})">
+                    <img class="short-cover" src="${coverImg}" alt="${s.title}">
+                    <div class="short-overlay">
+                        <div class="short-top-bar">
+                            <span class="short-duration-badge">▶ ${s.durationLabel || '0:30'} / max 30s</span>
+                        </div>
+                        <div class="short-play-circle">▶</div>
+                        <div class="short-bottom-info">
+                            <h4>${s.title}</h4>
+                            <span>${s.category}</span>
+                            <div class="short-actions-row">
+                                <button type="button" class="short-btn-mini" onclick="event.stopPropagation(); openShortModal(${s.id})">İzlə</button>
+                                <a class="short-btn-mini wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" onclick="event.stopPropagation()">Sifariş</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function openShortModal(id) {
+        const s = shortsList.find(x => x.id === id);
+        if (!s) return;
+
+        const modal = document.getElementById('short-player-modal');
+        const vid = document.getElementById('short-modal-video');
+        const fill = document.getElementById('short-progress-fill');
+        const timer = document.getElementById('short-modal-timer');
+        const loadingMsg = document.getElementById('short-loading-msg');
+
+        document.getElementById('short-modal-title').textContent = s.title;
+        document.getElementById('short-modal-desc').textContent = s.category + " • Maksimum 30 saniyəlik real təqdimat";
+
+        const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
+        const waText = encodeURIComponent(`Salam! NEOCLASS Short videosundakı "${s.title}" modeli ilə maraqlanıram.${userInfo}`);
+        document.getElementById('short-modal-wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+        loadingMsg.classList.remove('hidden');
+        loadingMsg.textContent = "Video yüklənir...";
+
+        const resolvedUrl = await getBlobFromIDB(s.videoUrl);
+        vid.src = resolvedUrl;
+        vid.poster = s.poster || "";
+        vid.currentTime = 0;
+        vid.muted = true;
+        document.getElementById('short-sound-btn').textContent = "🔇 Səsi Aç";
+        fill.style.width = "0%";
+        timer.textContent = "00:00 / 00:30";
+
+        vid.onloadeddata = () => {
+            loadingMsg.classList.add('hidden');
+        };
+        vid.onplaying = () => {
+            loadingMsg.classList.add('hidden');
+        };
+        vid.onerror = () => {
+            loadingMsg.textContent = "Video yüklənmədi. Yenidən yoxlayın.";
+        };
+
+        vid.ontimeupdate = () => {
+            const current = Math.min(vid.currentTime, MAX_SHORT_SECONDS);
+            const maxCap = Math.min(vid.duration || MAX_SHORT_SECONDS, MAX_SHORT_SECONDS);
+            const pct = (current / maxCap) * 100;
+            fill.style.width = `${pct}%`;
+            const sec = String(Math.floor(current)).padStart(2, '0');
+            const maxSec = String(Math.floor(maxCap)).padStart(2, '0');
+            timer.textContent = `00:${sec} / 00:${maxSec}`;
+
+            if (vid.currentTime >= MAX_SHORT_SECONDS) {
+                vid.currentTime = 0;
+                vid.play();
+            }
+        };
+
+        vid.onended = () => {
+            vid.currentTime = 0;
+            vid.play();
+        };
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        vid.load();
+        vid.play().catch(() => {});
+    }
+
+    function toggleShortSound() {
+        const vid = document.getElementById('short-modal-video');
+        const btn = document.getElementById('short-sound-btn');
+        vid.muted = !vid.muted;
+        btn.textContent = vid.muted ? "🔇 Səsi Aç" : "🔊 Səsi Bağla";
+    }
+
+    function closeShortModal() {
+        const modal = document.getElementById('short-player-modal');
+        const vid = document.getElementById('short-modal-video');
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.load();
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    /* ADMIN: AYRI SHORT VİDEO (MAX 30 SANİYƏ) YÜKLƏMƏ */
+    function handleShortFileSelect(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const tempUrl = URL.createObjectURL(file);
+        const probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => {
+            const dur = Math.round(probe.duration || 0);
+            if (probe.duration > MAX_SHORT_SECONDS + 0.5) {
+                alert(`Seçdiyiniz video ${dur} saniyədir. Short videolar maksimum 30 saniyə ola bilər!`);
+                e.target.value = '';
+                clearShortUpload();
+                URL.revokeObjectURL(tempUrl);
+                return;
+            }
+            uploadedShortVideoData = file;
+            uploadedShortDurationText = `0:${String(Math.max(1, dur)).padStart(2, '0')}`;
+            document.getElementById('short-file-status').textContent = `Seçildi: ${file.name} (${uploadedShortDurationText})`;
+            const prevVid = document.getElementById('short-admin-preview');
+            prevVid.src = tempUrl;
+            document.getElementById('short-admin-preview-box').classList.remove('hidden');
+        };
+        probe.onerror = () => {
+            alert("Video faylı oxuna bilmədi.");
+            e.target.value = '';
+        };
+        probe.src = tempUrl;
+    }
+
+    function clearShortUpload() {
+        uploadedShortVideoData = "";
+        uploadedShortDurationText = "0:30";
+        document.getElementById('short-file-input').value = '';
+        document.getElementById('short-file-status').textContent = "Cihazdan video seçin (30 saniyədən uzun videolar qəbul edilmir)";
+        const prevVid = document.getElementById('short-admin-preview');
+        prevVid.pause();
+        prevVid.removeAttribute('src');
+        document.getElementById('short-admin-preview-box').classList.add('hidden');
+    }
+
+    async function saveShortVideo(e) {
+        e.preventDefault();
+        if (!uploadedShortVideoData) {
+            alert("Zəhmət olmasa cihazdan maksimum 30 saniyəlik video seçin!");
+            return;
+        }
+
+        const title = document.getElementById('short-title-input').value.trim();
+        const category = document.getElementById('short-cat-input').value.trim();
+        const idbKey = "idb:short_" + Date.now();
+
+        await saveBlobToIDB(idbKey, uploadedShortVideoData);
+
+        const newShort = {
+            id: Date.now(),
+            title: title,
+            category: category,
+            durationLabel: uploadedShortDurationText,
+            videoUrl: idbKey,
+            poster: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80",
+            isDefault: false
+        };
+
+        const savedShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        savedShorts.unshift(newShort);
+        localStorage.setItem('neoclass_custom_shorts', JSON.stringify(savedShorts));
+
+        document.getElementById('short-title-input').value = '';
+        document.getElementById('short-cat-input').value = '';
+        clearShortUpload();
+
+        loadShorts();
+        renderShorts();
+        renderAdminShortsList();
+        alert("Short video uğurla əlavə edildi!");
+    }
+
+    async function deleteShortVideo(id) {
+        if (!confirm("Bu Short videonu silmək istədiyinizə əminsiniz?")) return;
+        let savedShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        const target = savedShorts.find(x => x.id === id);
+        if (target) {
+            await deleteBlobFromIDB(target.videoUrl);
+        }
+        savedShorts = savedShorts.filter(x => x.id !== id);
+        localStorage.setItem('neoclass_custom_shorts', JSON.stringify(savedShorts));
+        loadShorts();
+        renderShorts();
+        renderAdminShortsList();
+    }
+
+    function renderAdminShortsList() {
+        const box = document.getElementById('admin-shorts-list');
+        const customShorts = JSON.parse(localStorage.getItem('neoclass_custom_shorts') || '[]');
+        if (customShorts.length === 0) {
+            box.innerHTML = '<p style="font-size:12.5px; color:var(--text-muted);">Hələ əlavə edilmiş xüsusi Short video yoxdur (hazır 4 təqdimat videosu aktivdir).</p>';
+            return;
+        }
+        box.innerHTML = customShorts.map(s => `
+            <div class="admin-row">
+                <div>
+                    <strong>🎬 ${s.title}</strong>
+                    <div style="font-size:12px; color:var(--text-muted);">${s.category} • Müddət: ${s.durationLabel}</div>
+                </div>
+                <button class="btn-danger" onclick="deleteShortVideo(${s.id})">Sil</button>
+            </div>
+        `).join('');
+    }
+
+    function createCardHTML(p) {
+        const imgs = getProductImages(p);
+        const vid = getProductVideo(p);
+        const mainImg = imgs[0];
+        const isFav = favorites.includes(p.id);
+        const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
+        const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modeli haqqında məlumat almaq istəyirəm.${userInfo}`);
+        const mediaBadge = `${imgs.length > 1 ? `📷 ${imgs.length}` : ''}${vid ? ' 🎥' : ''}`.trim();
+        return `
+            <div class="card" onclick="openProductModal(${p.id})">
+                <div class="card-img-wrap">
+                    <img src="${mainImg}" alt="${p.title}">
+                    <span class="card-cat-tag">${p.style}</span>
+                    ${mediaBadge ? `<span class="photo-count-tag">${mediaBadge}</span>` : ''}
+                    <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="event.stopPropagation(); toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">${p.category} • ${p.material}</div>
+                    <h3 class="card-title">${p.title}</h3>
+                    <p class="card-desc">${p.desc || ''}</p>
+                    <div class="card-footer">
+                        <div class="price-row">
+                            <span class="price-label">1 paqon metr</span>
+                            <span class="card-price">${p.price} ₼</span>
+                        </div>
+                        <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" onclick="event.stopPropagation()">WhatsApp-da Soruş</a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    async function openProductModal(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+
+        const imgs = getProductImages(p);
+        const rawVid = getProductVideo(p);
+        currentModalMedia = imgs.map(src => ({ type: 'image', src }));
+
+        if (rawVid) {
+            const resolvedVidUrl = await getBlobFromIDB(rawVid);
+            if (resolvedVidUrl) {
+                currentModalMedia.push({ type: 'video', src: resolvedVidUrl });
+            }
+        }
+        currentModalIndex = 0;
+
+        document.getElementById('modal-cat').textContent = p.category;
+        document.getElementById('modal-style').textContent = p.style;
+        document.getElementById('modal-mat').textContent = p.material;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-desc').textContent = p.desc || 'Fərdi ölçü və dizaynla istehsal olunur.';
+        document.getElementById('modal-price').textContent = `${p.price} ₼`;
+
+        const userInfo = currentUser ? ` (${currentUser.name} - ${currentUser.phone})` : '';
+        const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modelini sifariş etmək istəyirəm.${userInfo}`);
+        document.getElementById('modal-wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+        updateModalGallery();
+        document.getElementById('product-detail-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+        const vidEl = document.getElementById('modal-main-video');
+        vidEl.pause();
+        vidEl.removeAttribute('src');
+        document.getElementById('product-detail-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function updateModalGallery() {
+        const total = currentModalMedia.length;
+        const item = currentModalMedia[currentModalIndex];
+        const imgEl = document.getElementById('modal-main-img');
+        const vidEl = document.getElementById('modal-main-video');
+
+        if (item.type === 'video') {
+            imgEl.classList.add('hidden');
+            vidEl.classList.remove('hidden');
+            vidEl.src = item.src;
+            vidEl.play().catch(() => {});
+        } else {
+            vidEl.pause();
+            vidEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+            imgEl.src = item.src;
+        }
+
+        const prevBtn = document.getElementById('modal-prev-btn');
+        const nextBtn = document.getElementById('modal-next-btn');
+        const counter = document.getElementById('modal-slide-counter');
+        const thumbs = document.getElementById('modal-thumbs');
+
+        if (total > 1) {
+            prevBtn.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            counter.classList.remove('hidden');
+            counter.textContent = `${currentModalIndex + 1} / ${total}`;
+
+            thumbs.classList.remove('hidden');
+            thumbs.innerHTML = currentModalMedia.map((m, idx) => `
+                <div class="thumb-box ${idx === currentModalIndex ? 'active-thumb' : ''}" onclick="setModalSlide(${idx})">
+                    ${m.type === 'video' ? '▶ Video' : `<img src="${m.src}" alt="">`}
+                </div>
+            `).join('');
+        } else {
+            prevBtn.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            counter.classList.add('hidden');
+            thumbs.classList.add('hidden');
+        }
+    }
+
+    function changeModalSlide(step) {
+        const total = currentModalMedia.length;
+        currentModalIndex = (currentModalIndex + step + total) % total;
+        updateModalGallery();
+    }
+
+    function setModalSlide(idx) {
+        currentModalIndex = idx;
+        updateModalGallery();
+    }
+
+    function resetCatalogPageAndRender() {
+        currentCatalogPage = 1;
+        renderProducts();
+    }
+
+    function goToCatalogPage(page) {
+        currentCatalogPage = page;
+        renderProducts();
+        document.getElementById('kataloq-bolmesi').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderProducts() {
+        const cat = document.getElementById('filter-category').value;
+        const style = document.getElementById('filter-style').value;
+        const mat = document.getElementById('filter-material').value;
+
+        const filtered = products.filter(p =>
+            (cat === 'all' || p.category === cat) &&
+            (style === 'all' || p.style === style) &&
+            (mat === 'all' || p.material === mat)
+        );
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+        if (currentCatalogPage > totalPages) currentCatalogPage = totalPages;
+        if (currentCatalogPage < 1) currentCatalogPage = 1;
+
+        const startIdx = (currentCatalogPage - 1) * ITEMS_PER_PAGE;
+        const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+        document.getElementById('products-grid').innerHTML = pageItems.map(createCardHTML).join('');
+        renderCatalogPagination(totalPages);
+    }
+
+    function renderCatalogPagination(totalPages) {
+        const container = document.getElementById('catalog-pagination');
+        if (totalPages <= 1) {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+            return;
+        }
+
+        container.classList.remove('hidden');
+        let buttonsHtml = '';
+
+        buttonsHtml += `<button type="button" class="page-btn" onclick="goToCatalogPage(${currentCatalogPage - 1})" ${currentCatalogPage === 1 ? 'disabled' : ''}>‹</button>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+            buttonsHtml += `<button type="button" class="page-btn ${i === currentCatalogPage ? 'active' : ''}" onclick="goToCatalogPage(${i})">${i}</button>`;
+        }
+
+        buttonsHtml += `<button type="button" class="page-btn" onclick="goToCatalogPage(${currentCatalogPage + 1})" ${currentCatalogPage === totalPages ? 'disabled' : ''}>›</button>`;
+
+        container.innerHTML = buttonsHtml;
+    }
+
+    function toggleFav(id) {
+        favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+        localStorage.setItem('neoclass_favs', JSON.stringify(favorites));
+        renderAll();
+    }
+
+    function updateFavCount() {
+        document.getElementById('fav-count').textContent = favorites.length;
+    }
+
+    function renderFavorites() {
+        const favItems = products.filter(p => favorites.includes(p.id));
+        const grid = document.getElementById('favorites-grid');
+        const empty = document.getElementById('empty-fav-msg');
+        if (favItems.length === 0) {
+            grid.innerHTML = '';
+            empty.classList.remove('hidden');
+        } else {
+            empty.classList.add('hidden');
+            grid.innerHTML = favItems.map(createCardHTML).join('');
+        }
+    }
+
+    function selectRoom(el, room) {
+        document.querySelectorAll('#room-choices .choice-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedRoom = room;
+    }
+
+    function sendCalcWhatsApp() {
+        const clientLine = currentUser ? `
+• Müştəri: ${currentUser.name} (${currentUser.phone})` : '';
+        const msg = encodeURIComponent(`Salam! NEOCLASS saytından sifariş sorğusu:${clientLine}
+• Otaq növü: ${selectedRoom}`);
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    /* KEÇİD EFFEKTLİ BÖLMƏ DƏYİŞMƏ */
+    function switchTab(tab, scrollTop = true) {
+        ['kataloq', 'shorts', 'secilmisler', 'kabinet'].forEach(t => {
+            const viewEl = document.getElementById('view-' + t);
+            const tabBtn = document.getElementById('tab-' + t);
+            const isTarget = (t === tab);
+
+            viewEl.classList.toggle('hidden', !isTarget);
+            tabBtn.classList.toggle('active', isTarget);
+
+            if (isTarget) {
+                viewEl.classList.remove('view-animate');
+                void viewEl.offsetWidth;
+                viewEl.classList.add('view-animate');
+            }
+        });
+
+        if (scrollTop) {
+            document.getElementById('kataloq-bolmesi').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function toggleSupabaseConfig() {
+        document.getElementById('supabase-config-box').classList.toggle('hidden');
+    }
+
+    function saveSettings() {
+        const url = document.getElementById('sb-url').value.trim();
+        const key = document.getElementById('sb-key').value.trim();
+        localStorage.setItem('nc_sb_url', url);
+        localStorage.setItem('nc_sb_key', key);
+        initSupabase();
+        loadProducts();
+        alert('Ayarlar yadda saxlanıldı!');
+    }
+
+    function isSupportedImageFile(file) {
+        if (file.type && file.type.startsWith('image/')) return true;
+        return /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif|tiff?)$/i.test(file.name || '');
+    }
+
+    function compressImageFile(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const rawDataUrl = e.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    const outputMime = (file.type === 'image/png') ? 'image/png' : 'image/jpeg';
+                    if (outputMime === 'image/jpeg') {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                    }
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(outputMime === 'image/png'
+                        ? canvas.toDataURL('image/png')
+                        : canvas.toDataURL('image/jpeg', 0.78));
+                };
+                img.onerror = () => resolve(rawDataUrl);
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function handleImageFiles(e) {
+        const files = Array.from(e.target.files || []).filter(isSupportedImageFile);
+        if (!files.length) return;
+
+        const remaining = MAX_IMAGES - uploadedImages.length;
+        if (remaining <= 0) {
+            alert(`Maksimum ${MAX_IMAGES} şəkil yükləyə bilərsiniz!`);
+            e.target.value = '';
+            return;
+        }
+
+        if (files.length > remaining) {
+            alert(`Maksimum ${MAX_IMAGES} şəkil seçilə bilər. Yalnız ilk ${remaining} şəkil əlavə olunacaq.`);
+        }
+
+        const toProcess = files.slice(0, remaining);
+        for (const file of toProcess) {
+            const compressed = await compressImageFile(file);
+            uploadedImages.push(compressed);
+        }
+
+        e.target.value = '';
+        renderUploadPreviews();
+    }
+
+    function removeUploadedImage(idx) {
+        uploadedImages.splice(idx, 1);
+        renderUploadPreviews();
+    }
+
+    function renderUploadPreviews() {
+        document.getElementById('selected-img-count').textContent = uploadedImages.length;
+        const grid = document.getElementById('upload-preview-grid');
+        grid.innerHTML = uploadedImages.map((src, idx) => `
+            <div class="preview-item">
+                <img src="${src}" alt="Şəkil ${idx + 1}">
+                <button type="button" class="preview-remove" onclick="removeUploadedImage(${idx})">×</button>
+            </div>
+        `).join('');
+    }
+
+    /* MEBEL ÜÇÜN 1 ƏDƏD VİDEO SEÇİMİ */
+    function handleProductVideoFile(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        uploadedProductVideo = file;
+        document.getElementById('selected-prod-vid-count').textContent = "1";
+        const prevVid = document.getElementById('prod-video-preview');
+        prevVid.src = URL.createObjectURL(file);
+        document.getElementById('prod-video-preview-box').classList.remove('hidden');
+    }
+
+    function removeProductVideo() {
+        uploadedProductVideo = "";
+        document.getElementById('prod-video-file').value = '';
+        document.getElementById('selected-prod-vid-count').textContent = "0";
+        const prevVid = document.getElementById('prod-video-preview');
+        prevVid.pause();
+        prevVid.removeAttribute('src');
+        document.getElementById('prod-video-preview-box').classList.add('hidden');
+    }
+
+    async function saveProduct(e) {
+        e.preventDefault();
+        if (uploadedImages.length === 0) {
+            alert("Zəhmət olmasa cihazdan ən azı 1 şəkil seçin!");
+            return;
+        }
+
+        let storedVideoRef = "";
+        if (uploadedProductVideo instanceof File) {
+            const vidKey = "idb:prodvid_" + Date.now();
+            await saveBlobToIDB(vidKey, uploadedProductVideo);
+            storedVideoRef = vidKey;
+        } else if (typeof uploadedProductVideo === 'string') {
+            storedVideoRef = uploadedProductVideo;
+        }
+
+        const finalImages = uploadedImages.slice(0, MAX_IMAGES);
+        const editId = document.getElementById('edit-id').value;
+        const item = {
+            title: document.getElementById('prod-title').value.trim(),
+            category: document.getElementById('prod-cat').value,
+            style: document.getElementById('prod-style').value,
+            material: document.getElementById('prod-mat').value,
+            price: Number(document.getElementById('prod-price').value),
+            images: [...finalImages],
+            video: storedVideoRef,
+            img: JSON.stringify(finalImages),
+            desc: document.getElementById('prod-desc').value.trim()
+        };
+
+        try {
+            if (supabaseClient) {
+                const dbItem = {
+                    title: item.title,
+                    category: item.category,
+                    style: item.style,
+                    material: item.material,
+                    price: item.price,
+                    img: item.img,
+                    desc: item.desc
+                };
+                if (editId) {
+                    await supabaseClient.from('products').update(dbItem).eq('id', Number(editId));
+                } else {
+                    await supabaseClient.from('products').insert([dbItem]);
+                }
+                await loadProducts();
+            } else {
+                if (editId) {
+                    products = products.map(p => p.id === Number(editId) ? { ...item, id: Number(editId) } : p);
+                } else {
+                    products.unshift({ ...item, id: Date.now() });
+                }
+                localStorage.setItem('neoclass_products', JSON.stringify(products));
+                renderAll();
+            }
+            resetAdminForm();
+        } catch (err) {
+            alert("Yadda saxlanarkən xəta baş verdi.");
+        }
+    }
+
+    async function editProduct(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('edit-id').value = p.id;
+        document.getElementById('prod-title').value = p.title;
+        document.getElementById('prod-cat').value = p.category;
+        document.getElementById('prod-style').value = p.style;
+        document.getElementById('prod-mat').value = p.material;
+        document.getElementById('prod-price').value = p.price;
+        document.getElementById('prod-desc').value = p.desc || '';
+
+        uploadedImages = [...getProductImages(p)].slice(0, MAX_IMAGES);
+        renderUploadPreviews();
+
+        const existingVid = getProductVideo(p);
+        if (existingVid) {
+            uploadedProductVideo = existingVid;
+            document.getElementById('selected-prod-vid-count').textContent = "1";
+            const resolvedUrl = await getBlobFromIDB(existingVid);
+            document.getElementById('prod-video-preview').src = resolvedUrl;
+            document.getElementById('prod-video-preview-box').classList.remove('hidden');
+        } else {
+            removeProductVideo();
+        }
+
+        document.getElementById('form-heading').textContent = "Mebeli Redaktə Et";
+        document.getElementById('save-prod-btn').textContent = "Dəyişikliyi Yadda Saxla";
+        document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        document.getElementById('view-kabinet').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAdminForm() {
+        document.getElementById('edit-id').value = '';
+        document.querySelector('#view-kabinet form').reset();
+        uploadedImages = [];
+        renderUploadPreviews();
+        removeProductVideo();
+        document.getElementById('form-heading').textContent = "Yeni Mebel Əlavə Et";
+        document.getElementById('save-prod-btn').textContent = "Mebeli Əlavə Et";
+        document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    async function deleteProduct(id) {
+        if (!confirm('Bu mebeli silmək istədiyinizə əminsiniz?')) return;
+        const target = products.find(p => p.id === id);
+        if (target && getProductVideo(target)) {
+            await deleteBlobFromIDB(getProductVideo(target));
+        }
+        if (supabaseClient) {
+            await supabaseClient.from('products').delete().eq('id', id);
+            await loadProducts();
+        } else {
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('neoclass_products', JSON.stringify(products));
+            renderAll();
+        }
+    }
+
+    function renderAdminList() {
+        const list = document.getElementById('admin-products-list');
+        list.innerHTML = products.map(p => {
+            const imgs = getProductImages(p);
+            const hasVid = Boolean(getProductVideo(p));
+            return `
+                <div class="admin-row">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="${imgs[0]}" alt="${p.title}">
+                        <div>
+                            <strong>${p.title}</strong>
+                            <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${p.style} • ${p.material} • <b>${p.price} ₼/m</b> • 📷 ${imgs.length} şəkil${hasVid ? ' • 🎥 1 video' : ''}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn-edit" onclick="editProduct(${p.id})">Düzəlt</button>
+                        <button class="btn-danger" onclick="deleteProduct(${p.id})">Sil</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderUsersList() {
+        const users = JSON.parse(localStorage.getItem('nc_users_list') || '[]');
+        const box = document.getElementById('registered-users-list');
+        if (users.length === 0) {
+            box.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Hələ qeydiyyatdan keçən istifadəçi yoxdur.</p>';
+            return;
+        }
+        box.innerHTML = users.map(u => `
+            <div class="admin-row">
+                <div>
+                    <strong>${u.name}</strong>
+                    <div style="font-size:12px; color:var(--text-muted);">${u.phone} • ${u.date || ''}</div>
+                </div>
+                <a class="btn-wa" style="width:auto;" href="https://wa.me/994${u.phone.slice(1)}" target="_blank">WhatsApp</a>
+            </div>
+        `).join('');
+    }
+
+    initSupabase();
+    loadProducts();
+    applyAuthState();
+</script>
+</body>
+</html>
