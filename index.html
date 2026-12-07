@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>NEOCLASS — Mətbəx Mebeli Sexi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,11 +82,11 @@
 </head>
 <body class="antialiased selection:bg-[#C5A059] selection:text-[#162B22]">
 
-    <!-- Header / Navbar -->
+    <!-- Header / Navbar (NO top green bar, NO Kabinetim button here) -->
     <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#162B22]/10 w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
             <!-- Brand -->
-            <a href="#" class="flex items-center gap-2.5 shrink-0">
+            <a href="#" onclick="switchMainTab('kataloq')" class="flex items-center gap-2.5 shrink-0">
                 <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-dark flex items-center justify-center text-[#C5A059] font-serif-luxury text-xl sm:text-2xl font-bold shadow-sm">
                     N
                 </div>
@@ -95,13 +98,13 @@
 
             <!-- Desktop Nav -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#162B22]/80">
-                <a href="#kataloq" class="hover:text-[#C5A059] transition">Kataloq</a>
+                <a href="#mainTabsBar" onclick="switchMainTab('kataloq')" class="hover:text-[#C5A059] transition">Kataloq</a>
                 <a href="#evvel-sonra" class="hover:text-[#C5A059] transition">Əvvəl / Sonra</a>
                 <a href="#kalkulyator" class="hover:text-[#C5A059] transition">Ölçü & Parametrlər</a>
                 <a href="#haqqimizda" class="hover:text-[#C5A059] transition">İstehsalat</a>
             </nav>
 
-            <!-- Auth / User Action Button -->
+            <!-- Auth / Logout Button Only -->
             <div class="flex items-center gap-2 shrink-0">
                 <button id="authTriggerBtn" onclick="openAuthModal()" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition whitespace-nowrap">
                     Daxil ol / Qeydiyyat
@@ -110,7 +113,7 @@
                     <button id="adminOnlyBtn" onclick="toggleAdminPanel()" class="hidden bg-emerald-dark text-[#C5A059] font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl transition whitespace-nowrap">
                         Admin Panel
                     </button>
-                    <button onclick="logoutUser()" title="Çıxış" class="px-3 py-2 rounded-xl border border-[#162B22]/15 text-[#162B22]/80 hover:text-red-600 hover:border-red-200 transition text-xs sm:text-sm font-semibold">
+                    <button onclick="logoutUser()" title="Çıxış" class="px-3.5 py-2 rounded-xl border border-[#162B22]/15 text-[#162B22]/85 hover:text-red-600 hover:border-red-200 transition text-xs sm:text-sm font-semibold">
                         Çıxış
                     </button>
                 </div>
@@ -486,10 +489,10 @@
     <script>
         const WHATSAPP_NUMBER = "994505550099";
 
-        // 100% Verified Pure Kitchen Furniture Images (No people, no villas)
+        // 100% Pure Kitchen Furniture Images
         const KITCHEN_CATALOG_DATA = [
             {
-                id: 201,
+                id: 301,
                 title: "Neoclass Royal Krem",
                 style: "Neoclass",
                 material: "MDF Boya",
@@ -497,7 +500,7 @@
                 image: "https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
-                id: 202,
+                id: 302,
                 title: "Zümrüd & Qızılı Profil",
                 style: "Neoclass",
                 material: "MDF Boya",
@@ -505,7 +508,7 @@
                 image: "https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
-                id: 203,
+                id: 303,
                 title: "Minimalist Ağ Akril",
                 style: "Modern",
                 material: "Akril",
@@ -513,7 +516,7 @@
                 image: "https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
-                id: 204,
+                id: 304,
                 title: "Klassik Qoz Ağacı",
                 style: "Klassik",
                 material: "MDF Boya",
@@ -521,7 +524,7 @@
                 image: "https://images.pexels.com/photos/2635038/pexels-photo-2635038.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
-                id: 205,
+                id: 305,
                 title: "Neoclass Mərmər Ada",
                 style: "Neoclass",
                 material: "Membran",
@@ -529,7 +532,7 @@
                 image: "https://images.pexels.com/photos/3935350/pexels-photo-3935350.jpeg?auto=compress&cs=tinysrgb&w=900"
             },
             {
-                id: 206,
+                id: 306,
                 title: "Antrasit Mat Seriya",
                 style: "Modern",
                 material: "Akril",
@@ -538,16 +541,15 @@
             }
         ];
 
-        // Remove all old localStorage keys so old bad photos never reappear
-        localStorage.removeItem('neoclass_kitchens');
-        localStorage.removeItem('neoclass_kitchens_v2');
+        // Clear all previous cached keys
+        ['neoclass_kitchens', 'neoclass_kitchens_v2', 'neoclass_kitchens_v3'].forEach(k => localStorage.removeItem(k));
 
-        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v3')) || KITCHEN_CATALOG_DATA;
+        let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v4')) || KITCHEN_CATALOG_DATA;
         let users = JSON.parse(localStorage.getItem('neoclass_users')) || [
             { name: "Rəşad Əliyev", phone: "050 444 22 11", pass: "1234", date: "05.12.2026" }
         ];
         let currentUser = JSON.parse(localStorage.getItem('neoclass_current_user')) || null;
-        let wishlist = JSON.parse(localStorage.getItem('neoclass_wishlist_v3')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('neoclass_wishlist_v4')) || [];
 
         let selectedParams = {
             length: "4.5",
@@ -565,13 +567,11 @@
             const btnSecilmisler = document.getElementById('tabBtnSecilmisler');
             const btnKabinetim = document.getElementById('tabBtnKabinetim');
 
-            // Reset buttons
             [btnKataloq, btnSecilmisler, btnKabinetim].forEach(btn => {
                 btn.classList.remove('bg-emerald-dark', 'text-[#C5A059]', 'shadow-sm');
                 btn.classList.add('bg-white', 'border', 'border-[#162B22]/15', 'text-[#162B22]');
             });
 
-            // Hide all sections
             secKataloq.classList.add('hidden');
             secSecilmisler.classList.add('hidden');
             secKabinetim.classList.add('hidden');
@@ -621,7 +621,6 @@
 
             box.innerHTML = `
             <div class="space-y-6">
-                <!-- Profile Card -->
                 <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#162B22]/10 shadow-sm flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-dark text-[#C5A059] font-serif-luxury text-xl font-bold flex items-center justify-center">
@@ -637,7 +636,6 @@
                     </span>
                 </div>
 
-                <!-- Order Status Tracker -->
                 <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#162B22]/10 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="font-serif-luxury text-2xl font-bold text-[#162B22]">Sifarişin Sexdəki Statusu</h3>
@@ -664,7 +662,6 @@
                     </div>
                 </div>
 
-                <!-- Saved Parameters Summary -->
                 <div class="bg-emerald-dark text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <div class="text-xs text-[#C5A059] font-bold uppercase tracking-wider">Son Seçilmiş Ölçü Parametriniz</div>
@@ -838,7 +835,7 @@
             } else {
                 wishlist.push(id);
             }
-            localStorage.setItem('neoclass_wishlist_v3', JSON.stringify(wishlist));
+            localStorage.setItem('neoclass_wishlist_v4', JSON.stringify(wishlist));
             updateWishlistBadge();
             renderCatalog();
             renderWishlist();
@@ -860,7 +857,6 @@
             grid.innerHTML = savedItems.map(item => createKitchenCardHTML(item)).join('');
         }
 
-        // Auth Functions
         function openAuthModal() {
             document.getElementById('authModal').classList.remove('hidden');
         }
@@ -974,7 +970,7 @@
                 image: document.getElementById('newImage').value.trim()
             };
             kitchens.unshift(item);
-            localStorage.setItem('neoclass_kitchens_v3', JSON.stringify(kitchens));
+            localStorage.setItem('neoclass_kitchens_v4', JSON.stringify(kitchens));
             e.target.reset();
             renderCatalog();
             alert("Yeni mətbəx elanı dərc olundu!");
@@ -983,7 +979,7 @@
         function deleteKitchen(id) {
             if (!currentUser || currentUser.role !== 'admin') return;
             kitchens = kitchens.filter(k => k.id !== id);
-            localStorage.setItem('neoclass_kitchens_v3', JSON.stringify(kitchens));
+            localStorage.setItem('neoclass_kitchens_v4', JSON.stringify(kitchens));
             renderCatalog();
         }
 
