@@ -7,7 +7,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --bg-main: #f6f4ef;
@@ -19,10 +18,14 @@
             --text-dark: #18221d;
             --text-muted: #656e69;
             --border-light: #e4e0d8;
-            --whatsapp: #25d366;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-main);
@@ -30,6 +33,7 @@
             line-height: 1.5;
         }
 
+        /* Header */
         header {
             background-color: #ffffff;
             padding: 14px 20px;
@@ -42,732 +46,728 @@
             z-index: 100;
         }
 
-        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
         .logo-box {
-            width: 44px; height: 44px;
+            width: 44px;
+            height: 44px;
             background-color: var(--primary-dark);
             border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 22px; font-weight: 700; color: var(--gold);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -1px;
             border: 1px solid rgba(198, 156, 83, 0.35);
         }
+
         .brand-text h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 22px; font-weight: 700; color: var(--text-dark);
-            letter-spacing: 1px; line-height: 1.1;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            line-height: 1.1;
         }
+
         .brand-text span {
-            display: block; font-size: 10px; font-weight: 600;
-            letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase;
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-top: 2px;
         }
 
-        .header-actions { display: flex; gap: 8px; }
         .btn-outline {
-            background: transparent; border: 1px solid var(--border-light);
-            color: var(--text-dark); padding: 8px 14px; border-radius: 999px;
-            font-size: 12px; font-weight: 600; cursor: pointer;
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
         }
-        .btn-outline:hover { border-color: var(--primary-dark); }
 
+        .btn-outline:hover {
+            border-color: var(--primary-dark);
+        }
+
+        /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(20, 30, 25, 0.74), rgba(20, 30, 25, 0.80)),
+            position: relative;
+            background: linear-gradient(rgba(20, 30, 25, 0.72), rgba(20, 30, 25, 0.78)),
                         url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-            padding: 52px 20px 60px; color: #ffffff;
+            padding: 56px 24px 64px;
+            color: #ffffff;
         }
-        .hero-container { max-width: 1100px; margin: 0 auto; }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
         .hero-badge {
-            display: inline-block; background-color: rgba(29, 43, 36, 0.9);
-            border: 1px solid rgba(198, 156, 83, 0.45); color: #e6c687;
-            font-size: 11px; font-weight: 600; letter-spacing: 1.4px;
-            padding: 7px 16px; border-radius: 999px; text-transform: uppercase; margin-bottom: 18px;
+            display: inline-block;
+            background-color: rgba(29, 43, 36, 0.9);
+            border: 1px solid rgba(198, 156, 83, 0.45);
+            color: #e6c687;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
         }
+
         .hero h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(34px, 6vw, 54px); font-weight: 600; line-height: 1.12; margin-bottom: 16px;
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 600;
+            line-height: 1.12;
+            margin-bottom: 18px;
+            max-width: 680px;
         }
-        .hero h2 span { color: var(--gold); font-style: italic; }
-        .hero p { font-size: 15px; color: rgba(255,255,255,0.88); max-width: 560px; margin-bottom: 26px; }
+
+        .hero h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 560px;
+            margin-bottom: 30px;
+            line-height: 1.65;
+        }
+
         .btn-gold {
-            background-color: var(--gold); color: var(--primary-dark); border: none;
-            padding: 14px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+            background-color: var(--gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 15px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.15s;
         }
-        .btn-gold:hover { background-color: var(--gold-hover); }
 
+        .btn-gold:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Tabs Navigation */
         .tabs-bar {
-            max-width: 1100px; margin: 18px auto 0; padding: 0 20px;
-            display: flex; gap: 8px; flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
+
         .tab-btn {
-            flex: 1; min-width: 100px; padding: 12px 14px; border-radius: 12px;
-            border: 1px solid var(--border-light); background: #fff; color: var(--text-dark);
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 6px;
+            flex: 1;
+            min-width: 110px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background-color: #ffffff;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
         }
-        .tab-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
-        .badge-count { background: var(--bg-main); color: var(--text-dark); font-size: 11px; padding: 2px 7px; border-radius: 999px; }
-        .tab-btn.active .badge-count { background: rgba(255,255,255,0.2); color: #fff; }
 
-        .main-section { max-width: 1100px; margin: 28px auto 60px; padding: 0 20px; }
-        .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
-        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; margin-bottom: 18px; }
+        .tab-btn.active {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
 
+        .badge-count {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .tab-btn.active .badge-count {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        /* Main Catalog Section */
+        .main-section {
+            max-width: 1100px;
+            margin: 32px auto 60px;
+            padding: 0 20px;
+        }
+
+        .section-kicker {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Filter Bar */
         .filter-box {
-            background: #fff; border: 1px solid var(--border-light); border-radius: 16px;
-            padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 10px; margin-bottom: 24px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
         }
+
         .filter-select {
-            width: 100%; padding: 11px 12px; border-radius: 10px;
-            border: 1px solid var(--border-light); background: var(--bg-main);
-            font-family: inherit; font-size: 13.5px; font-weight: 500;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-main);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            outline: none;
         }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
         .card {
-            background: #fff; border: 1px solid var(--border-light); border-radius: 18px;
-            overflow: hidden; display: flex; flex-direction: column;
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .card-img-wrap { position: relative; height: 220px; }
-        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(24, 34, 29, 0.08);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .card-cat-tag {
-            position: absolute; top: 12px; left: 12px; background: rgba(29,43,36,0.9);
-            color: #fff; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(29, 43, 36, 0.88);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
         }
+
         .fav-btn {
-            position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
-            border-radius: 50%; border: none; background: rgba(255,255,255,0.92);
-            font-size: 18px; cursor: pointer;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--text-dark);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .fav-btn.saved { color: #c0392b; }
-        .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-        .card-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-        .card-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-        .card-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+
+        .fav-btn.saved {
+            color: #c0392b;
+        }
+
+        .card-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
         .card-footer {
-            display: flex; align-items: center; justify-content: space-between;
-            padding-top: 12px; border-top: 1px solid var(--border-light);
-        }
-        .price-label { font-size: 11px; color: var(--text-muted); display: block; }
-        .card-price { font-size: 18px; font-weight: 700; color: var(--primary-dark); }
-        .btn-wa {
-            background: var(--whatsapp); color: #fff; border: none; padding: 10px 16px;
-            border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-            text-decoration: none; display: inline-block;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
         }
 
-        /* Calculator Box */
-        .calc-box {
-            background: var(--primary-dark); color: #fff; border-radius: 20px;
-            padding: 26px 20px; margin-top: 44px;
-        }
-        .calc-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; margin-bottom: 8px; }
-        .calc-box p { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
-        .calc-label { font-size: 13px; font-weight: 600; color: var(--gold); margin: 16px 0 8px; display: block; }
-        .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .choice-card {
-            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 12px; padding: 12px; cursor: pointer;
-        }
-        .choice-card.selected { border-color: var(--gold); background: rgba(198,156,83,0.16); }
-        .choice-card strong { display: block; font-size: 14px; color: #fff; }
-        .choice-card span { font-size: 12px; color: rgba(255,255,255,0.75); }
-        .range-wrap { margin: 14px 0; }
-        .range-wrap input[type=range] { width: 100%; accent-color: var(--gold); }
-        .total-bar {
-            background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px;
-            display: flex; align-items: center; justify-content: space-between; margin: 18px 0;
+        .card-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-dark);
         }
 
-        /* Admin Panel Styles */
+        .btn-order {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-green);
+        }
+
+        /* Panels for Favorites & Account */
         .panel-box {
-            background: #fff; border: 1px solid var(--border-light); border-radius: 18px;
-            padding: 24px; margin-bottom: 20px;
-        }
-        .admin-form { display: grid; gap: 12px; max-width: 520px; margin: 0 auto; }
-        .admin-form input, .admin-form select, .admin-form textarea {
-            width: 100%; padding: 12px; border-radius: 10px;
-            border: 1px solid var(--border-light); font-family: inherit; font-size: 14px;
-        }
-        .admin-row {
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            padding: 12px; border-bottom: 1px solid var(--border-light); flex-wrap: wrap;
-        }
-        .admin-row img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
-        .btn-danger { background: #c0392b; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
-        .btn-edit { background: var(--primary-dark); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
-
-        .status-pill {
-            display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px;
-            background: #eef5f0; color: #1e6b3b; font-weight: 600; margin-bottom: 12px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
         }
 
+        .panel-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .panel-box p {
+            color: var(--text-muted);
+            max-width: 460px;
+            margin: 0 auto 20px;
+            font-size: 14px;
+        }
+
+        .order-form {
+            max-width: 440px;
+            margin: 0 auto;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .order-form input, .order-form select, .order-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        /* Footer */
         footer {
-            background: var(--primary-dark); color: rgba(255,255,255,0.85);
-            padding: 36px 20px; text-align: center; font-size: 13px;
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 13px;
         }
-        .social-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
-        .social-links a {
-            color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,0.25);
-            padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+
+        footer strong {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
         }
-        .hidden { display: none !important; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 22, 18, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 18px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <a href="#" class="brand">
-        <div class="logo-box">NC</div>
-        <div class="brand-text">
-            <h1>NEOCLASS</h1>
-            <span>EV MEBELLƏRİ</span>
+    <header>
+        <a href="#" class="brand">
+            <div class="logo-box">NC</div>
+            <div class="brand-text">
+                <h1>NEOCLASS</h1>
+                <span>EV MEBELLƏRİ</span>
+            </div>
+        </a>
+        <button class="btn-outline" onclick="switchTab('kabinet')">Ölçü Sifarişi</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-badge">BİRBAŞA İSTEHSALATDAN SİFARİŞ</div>
+            <h2>Evinizin Ruhuna Uyğun <span>Neoclass</span> Zəriflik</h2>
+            <p>Vasitəçisiz, birbaşa öz istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl bütün ev mebellərini hazırlayırıq.</p>
+            <button class="btn-gold" onclick="document.getElementById('kataloq-bolmesi').scrollIntoView({behavior: 'smooth'})">Kataloqa Bax</button>
         </div>
-    </a>
-    <div class="header-actions">
-        <button class="btn-outline" onclick="switchTab('admin')">Admin</button>
-    </div>
-</header>
+    </section>
 
-<section class="hero">
-    <div class="hero-container">
-        <div class="hero-badge">BİRBAŞA İSTEHSALATDAN SİFARİŞ</div>
-        <h2>Evinizin Ruhuna Uyğun <span>Neoclass</span> Zəriflik</h2>
-        <p>Vasitəçisiz, birbaşa öz istehsalatımızda Almaniya və Türkiyə istehsalı materiallarla ölçünüzə özəl ev mebelləri hazırlayırıq.</p>
-        <button class="btn-gold" onclick="document.getElementById('kataloq-bolmesi').scrollIntoView({behavior:'smooth'})">Kataloqa Bax</button>
-    </div>
-</section>
+    <nav class="tabs-bar">
+        <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
+        <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
+        <button class="tab-btn" id="tab-kabinet" onclick="switchTab('kabinet')">Kabinetim</button>
+    </nav>
 
-<nav class="tabs-bar">
-    <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
-    <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
-    <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">Admin Panel</button>
-</nav>
+    <main class="main-section" id="kataloq-bolmesi">
+        <!-- KATALOQ BÖLMƏSİ -->
+        <div id="view-kataloq">
+            <div class="section-kicker">İSTEHSALATIMIZIN İŞLƏRİ</div>
+            <h2 class="section-title">Ev Mebeli Modelləri</h2>
 
-<main class="main-section" id="kataloq-bolmesi">
-    <!-- KATALOQ -->
-    <div id="view-kataloq">
-        <div class="section-kicker">İSTEHSALATIMIZIN İŞLƏRİ</div>
-        <h2 class="section-title">Mebel Modelləri</h2>
+            <div class="filter-box">
+                <select class="filter-select" id="filter-category" onchange="renderProducts()">
+                    <option value="all">Bütün otaqlar</option>
+                    <option value="Mətbəx">Mətbəx mebelləri</option>
+                    <option value="Qonaq otağı">Qonaq otağı mebelləri</option>
+                    <option value="Yataq otağı">Yataq otağı mebelləri</option>
+                    <option value="Dəhliz və Qarderob">Dəhliz və Qarderob</option>
+                </select>
+                <select class="filter-select" id="filter-style" onchange="renderProducts()">
+                    <option value="all">Bütün üslublar</option>
+                    <option value="Neoklassika">Neoklassika</option>
+                    <option value="Modern">Modern</option>
+                    <option value="Klassik">Klassik</option>
+                </select>
+                <select class="filter-select" id="filter-material" onchange="renderProducts()">
+                    <option value="all">Bütün materiallar</option>
+                    <option value="MDF Boya">MDF Boya (Türkiyə / Almaniya)</option>
+                    <option value="Akril">Akril Panel</option>
+                    <option value="Laminat">Egger Laminat (Almaniya)</option>
+                </select>
+            </div>
 
-        <div class="filter-box">
-            <select class="filter-select" id="filter-category" onchange="renderProducts()">
-                <option value="all">Bütün otaqlar</option>
-                <option value="Mətbəx">Mətbəx</option>
-                <option value="Qonaq otağı">Qonaq otağı</option>
-                <option value="Yataq otağı">Yataq otağı</option>
-                <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
-                <option value="Uşaq otağı">Uşaq otağı</option>
-            </select>
-            <select class="filter-select" id="filter-style" onchange="renderProducts()">
-                <option value="all">Bütün üslublar</option>
-                <option value="Neoclass">Neoclass</option>
-                <option value="Modern">Modern</option>
-                <option value="Klassik">Klassik</option>
-            </select>
-            <select class="filter-select" id="filter-material" onchange="renderProducts()">
-                <option value="all">Bütün materiallar</option>
-                <option value="MDF Boya">MDF Boya</option>
-                <option value="Akril">Akril</option>
-                <option value="Membran">Membran</option>
-                <option value="Laminat">Laminat</option>
-            </select>
+            <div class="grid" id="products-grid"></div>
         </div>
 
-        <div class="grid" id="products-grid"></div>
-
-        <!-- ÖLÇÜ VƏ MATERİAL KALKULYATORU -->
-        <div class="calc-box">
-            <div class="section-kicker">ÖLÇÜ VƏ MATERİAL SEÇİMİ</div>
-            <h3>Ev Mebeli Parametrləri</h3>
-            <p>Mebelinizin təxmini ölçüsünü və üstünlük verdiyiniz materialları seçib birbaşa WhatsApp-da bizə göndərin.</p>
-
-            <span class="calc-label">Otaq Növü</span>
-            <div class="choice-grid" id="room-choices">
-                <div class="choice-card selected" onclick="selectRoom(this, 'Qonaq otağı')"><strong>Qonaq otağı</strong><span>TV stend, vitrin</span></div>
-                <div class="choice-card" onclick="selectRoom(this, 'Yataq otağı')"><strong>Yataq otağı</strong><span>Karyola, dolab, komod</span></div>
-                <div class="choice-card" onclick="selectRoom(this, 'Dəhliz & Qarderob')"><strong>Dəhliz & Qarderob</strong><span>Giriş şkafı, askılıq</span></div>
-                <div class="choice-card" onclick="selectRoom(this, 'Mətbəx mebeli')"><strong>Mətbəx mebeli</strong><span>Alt və üst dolablar</span></div>
-            </div>
-
-            <span class="calc-label">Mebelin ümumi uzunluğu: <strong id="length-val">4.5</strong> paqon metr</span>
-            <div class="range-wrap">
-                <input type="range" id="length-range" min="2" max="12" step="0.5" value="4.5" oninput="updateCalc()">
-            </div>
-
-            <span class="calc-label">Fasad Materialı</span>
-            <div class="choice-grid" id="mat-choices">
-                <div class="choice-card" onclick="selectMat(this, 'Laminat', 320)"><strong>Laminat</strong><span>320 ₼/m</span></div>
-                <div class="choice-card" onclick="selectMat(this, 'Membran', 450)"><strong>Membran</strong><span>450 ₼/m</span></div>
-                <div class="choice-card" onclick="selectMat(this, 'Akril', 550)"><strong>Akril</strong><span>550 ₼/m</span></div>
-                <div class="choice-card selected" onclick="selectMat(this, 'MDF Boya', 680)"><strong>MDF Boya</strong><span>680 ₼/m</span></div>
-            </div>
-
-            <div class="total-bar">
-                <div>
-                    <span style="font-size:12px; color:rgba(255,255,255,0.75);">Təxmini hesablama:</span>
-                    <div id="calc-total" style="font-size:24px; font-weight:700; color:var(--gold);">3060 ₼</div>
-                </div>
-                <button class="btn-wa" onclick="sendCalcWhatsApp()">WhatsApp-a Keç</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- SEÇİLMİŞLƏR -->
-    <div id="view-secilmisler" class="hidden">
-        <div class="section-kicker">BƏYƏNDİKLƏRİNİZ</div>
-        <h2 class="section-title">Seçilmiş Mebellər</h2>
-        <div class="grid" id="favorites-grid"></div>
-        <p id="empty-fav-msg" class="hidden" style="color:var(--text-muted);">Hələ seçilmiş mebel yoxdur.</p>
-    </div>
-
-    <!-- ADMIN PANEL -->
-    <div id="view-admin" class="hidden">
-        <div class="section-kicker">İDARƏETMƏ MƏRKƏZİ</div>
-        <h2 class="section-title">NEOCLASS Admin Panel</h2>
-
-        <!-- GİRİŞ EKRANI -->
-        <div class="panel-box" id="admin-login-box">
-            <h3 style="margin-bottom:10px;">Admin Girişi</h3>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">Mebelləri əlavə etmək və ya qiymətləri dəyişmək üçün şifrəni daxil edin.</p>
-            <div class="admin-form">
-                <input type="password" id="admin-pass-input" placeholder="Admin parolu (standart: neoclass2026)">
-                <button class="btn-gold" onclick="loginAdmin()">Daxil Ol</button>
+        <!-- SEÇİLMİŞLƏR BÖLMƏSİ -->
+        <div id="view-secilmisler" class="hidden">
+            <div class="section-kicker">BƏYƏNDİKLƏRİNİZ</div>
+            <h2 class="section-title">Seçilmiş Mebellər</h2>
+            <div class="grid" id="favorites-grid"></div>
+            <div class="panel-box hidden" id="empty-fav-box">
+                <h3>Seçilmişlər siyahınız boşdur</h3>
+                <p>Kataloqdan bəyəndiyiniz ev mebeli modellərinin üzərindəki ürək işarəsinə klikləyərək onları burada saxlaya bilərsiniz.</p>
+                <button class="btn-gold" onclick="switchTab('kataloq')">Kataloqa Qayıt</button>
             </div>
         </div>
 
-        <!-- İDARƏETMƏ PANELİ -->
-        <div id="admin-dashboard" class="hidden">
+        <!-- KABİNETİM / SİFARİŞ BÖLMƏSİ -->
+        <div id="view-kabinet" class="hidden">
+            <div class="section-kicker">FƏRDİ LAYİHƏLƏNDİRMƏ</div>
+            <h2 class="section-title">Ölçü və Qiymət Hesablanması</h2>
             <div class="panel-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                    <span class="status-pill" id="db-status">Rejim: Lokal Yaddaş (Supabase qoşulmayıb)</span>
-                    <div style="display:flex; gap:8px;">
-                        <button class="btn-outline" onclick="toggleSupabaseConfig()">Supabase Ayarları</button>
-                        <button class="btn-outline" onclick="logoutAdmin()">Çıxış</button>
-                    </div>
-                </div>
-
-                <!-- SUPABASE AYARLARI -->
-                <div id="supabase-config-box" class="hidden" style="background:var(--bg-main); padding:16px; border-radius:12px; margin-bottom:18px;">
-                    <h4 style="margin-bottom:8px;">Supabase Bulud Baza Bağlantısı</h4>
-                    <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Bütün müştərilərin dəyişiklikləri görməsi üçün Supabase Project URL və Anon Key daxil edin.</p>
-                    <div class="admin-form" style="max-width:100%;">
-                        <input type="text" id="sb-url" placeholder="Supabase Project URL (https://xxxx.supabase.co)">
-                        <input type="text" id="sb-key" placeholder="Supabase Anon Public Key">
-                        <input type="text" id="new-admin-pass" placeholder="Yeni Admin Parolu (istəyə bağlı)">
-                        <button class="btn-gold" onclick="saveSettings()">Ayarları Yadda Saxla</button>
-                    </div>
-                </div>
-
-                <h3 id="form-heading" style="margin-bottom:12px;">Yeni Mebel Əlavə Et</h3>
-                <form class="admin-form" style="max-width:100%;" onsubmit="saveProduct(event)">
-                    <input type="hidden" id="edit-id">
-                    <input type="text" id="prod-title" placeholder="Mebel adı (məs: Neoclass Qonaq Dəsti)" required>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                        <select id="prod-cat">
-                            <option value="Qonaq otağı">Qonaq otağı</option>
-                            <option value="Yataq otağı">Yataq otağı</option>
-                            <option value="Mətbəx">Mətbəx</option>
-                            <option value="Dəhliz & Qarderob">Dəhliz & Qarderob</option>
-                            <option value="Uşaq otağı">Uşaq otağı</option>
-                        </select>
-                        <select id="prod-style">
-                            <option value="Neoclass">Neoclass</option>
-                            <option value="Modern">Modern</option>
-                            <option value="Klassik">Klassik</option>
-                        </select>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                        <select id="prod-mat">
-                            <option value="MDF Boya">MDF Boya</option>
-                            <option value="Akril">Akril</option>
-                            <option value="Membran">Membran</option>
-                            <option value="Laminat">Laminat</option>
-                        </select>
-                        <input type="number" id="prod-price" placeholder="1 paqon metr qiyməti (₼)" required>
-                    </div>
-                    <input type="url" id="prod-img" placeholder="Şəkil linki (https://...)" required>
-                    <textarea rows="2" id="prod-desc" placeholder="Qısa təsvir..."></textarea>
-                    <div style="display:flex; gap:10px;">
-                        <button type="submit" class="btn-gold" id="save-prod-btn">Mebeli Əlavə Et</button>
-                        <button type="button" class="btn-outline hidden" id="cancel-edit-btn" onclick="resetAdminForm()">Ləğv Et</button>
-                    </div>
+                <h3>Eviniz üçün pulsuz ölçü və konsultasiya</h3>
+                <p>Mətbəx, yataq, qonaq otağı və ya dəhliz mebeli sifarişi üçün məlumatlarınızı qeyd edin, ustamız sizinlə əlaqə saxlasın.</p>
+                <form class="order-form" onsubmit="submitOrder(event)">
+                    <input type="text" id="cust-name" placeholder="Adınız və Soyadınız" required>
+                    <input type="tel" id="cust-phone" placeholder="Əlaqə nömrəniz (məs: 050 000 00 00)" required>
+                    <select id="cust-room">
+                        <option value="Ümumi ev mebeli">Ümumi ev mebeli (komplekt)</option>
+                        <option value="Mətbəx mebeli">Mətbəx mebeli</option>
+                        <option value="Qonaq otağı mebeli">Qonaq otağı mebeli</option>
+                        <option value="Yataq otağı mebeli">Yataq otağı mebeli</option>
+                        <option value="Dəhliz / Qarderob">Dəhliz / Qarderob</option>
+                    </select>
+                    <textarea rows="3" id="cust-note" placeholder="İstədiyiniz üslub, ölçü və ya qeydləriniz..."></textarea>
+                    <button type="submit" class="btn-gold">Sifariş Sorğusu Göndər</button>
                 </form>
-            </div>
-
-            <div class="panel-box">
-                <h3 style="margin-bottom:12px;">Mövcud Mebellər Siyahısı</h3>
-                <div id="admin-products-list"></div>
+                <p id="order-success" class="hidden" style="color: #1e6b3b; font-weight: 600; margin-top: 16px;">Müraciətiniz qəbul olundu! Tezliklə sizinlə əlaqə saxlanılacaq.</p>
             </div>
         </div>
+    </main>
+
+    <footer>
+        <strong>NEOCLASS EV MEBELLƏRİ</strong>
+        <p>Mətbəx, qonaq, yataq otağı və dəhliz mebellərinin fərdi ölçü ilə hazırlanması.</p>
+    </footer>
+
+    <!-- Sifariş Modalı -->
+    <div class="modal-backdrop hidden" id="order-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="section-kicker">SÜRƏTLİ SİFARİŞ</div>
+            <h3 id="modal-title" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; margin-bottom: 12px;">Model Sifarişi</h3>
+            <form class="order-form" onsubmit="submitModalOrder(event)">
+                <input type="text" id="modal-name" placeholder="Adınız" required>
+                <input type="tel" id="modal-phone" placeholder="Telefon nömrəniz" required>
+                <textarea rows="2" id="modal-note" placeholder="Ölçü və ya rəng istəyiniz"></textarea>
+                <button type="submit" class="btn-gold">Sorğunu Təsdiqlə</button>
+            </form>
+        </div>
     </div>
-</main>
 
-<footer>
-    <strong style="color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:22px;">NEOCLASS EV MEBELLƏRİ</strong>
-    <p style="margin-top:6px;">Bütün ev mebellərinin fərdi ölçü və dizaynla istehsalı.</p>
-    <div class="social-links">
-        <a href="https://wa.me/994500000000" target="_blank">WhatsApp</a>
-        <a href="https://instagram.com" target="_blank">Instagram</a>
-        <a href="https://tiktok.com" target="_blank">TikTok</a>
-        <a href="https://maps.google.com" target="_blank">Mağaza Konumu</a>
-    </div>
-</footer>
+    <script>
+        const products = [
+            {
+                id: 1,
+                title: "Verona Neoclass Mətbəx",
+                category: "Mətbəx",
+                style: "Neoklassika",
+                material: "MDF Boya",
+                price: "Ölçüyə uyğun",
+                desc: "Almaniya mexanizmləri və mat MDF boya örtüklü zərif neoklassik mətbəx dəsti.",
+                img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                title: "Milano Qonaq Otağı Dəsti",
+                category: "Qonaq otağı",
+                style: "Neoklassika",
+                material: "MDF Boya",
+                price: "Ölçüyə uyğun",
+                desc: "TV stend, vitrin və konsoldan ibarət fərdi ölçülü qonaq otağı mebeli.",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                title: "Palermo Yataq Otağı",
+                category: "Yataq otağı",
+                style: "Klassik",
+                material: "MDF Boya",
+                price: "Ölçüyə uyğun",
+                desc: "Yumşaq başlıqlı çarpayı, geniş dolab və komod daxil olmaqla tam yataq dəsti.",
+                img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                title: "Florentsiya Dəhliz və Qarderob",
+                category: "Dəhliz və Qarderob",
+                style: "Neoklassika",
+                material: "Laminat",
+                price: "Ölçüyə uyğun",
+                desc: "Tavandan döşəməyə qədər güzgülü və gizli işıqlı funksional dəhliz qarderobu.",
+                img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                title: "Luna Modern Mətbəx",
+                category: "Mətbəx",
+                style: "Modern",
+                material: "Akril",
+                price: "Ölçüyə uyğun",
+                desc: "Cızılmaya davamlı Türkiyə akril panelləri və yumşaq bağlanan Blum sistemləri.",
+                img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                title: "Aurelia Geyim Otağı",
+                category: "Dəhliz və Qarderob",
+                style: "Modern",
+                material: "Laminat",
+                price: "Ölçüyə uyğun",
+                desc: "Almaniya Egger materialından hazırlanan şüşə vitrinli müasir qarderob sistemi.",
+                img: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
 
-<script>
-    const WHATSAPP_NUMBER = "994500000000";
+        let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
 
-    const defaultProducts = [
-        {
-            id: 1,
-            title: "Neoclass Qonaq Dəsti",
-            category: "Qonaq otağı",
-            style: "Neoclass",
-            material: "MDF Boya",
-            price: 680,
-            desc: "Almaniya və Türkiyə materialları ilə hazırlanan zərif qonaq otağı dəsti.",
-            img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            id: 2,
-            title: "Royal Yataq Dəsti",
-            category: "Yataq otağı",
-            style: "Neoclass",
-            material: "MDF Boya",
-            price: 720,
-            desc: "Yumşaq başlıqlı çarpayı və geniş funksional dolab sistemi.",
-            img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            id: 3,
-            title: "Minimalist Qarderob Şkaf",
-            category: "Dəhliz & Qarderob",
-            style: "Modern",
-            material: "Akril",
-            price: 550,
-            desc: "Dəhliz və yataq otağı üçün ölçüyə özəl müasir qarderob.",
-            img: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            id: 4,
-            title: "Klassik Qoz Qonaq Otağı",
-            category: "Qonaq otağı",
-            style: "Klassik",
-            material: "MDF Boya",
-            price: 640,
-            desc: "Təbii ağac teksturalı klassik qonaq otağı mebeli.",
-            img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            id: 5,
-            title: "Zərif Uşaq Otağı Dəsti",
-            category: "Uşaq otağı",
-            style: "Neoclass",
-            material: "Membran",
-            price: 590,
-            desc: "Ekoloji təmiz materiallardan hazırlanan uşaq otağı dəsti.",
-            img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-            id: 6,
-            title: "Antrasit Dəhliz & Komod",
-            category: "Dəhliz & Qarderob",
-            style: "Modern",
-            material: "Akril",
-            price: 570,
-            desc: "Müasir giriş dəhlizi üçün güzgülü və gizli işıqlı mebel.",
-            img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+        function toggleFav(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(item => item !== id);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('neoclass_favs', JSON.stringify(favorites));
+            updateFavCount();
+            renderProducts();
+            renderFavorites();
         }
-    ];
 
-    let products = [];
-    let favorites = JSON.parse(localStorage.getItem('neoclass_favs') || '[]');
-    let supabaseClient = null;
+        function updateFavCount() {
+            document.getElementById('fav-count').textContent = favorites.length;
+        }
 
-    // Calculator state
-    let selectedRoom = "Qonaq otağı";
-    let selectedMat = "MDF Boya";
-    let selectedMatPrice = 680;
+        function createCardHTML(p) {
+            const isFav = favorites.includes(p.id);
+            return `
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="${p.img}" alt="${p.title}">
+                        <span class="card-cat-tag">${p.category}</span>
+                        <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})" title="Seçilmişlərə əlavə et">
+                            ${isFav ? '♥' : '♡'}
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">${p.style} • ${p.material}</div>
+                        <h3 class="card-title">${p.title}</h3>
+                        <p class="card-desc">${p.desc}</p>
+                        <div class="card-footer">
+                            <span class="card-price">${p.price}</span>
+                            <button class="btn-order" onclick="openModal('${p.title}')">Sifariş Et</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
 
-    function initSupabase() {
-        const url = localStorage.getItem('nc_sb_url') || '';
-        const key = localStorage.getItem('nc_sb_key') || '';
-        document.getElementById('sb-url').value = url;
-        document.getElementById('sb-key').value = key;
+        function renderProducts() {
+            const cat = document.getElementById('filter-category').value;
+            const style = document.getElementById('filter-style').value;
+            const mat = document.getElementById('filter-material').value;
 
-        if (url && key && window.supabase) {
-            try {
-                supabaseClient = window.supabase.createClient(url, key);
-                document.getElementById('db-status').textContent = "Rejim: Supabase Bulud Baza (Aktiv)";
-                return true;
-            } catch (e) {
-                console.error(e);
+            const filtered = products.filter(p => {
+                return (cat === 'all' || p.category === cat) &&
+                       (style === 'all' || p.style === style) &&
+                       (mat === 'all' || p.material === mat);
+            });
+
+            document.getElementById('products-grid').innerHTML = filtered.map(createCardHTML).join('');
+        }
+
+        function renderFavorites() {
+            const favList = products.filter(p => favorites.includes(p.id));
+            const grid = document.getElementById('favorites-grid');
+            const emptyBox = document.getElementById('empty-fav-box');
+
+            if (favList.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+            } else {
+                emptyBox.classList.add('hidden');
+                grid.innerHTML = favList.map(createCardHTML).join('');
             }
         }
-        document.getElementById('db-status').textContent = "Rejim: Lokal Yaddaş (Supabase ayarlanmayıb)";
-        return false;
-    }
 
-    async function loadProducts() {
-        if (supabaseClient) {
-            const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
-            if (!error && data && data.length > 0) {
-                products = data;
-                renderAll();
-                return;
-            }
+        function switchTab(tab) {
+            ['kataloq', 'secilmisler', 'kabinet'].forEach(t => {
+                document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+                document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+            });
+            if (tab === 'secilmisler') renderFavorites();
         }
-        const saved = localStorage.getItem('neoclass_products');
-        products = saved ? JSON.parse(saved) : [...defaultProducts];
-        renderAll();
-    }
 
-    function renderAll() {
+        function openModal(modelName) {
+            document.getElementById('modal-title').textContent = modelName;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            document.getElementById('order-success').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        function submitModalOrder(e) {
+            e.preventDefault();
+            alert('Sifariş sorğunuz qəbul edildi! Tezliklə sizinlə əlaqə saxlanılacaq.');
+            e.target.reset();
+            closeModal();
+        }
+
         updateFavCount();
         renderProducts();
-        renderFavorites();
-        renderAdminList();
-    }
-
-    function createCardHTML(p) {
-        const isFav = favorites.includes(p.id);
-        const waText = encodeURIComponent(`Salam! NEOCLASS saytından "${p.title}" (${p.category}, ${p.material} - ${p.price} ₼/m) modeli haqqında məlumat almaq istəyirəm.`);
-        return `
-            <div class="card">
-                <div class="card-img-wrap">
-                    <img src="${p.img}" alt="${p.title}">
-                    <span class="card-cat-tag">${p.style}</span>
-                    <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
-                </div>
-                <div class="card-body">
-                    <div class="card-meta">${p.category} • Material: ${p.material}</div>
-                    <h3 class="card-title">${p.title}</h3>
-                    <p class="card-desc">${p.desc || ''}</p>
-                    <div class="card-footer">
-                        <div>
-                            <span class="price-label">1 paqon metr</span>
-                            <span class="card-price">${p.price} ₼</span>
-                        </div>
-                        <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank">WhatsApp-da Soruş</a>
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-
-    function renderProducts() {
-        const cat = document.getElementById('filter-category').value;
-        const style = document.getElementById('filter-style').value;
-        const mat = document.getElementById('filter-material').value;
-
-        const filtered = products.filter(p =>
-            (cat === 'all' || p.category === cat) &&
-            (style === 'all' || p.style === style) &&
-            (mat === 'all' || p.material === mat)
-        );
-        document.getElementById('products-grid').innerHTML = filtered.map(createCardHTML).join('');
-    }
-
-    function toggleFav(id) {
-        favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
-        localStorage.setItem('neoclass_favs', JSON.stringify(favorites));
-        renderAll();
-    }
-
-    function updateFavCount() {
-        document.getElementById('fav-count').textContent = favorites.length;
-    }
-
-    function renderFavorites() {
-        const favItems = products.filter(p => favorites.includes(p.id));
-        const grid = document.getElementById('favorites-grid');
-        const empty = document.getElementById('empty-fav-msg');
-        if (favItems.length === 0) {
-            grid.innerHTML = '';
-            empty.classList.remove('hidden');
-        } else {
-            empty.classList.add('hidden');
-            grid.innerHTML = favItems.map(createCardHTML).join('');
-        }
-    }
-
-    // Calculator functions
-    function selectRoom(el, room) {
-        document.querySelectorAll('#room-choices .choice-card').forEach(c => c.classList.remove('selected'));
-        el.classList.add('selected');
-        selectedRoom = room;
-    }
-
-    function selectMat(el, mat, price) {
-        document.querySelectorAll('#mat-choices .choice-card').forEach(c => c.classList.remove('selected'));
-        el.classList.add('selected');
-        selectedMat = mat;
-        selectedMatPrice = price;
-        updateCalc();
-    }
-
-    function updateCalc() {
-        const len = parseFloat(document.getElementById('length-range').value);
-        document.getElementById('length-val').textContent = len;
-        document.getElementById('calc-total').textContent = Math.round(len * selectedMatPrice) + " ₼";
-    }
-
-    function sendCalcWhatsApp() {
-        const len = document.getElementById('length-range').value;
-        const total = document.getElementById('calc-total').textContent;
-        const msg = encodeURIComponent(`Salam! NEOCLASS saytından hesablama:
-• Otaq: ${selectedRoom}
-• Uzunluq: ${len} paqon metr
-• Material: ${selectedMat}
-• Təxmini qiymət: ${total}`);
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-    }
-
-    // Navigation
-    function switchTab(tab) {
-        ['kataloq', 'secilmisler', 'admin'].forEach(t => {
-            document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
-            document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-        });
-        if (tab === 'admin') checkAdminSession();
-    }
-
-    // Admin Auth
-    function getAdminPass() {
-        return localStorage.getItem('nc_admin_pass') || 'neoclass2026';
-    }
-
-    function checkAdminSession() {
-        const logged = sessionStorage.getItem('nc_admin_logged') === '1';
-        document.getElementById('admin-login-box').classList.toggle('hidden', logged);
-        document.getElementById('admin-dashboard').classList.toggle('hidden', !logged);
-    }
-
-    function loginAdmin() {
-        const val = document.getElementById('admin-pass-input').value;
-        if (val === getAdminPass()) {
-            sessionStorage.setItem('nc_admin_logged', '1');
-            document.getElementById('admin-pass-input').value = '';
-            checkAdminSession();
-        } else {
-            alert('Parol yanlışdır!');
-        }
-    }
-
-    function logoutAdmin() {
-        sessionStorage.removeItem('nc_admin_logged');
-        checkAdminSession();
-    }
-
-    function toggleSupabaseConfig() {
-        document.getElementById('supabase-config-box').classList.toggle('hidden');
-    }
-
-    function saveSettings() {
-        const url = document.getElementById('sb-url').value.trim();
-        const key = document.getElementById('sb-key').value.trim();
-        const newPass = document.getElementById('new-admin-pass').value.trim();
-
-        localStorage.setItem('nc_sb_url', url);
-        localStorage.setItem('nc_sb_key', key);
-        if (newPass) localStorage.setItem('nc_admin_pass', newPass);
-
-        initSupabase();
-        loadProducts();
-        alert('Ayarlar yadda saxlanıldı!');
-    }
-
-    // Admin CRUD
-    async function saveProduct(e) {
-        e.preventDefault();
-        const editId = document.getElementById('edit-id').value;
-        const item = {
-            title: document.getElementById('prod-title').value.trim(),
-            category: document.getElementById('prod-cat').value,
-            style: document.getElementById('prod-style').value,
-            material: document.getElementById('prod-mat').value,
-            price: Number(document.getElementById('prod-price').value),
-            img: document.getElementById('prod-img').value.trim(),
-            desc: document.getElementById('prod-desc').value.trim()
-        };
-
-        if (supabaseClient) {
-            if (editId) {
-                await supabaseClient.from('products').update(item).eq('id', Number(editId));
-            } else {
-                await supabaseClient.from('products').insert([item]);
-            }
-            await loadProducts();
-        } else {
-            if (editId) {
-                products = products.map(p => p.id === Number(editId) ? { ...item, id: Number(editId) } : p);
-            } else {
-                products.unshift({ ...item, id: Date.now() });
-            }
-            localStorage.setItem('neoclass_products', JSON.stringify(products));
-            renderAll();
-        }
-        resetAdminForm();
-    }
-
-    function editProduct(id) {
-        const p = products.find(x => x.id === id);
-        if (!p) return;
-        document.getElementById('edit-id').value = p.id;
-        document.getElementById('prod-title').value = p.title;
-        document.getElementById('prod-cat').value = p.category;
-        document.getElementById('prod-style').value = p.style;
-        document.getElementById('prod-mat').value = p.material;
-        document.getElementById('prod-price').value = p.price;
-        document.getElementById('prod-img').value = p.img;
-        document.getElementById('prod-desc').value = p.desc || '';
-
-        document.getElementById('form-heading').textContent = "Mebeli Redaktə Et";
-        document.getElementById('save-prod-btn').textContent = "Dəyişikliyi Yadda Saxla";
-        document.getElementById('cancel-edit-btn').classList.remove('hidden');
-    }
-
-    function resetAdminForm() {
-        document.getElementById('edit-id').value = '';
-        document.querySelector('#admin-dashboard form').reset();
-        document.getElementById('form-heading').textContent = "Yeni Mebel Əlavə Et";
-        document.getElementById('save-prod-btn').textContent = "Mebeli Əlavə Et";
-        document.getElementById('cancel-edit-btn').classList.add('hidden');
-    }
-
-    async function deleteProduct(id) {
-        if (!confirm('Bu mebeli silmək istədiyinizə əminsiniz?')) return;
-        if (supabaseClient) {
-            await supabaseClient.from('products').delete().eq('id', id);
-            await loadProducts();
-        } else {
-            products = products.filter(p => p.id !== id);
-            localStorage.setItem('neoclass_products', JSON.stringify(products));
-            renderAll();
-        }
-    }
-
-    function renderAdminList() {
-        const list = document.getElementById('admin-products-list');
-        list.innerHTML = products.map(p => `
-            <div class="admin-row">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <img src="${p.img}" alt="${p.title}">
-                    <div>
-                        <strong>${p.title}</strong>
-                        <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${p.style} • ${p.material} • <b>${p.price} ₼/m</b></div>
-                    </div>
-                </div>
-                <div style="display:flex; gap:6px;">
-                    <button class="btn-edit" onclick="editProduct(${p.id})">Düzəlt</button>
-                    <button class="btn-danger" onclick="deleteProduct(${p.id})">Sil</button>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    initSupabase();
-    loadProducts();
-</script>
+    </script>
 </body>
 </html>
