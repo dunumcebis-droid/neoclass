@@ -2,7 +2,7 @@
 <html lang="az">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>NEOCLASS — Ev Mebelləri</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
             background-color: var(--bg-main);
             color: var(--text-dark);
             line-height: 1.5;
+            padding-bottom: 84px;
         }
 
         /* Auth Overlay */
@@ -192,55 +193,80 @@
         }
         .btn-gold-inline:hover { background-color: var(--gold-hover); }
 
-        /* Tabs Bar: Kataloq | Seçilmişlər | Mebel Modelləri (+ Kabinetim) */
-        .tabs-bar {
-            max-width: 1100px;
-            margin: 18px auto 0;
-            padding: 0 16px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            flex: 1;
-            min-width: 96px;
-            padding: 11px 10px;
-            border-radius: 12px;
-            border: 1px solid var(--border-light);
+        /* Aşağıda Sabit Sıralanan Bölmə Paneli */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
             background: #ffffff;
-            color: var(--text-dark);
-            font-size: 12.5px;
+            border-top: 1px solid var(--border-light);
+            box-shadow: 0 -6px 24px rgba(24, 34, 29, 0.08);
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+            display: flex;
+            align-items: stretch;
+            justify-content: space-around;
+            gap: 6px;
+            z-index: 900;
+        }
+        .bottom-nav-inner {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-around;
+            gap: 6px;
+        }
+        .nav-item-btn {
+            flex: 1;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 12px;
+            padding: 7px 4px;
+            font-family: inherit;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 2px;
+            line-height: 1.2;
             text-align: center;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
-        .tab-btn.active {
+        .nav-item-btn .nav-icon {
+            font-size: 16px;
+            line-height: 1;
+        }
+        .nav-item-btn.active {
             background: var(--primary-dark);
             color: #ffffff;
-            border-color: var(--primary-dark);
         }
-        .tab-btn.filter-open {
-            border-color: var(--gold);
+        .nav-item-btn.filter-open {
             background: #fbf8f1;
             color: var(--primary-dark);
+            border-color: var(--gold);
         }
-        .badge-count {
+        .nav-badge {
+            display: inline-block;
             background: var(--bg-main);
             color: var(--text-dark);
-            font-size: 11px;
+            font-size: 10px;
+            font-weight: 700;
             padding: 1px 6px;
             border-radius: 999px;
+            margin-left: 2px;
         }
-        .tab-btn.active .badge-count {
-            background: rgba(255,255,255,0.2);
-            color: #ffffff;
+        .nav-item-btn.active .nav-badge {
+            background: var(--gold);
+            color: var(--primary-dark);
         }
 
-        .main-section { max-width: 1100px; margin: 20px auto 60px; padding: 0 16px; }
+        .main-section { max-width: 1100px; margin: 20px auto 36px; padding: 0 16px; }
         .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
         .section-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px; }
 
@@ -373,7 +399,7 @@
             width: 100%;
         }
 
-        /* Room Inquiry Box (Only Room Selection + WhatsApp) */
+        /* Room Inquiry Box */
         .calc-box {
             background: var(--primary-dark); color: #ffffff; border-radius: 20px;
             padding: 24px 18px; margin-top: 36px;
@@ -716,14 +742,6 @@
     </div>
 </section>
 
-<!-- NAVİQASİYA DÜYMƏLƏRİ -->
-<nav class="tabs-bar">
-    <button class="tab-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">Kataloq</button>
-    <button class="tab-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">Seçilmişlər <span class="badge-count" id="fav-count">0</span></button>
-    <button class="tab-btn" id="tab-modeller" onclick="toggleModelsFilter()">Mebel Modelləri ▾</button>
-    <button class="tab-btn hidden" id="tab-kabinet" onclick="switchTab('kabinet')">Kabinetim</button>
-</nav>
-
 <main class="main-section" id="kataloq-bolmesi">
     <!-- KATALOQ -->
     <div id="view-kataloq">
@@ -754,7 +772,7 @@
         <!-- 2 SÜTUNLU MƏHSUL KATALOQU -->
         <div class="grid" id="products-grid"></div>
 
-        <!-- OTAQ SEÇİMİ (ÖLÇÜ VƏ MATERİAL BÖLMƏSİ SİLİNDİ) -->
+        <!-- OTAQ SEÇİMİ -->
         <div class="calc-box">
             <div class="section-kicker">FƏRDİ SİFARİŞ SORĞUSU</div>
             <h3>Otaq Növünü Seçin</h3>
@@ -871,6 +889,28 @@
         <a href="https://maps.google.com" target="_blank">Mağaza Konumu</a>
     </div>
 </footer>
+
+<!-- AŞAĞIDA SABİT NAVİQASİYA: KATALOQ | SEÇİLMİŞLƏR | MEBEL MODELLƏRİ | KABİNETİM -->
+<nav class="bottom-nav" aria-label="Əsas bölmələr">
+    <div class="bottom-nav-inner">
+        <button class="nav-item-btn active" id="tab-kataloq" onclick="switchTab('kataloq')">
+            <span class="nav-icon">🏠</span>
+            <span>Kataloq</span>
+        </button>
+        <button class="nav-item-btn" id="tab-secilmisler" onclick="switchTab('secilmisler')">
+            <span class="nav-icon">♥</span>
+            <span>Seçilmişlər <span class="nav-badge" id="fav-count">0</span></span>
+        </button>
+        <button class="nav-item-btn" id="tab-modeller" onclick="toggleModelsFilter()">
+            <span class="nav-icon">🛋️</span>
+            <span id="models-nav-label">Mebel Modelləri ▾</span>
+        </button>
+        <button class="nav-item-btn" id="tab-kabinet" onclick="openKabinetTab()">
+            <span class="nav-icon">👤</span>
+            <span>Kabinetim</span>
+        </button>
+    </div>
+</nav>
 
 <script>
     const MANAGER_PHONE = "0504468844";
@@ -1038,12 +1078,10 @@
 
     function applyAuthState() {
         const overlay = document.getElementById('auth-overlay');
-        const kabinetTab = document.getElementById('tab-kabinet');
         const headerName = document.getElementById('header-user-name');
 
         if (!currentUser) {
             overlay.classList.remove('hidden');
-            kabinetTab.classList.add('hidden');
             return;
         }
 
@@ -1051,11 +1089,17 @@
         headerName.textContent = currentUser.name;
 
         if (currentUser.role === 'manager') {
-            kabinetTab.classList.remove('hidden');
             renderUsersList();
-        } else {
-            kabinetTab.classList.add('hidden');
         }
+    }
+
+    function openKabinetTab() {
+        if (!currentUser || currentUser.role !== 'manager') {
+            alert("Kabinetim idarəetmə bölməsi yalnız idarəçi üçündür.");
+            return;
+        }
+        renderUsersList();
+        switchTab('kabinet');
     }
 
     function logoutUser() {
@@ -1070,12 +1114,16 @@
     }
 
     function toggleModelsFilter() {
-        switchTab('kataloq');
+        switchTab('kataloq', false);
         const box = document.getElementById('models-filter-box');
         const btn = document.getElementById('tab-modeller');
+        const label = document.getElementById('models-nav-label');
         const isHidden = box.classList.toggle('hidden');
         btn.classList.toggle('filter-open', !isHidden);
-        btn.innerHTML = isHidden ? 'Mebel Modelləri ▾' : 'Mebel Modelləri ▴';
+        label.textContent = isHidden ? 'Mebel Modelləri ▾' : 'Mebel Modelləri ▴';
+        if (!isHidden) {
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
     }
 
     function initSupabase() {
@@ -1265,11 +1313,14 @@
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, scrollTop = true) {
         ['kataloq', 'secilmisler', 'kabinet'].forEach(t => {
             document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
             document.getElementById('tab-' + t).classList.toggle('active', t === tab);
         });
+        if (scrollTop) {
+            document.getElementById('kataloq-bolmesi').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 
     function toggleSupabaseConfig() {
