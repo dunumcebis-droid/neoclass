@@ -82,13 +82,32 @@
 </head>
 <body class="antialiased selection:bg-[#C5A059] selection:text-[#162B22]">
 
-    <!-- Header / Navbar (NO top green bar, NO Kabinetim button here) -->
+    <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#162B22]/10 w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <!-- Brand -->
+            <!-- Brand with Custom NC Emblem -->
             <a href="#" onclick="switchMainTab('kataloq')" class="flex items-center gap-2.5 shrink-0">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-dark flex items-center justify-center text-[#C5A059] font-serif-luxury text-xl sm:text-2xl font-bold shadow-sm">
-                    N
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-dark flex items-center justify-center shadow-sm p-1.5 border border-[#C5A059]/30">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ncGoldGrad1" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E7C882"/>
+                                <stop offset="50%" stop-color="#C5A059"/>
+                                <stop offset="100%" stop-color="#9A7634"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Interlaced Architectural Ribbons -->
+                        <path d="M35 16 C65 16, 86 42, 86 72" stroke="url(#ncGoldGrad1)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M29 24 C56 24, 76 46, 76 74" stroke="url(#ncGoldGrad1)" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M85 16 C55 16, 34 42, 34 72 C34 94, 52 106, 76 104" stroke="url(#ncGoldGrad1)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M91 24 C64 24, 44 46, 44 72 C44 89, 58 98, 79 96" stroke="url(#ncGoldGrad1)" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+                        <!-- Serif N -->
+                        <path d="M24 34 H36 L68 82 V34 H78 V94 H67 L34 46 V94 H24 V34 Z" fill="url(#ncGoldGrad1)" stroke="#162B22" stroke-width="1.5"/>
+                        <path d="M20 34 H40 M20 94 H38 M64 34 H82" stroke="url(#ncGoldGrad1)" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Serif C -->
+                        <path d="M96 42 C89 34, 77 32, 66 36 C53 41, 46 53, 46 64 C46 77, 55 88, 68 92 C79 95, 90 92, 97 84" stroke="url(#ncGoldGrad1)" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M96 34 V47" stroke="url(#ncGoldGrad1)" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
                 </div>
                 <div class="leading-tight">
                     <div class="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wider text-[#162B22]">NEOCLASS</div>
@@ -104,7 +123,7 @@
                 <a href="#haqqimizda" class="hover:text-[#C5A059] transition">İstehsalat</a>
             </nav>
 
-            <!-- Auth / Logout Button Only -->
+            <!-- Auth / Logout Button -->
             <div class="flex items-center gap-2 shrink-0">
                 <button id="authTriggerBtn" onclick="openAuthModal()" class="bg-[#C5A059] hover:bg-[#b58f47] text-[#162B22] font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition whitespace-nowrap">
                     Daxil ol / Qeydiyyat
@@ -193,7 +212,7 @@
         </div>
     </section>
 
-    <!-- Hero Section (Pure Kitchen Furniture Background) -->
+    <!-- Hero Section -->
     <section class="relative bg-emerald-dark text-white overflow-hidden w-full">
         <div class="absolute inset-0 opacity-30">
             <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Neoclass Mətbəx Mebeli" class="w-full h-full object-cover">
@@ -424,10 +443,29 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer (With Custom NC Emblem, No Address Line) -->
     <footer id="haqqimizda" class="bg-emerald-dark text-white/80 py-10 px-4 sm:px-6 mt-10 border-t border-white/10 w-full">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#0F1F18] flex items-center justify-center p-1.5 border border-[#C5A059]/30">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ncGoldGrad2" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E7C882"/>
+                                <stop offset="50%" stop-color="#C5A059"/>
+                                <stop offset="100%" stop-color="#9A7634"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M35 16 C65 16, 86 42, 86 72" stroke="url(#ncGoldGrad2)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M29 24 C56 24, 76 46, 76 74" stroke="url(#ncGoldGrad2)" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M85 16 C55 16, 34 42, 34 72 C34 94, 52 106, 76 104" stroke="url(#ncGoldGrad2)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M91 24 C64 24, 44 46, 44 72 C44 89, 58 98, 79 96" stroke="url(#ncGoldGrad2)" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M24 34 H36 L68 82 V34 H78 V94 H67 L34 46 V94 H24 V34 Z" fill="url(#ncGoldGrad2)" stroke="#0F1F18" stroke-width="1.5"/>
+                        <path d="M20 34 H40 M20 94 H38 M64 34 H82" stroke="url(#ncGoldGrad2)" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M96 42 C89 34, 77 32, 66 36 C53 41, 46 53, 46 64 C46 77, 55 88, 68 92 C79 95, 90 92, 97 84" stroke="url(#ncGoldGrad2)" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M96 34 V47" stroke="url(#ncGoldGrad2)" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
                 <div class="font-serif-luxury text-2xl font-bold text-white tracking-wider">NEOCLASS</div>
             </div>
             <div class="text-xs text-white/60">
@@ -436,7 +474,7 @@
         </div>
     </footer>
 
-    <!-- Auth Modal (Phone + Password, No SMS) -->
+    <!-- Auth Modal -->
     <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
             <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-[#162B22]/50 hover:text-[#162B22] text-lg">✕</button>
@@ -488,7 +526,6 @@
     <script>
         const WHATSAPP_NUMBER = "994505550099";
 
-        // 100% Pure Kitchen Furniture Images
         const KITCHEN_CATALOG_DATA = [
             {
                 id: 301,
@@ -540,7 +577,6 @@
             }
         ];
 
-        // Clear all previous cached keys
         ['neoclass_kitchens', 'neoclass_kitchens_v2', 'neoclass_kitchens_v3'].forEach(k => localStorage.removeItem(k));
 
         let kitchens = JSON.parse(localStorage.getItem('neoclass_kitchens_v4')) || KITCHEN_CATALOG_DATA;
@@ -556,7 +592,6 @@
             countertop: "Standart Postforming"
         };
 
-        // Main Tab Switcher (Kataloq | Seçilmişlər | Kabinetim)
         function switchMainTab(tabName) {
             const secKataloq = document.getElementById('kataloq');
             const secSecilmisler = document.getElementById('secilmislerSection');
