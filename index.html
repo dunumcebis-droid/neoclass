@@ -36,6 +36,14 @@
         }
     </script>
     <style>
+        /* Prevent horizontal overflow and white edge strip on mobile */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+            width: 100%;
+            position: relative;
+        }
+
         /* Custom subtle scrollbar & slider styling */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #FAF8F5; }
@@ -69,13 +77,13 @@
         }
     </style>
 </head>
-<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-champagne selection:text-white">
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-champagne selection:text-white overflow-x-hidden w-full">
 
     <!-- Toast Notification Container -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
 
     <!-- Top Announcement Bar -->
-    <div class="bg-emeraldDeep text-ivory/90 text-xs py-2 px-4 border-b border-champagne/20">
+    <div class="w-full bg-emeraldDeep text-ivory/90 text-xs py-2 px-3 sm:px-4 border-b border-champagne/20">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <div class="flex items-center gap-4">
                 <span class="flex items-center gap-1.5"><i data-lucide="ruler" class="w-3.5 h-3.5 text-champagne"></i> Bakı və Abşeron üzrə pulsuz ölçü və 3D dizayn</span>
@@ -93,17 +101,17 @@
     </div>
 
     <!-- Main Navigation Header -->
-    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+    <header class="sticky top-0 z-40 w-full bg-ivory/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
                 <!-- Brand Logo -->
-                <a href="#" onclick="setActiveView('home')" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-emeraldDeep flex items-center justify-center border border-champagne/60 shadow-sm group-hover:scale-105 transition-transform">
-                        <span class="font-serif text-champagne text-xl font-bold tracking-wider">N</span>
+                <a href="#" onclick="setActiveView('home')" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emeraldDeep flex items-center justify-center border border-champagne/60 shadow-sm group-hover:scale-105 transition-transform">
+                        <span class="font-serif text-champagne text-lg sm:text-xl font-bold tracking-wider">N</span>
                     </div>
                     <div>
-                        <span class="font-serif text-2xl font-bold tracking-widest text-emeraldDeep block leading-none">NEOCLASS</span>
-                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">Mətbəx Mebeli Sexi</span>
+                        <span class="font-serif text-lg sm:text-2xl font-bold tracking-widest text-emeraldDeep block leading-none">NEOCLASS</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-champagne font-semibold block mt-0.5">Mətbəx Mebeli Sexi</span>
                     </div>
                 </a>
 
@@ -116,7 +124,7 @@
                 </nav>
 
                 <!-- Action Buttons based on Auth State -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     <!-- Logged In User Info Badge -->
                     <div id="nav-user-info" class="hidden md:flex flex-col items-end mr-1">
                         <span id="nav-user-name" class="text-xs font-bold text-emeraldDeep leading-tight"></span>
@@ -124,35 +132,35 @@
                     </div>
 
                     <!-- User Cabinet Button (Visible for Regular User) -->
-                    <button id="nav-user-cabinet" onclick="setActiveView('user-cabinet')" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-ivoryDark hover:bg-stone-200/80 text-emeraldDeep text-sm font-medium transition-colors border border-stone-300/70">
-                        <i data-lucide="user-check" class="w-4 h-4 text-champagne"></i>
-                        <span class="hidden sm:inline">Kabinetim</span>
-                        <span id="wishlist-badge" class="bg-emeraldDeep text-white text-[11px] px-1.5 py-0.5 rounded-full">0</span>
+                    <button id="nav-user-cabinet" onclick="setActiveView('user-cabinet')" class="hidden items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-ivoryDark hover:bg-stone-200/80 text-emeraldDeep text-xs sm:text-sm font-semibold transition-colors border border-stone-300/70">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-champagne"></i>
+                        <span>Kabinetim</span>
+                        <span id="wishlist-badge" class="bg-emeraldDeep text-white text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-full">0</span>
                     </button>
 
                     <!-- Admin Panel Button (Visible ONLY for Admin) -->
-                    <button id="nav-admin-panel" onclick="setActiveView('admin-panel')" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldLight text-champagne text-sm font-semibold transition-all shadow-sm border border-champagne/40">
-                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Admin Panel</span>
-                        <span id="requests-badge" class="bg-champagne text-emeraldDeep text-[11px] font-bold px-1.5 py-0.5 rounded-full">2</span>
+                    <button id="nav-admin-panel" onclick="setActiveView('admin-panel')" class="hidden items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-emeraldDeep hover:bg-emeraldLight text-champagne text-xs sm:text-sm font-semibold transition-all shadow-sm border border-champagne/40">
+                        <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        <span>Admin</span>
+                        <span id="requests-badge" class="bg-champagne text-emeraldDeep text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded-full">2</span>
                     </button>
 
                     <!-- Logout Button (Visible when logged in) -->
-                    <button id="nav-logout-btn" onclick="handleLogout()" title="Hesabdan çıxış" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 hover:border-red-300 hover:bg-red-50 text-charcoal hover:text-red-600 text-xs font-semibold transition-colors">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <button id="nav-logout-btn" onclick="handleLogout()" title="Hesabdan çıxış" class="hidden items-center gap-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border border-stone-300 hover:border-red-300 hover:bg-red-50 text-charcoal hover:text-red-600 text-xs font-semibold transition-colors">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         <span class="hidden sm:inline">Çıxış</span>
                     </button>
 
-                    <!-- Guest Login / Register Button -->
-                    <button id="nav-guest-login" onclick="openAuthModal('login')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-300 hover:border-champagne bg-white text-sm font-semibold text-emeraldDeep transition-colors">
-                        <i data-lucide="user" class="w-4 h-4 text-champagne"></i>
+                    <!-- Guest Login / Register Button (Combined inside compact gold pill) -->
+                    <button id="nav-guest-login" onclick="openAuthModal('login')" class="flex items-center gap-1.5 text-xs px-3 py-1.5 sm:px-4 sm:py-2 bg-[#C5A059] hover:bg-[#B08D48] text-[#14261C] font-semibold rounded-lg shadow-sm transition-all whitespace-nowrap">
+                        <i data-lucide="user" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>Daxil ol / Qeydiyyat</span>
                     </button>
 
-                    <!-- Primary CTA: Free Measurement -->
-                    <button onclick="openMeasureModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-champagne hover:bg-champagneHover text-white text-sm font-semibold shadow-sm transition-all">
+                    <!-- Primary CTA: Free Measurement (Desktop only in header, Hero has mobile CTA) -->
+                    <button onclick="openMeasureModal()" class="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldLight text-champagne text-sm font-semibold shadow-sm transition-all whitespace-nowrap">
                         <i data-lucide="phone-call" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Ölçü Sifarişi</span>
+                        <span>Ölçü Sifarişi</span>
                     </button>
                 </div>
             </div>
@@ -162,10 +170,10 @@
     <!-- ===================================================================== -->
     <!-- VIEW 1: PUBLIC SHOWCASE & CATALOG (HOME)                              -->
     <!-- ===================================================================== -->
-    <main id="view-home" class="block">
+    <main id="view-home" class="block w-full overflow-x-hidden">
         
         <!-- Hero Section -->
-        <section class="relative overflow-hidden bg-emeraldDeep text-ivory">
+        <section class="relative w-full overflow-hidden bg-emeraldDeep text-ivory">
             <div class="absolute inset-0 opacity-35">
                 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" 
                      onerror="this.src='https://placehold.co/1920x1080/16261E/C5A059?text=NEOCLASS+M%C9%99tb%C9%99x+Mebeli'"
